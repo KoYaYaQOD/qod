@@ -5,57 +5,82 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QOD Order Taking System V2</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root{
+      --bg:#fff5f8;
+      --card:#ffffff;
+      --pri:#f47ca5;
+      --pri-d:#e05688;
+      --pri-l:#ffe8f0;
+      --txt:#3d2b33;
+      --mut:#8f727e;
+      --line:#ffe2ec;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      background: #f8f9fc;
-      color: #1e1e24;
+      background: linear-gradient(180deg, #ffeaf2 0%, #fff5f8 40%, #fff9fb 100%);
+      color: var(--txt);
       line-height: 1.5;
       touch-action: pan-y;
+      min-height: 100vh;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 14px 48px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 16px 14px 48px; }
     .login-wrap { max-width: 400px; margin: 48px auto; }
     .card-box {
-      background: #fff;
-      border: 1px solid #eceef2;
+      background: var(--card);
+      border: 1.5px solid var(--line);
       border-radius: 22px;
       padding: 22px 18px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, .04);
+      box-shadow: 0 8px 24px rgba(244, 124, 165, .12);
       margin-bottom: 16px;
     }
-    .title-main { font-size: 20px; font-weight: 800; color: #1e1e24; text-align: center; }
-    .sub-txt { font-size: 12.5px; color: #6c7080; margin-top: 4px; text-align: center; }
+    .title-main { font-size: 20px; font-weight: 800; color: var(--pri-d); text-align: center; }
+    .sub-txt { font-size: 12.5px; color: var(--mut); margin-top: 4px; text-align: center; }
     .pin-in {
       width: 100%;
       padding: 14px;
       font-size: 22px;
       text-align: center;
       letter-spacing: 8px;
-      border: 1.5px solid #e2e4ec;
+      border: 1.5px solid #ffd8e6;
       border-radius: 16px;
-      background: #f8f9fc;
+      background: #fff8fb;
+      color: var(--txt);
       margin: 14px 0;
       outline: none;
       font-weight: 700;
     }
-    .pin-in:focus { border-color: #6c63ff; background: #fff; }
+    .pin-in:focus { border-color: var(--pri-d); background: #fff; }
     .btn {
       width: 100%;
       padding: 13px 16px;
       border: none;
       border-radius: 16px;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       touch-action: manipulation;
       transition: transform .12s ease, opacity .15s ease;
     }
     .btn:active { transform: scale(.98); }
-    .btn-primary { background: #1e1e24; color: #fff; }
-    .btn-accent { background: #6c63ff; color: #fff; margin-top: 10px; }
-    .btn-soft { background: #f3f4f8; color: #444; width: auto; padding: 8px 14px; border-radius: 14px; font-size: 12.5px; }
-    .err-msg { color: #e74c3c; font-size: 13px; text-align: center; min-height: 18px; margin-top: 8px; }
+    .btn-primary, .btn-accent {
+      background: linear-gradient(135deg, #f990b4, #e85d8e);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(232, 93, 142, .26);
+    }
+    .btn-accent { margin-top: 10px; }
+    .btn-soft {
+      background: var(--pri-l);
+      color: var(--pri-d);
+      border: 1px solid #ffd6e5;
+      width: auto;
+      padding: 8px 14px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .err-msg { color: #e04f5f; font-size: 13px; text-align: center; min-height: 18px; margin-top: 8px; font-weight: 600; }
 
     .topbar {
       display: flex;
@@ -65,36 +90,37 @@
       gap: 10px;
       margin-bottom: 16px;
       padding: 14px 18px;
-      background: #fff;
-      border: 1px solid #eceef2;
+      background: var(--card);
+      border: 1.5px solid var(--line);
       border-radius: 20px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, .03);
+      box-shadow: 0 6px 20px rgba(244, 124, 165, .1);
     }
-    .topbar h2 { font-size: 17px; font-weight: 800; color: #1e1e24; }
+    .topbar h2 { font-size: 17px; font-weight: 800; color: var(--pri-d); }
     .pill-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .pill {
-      background: #f3f4f8;
-      color: #2e2a5c;
+      background: var(--pri-l);
+      color: var(--pri-d);
+      border: 1px solid #ffd6e5;
       padding: 6px 12px;
       border-radius: 14px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     textarea.order-ta {
       width: 100%;
       min-height: 145px;
       padding: 14px;
-      border: 1.5px solid #e2e4ec;
+      border: 1.5px solid #ffd8e6;
       border-radius: 16px;
-      background: #f8f9fc;
-      color: #1e1e24;
+      background: #fff8fb;
+      color: var(--txt);
       font-size: 14px;
       line-height: 1.55;
       resize: vertical;
       outline: none;
     }
-    textarea.order-ta:focus { border-color: #6c63ff; background: #fff; }
+    textarea.order-ta:focus { border-color: var(--pri-d); background: #fff; }
 
     .status-bar {
       display: flex;
@@ -104,11 +130,11 @@
       gap: 8px;
       margin: 12px 0 16px;
       padding: 10px 14px;
-      background: #fff;
-      border: 1px solid #eceef2;
+      background: var(--card);
+      border: 1.5px solid var(--line);
       border-radius: 16px;
       font-size: 13px;
-      color: #555;
+      color: var(--mut);
     }
 
     .grid {
@@ -120,25 +146,25 @@
     @media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
 
     .prod-card {
-      background: #fff;
-      border: 1.5px solid #eceef2;
+      background: var(--card);
+      border: 1.5px solid var(--line);
       border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, .03);
+      box-shadow: 0 6px 18px rgba(244, 124, 165, .1);
       display: flex;
       flex-direction: column;
       transition: border-color .15s ease, background-color .15s ease;
     }
     .prod-card.checked {
-      background: #eef7ff;
-      border-color: #4a90e2;
+      background: #fff0f5;
+      border-color: var(--pri);
     }
     .img-wrap {
       position: relative;
       width: 100%;
       padding-top: 92%;
-      background: #f8f9fc;
-      border-bottom: 1px solid #f0f1f5;
+      background: #fff7fa;
+      border-bottom: 1px solid #ffeef4;
     }
     .img-wrap img {
       position: absolute;
@@ -150,8 +176,8 @@
     .prod-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
     .prod-name {
       font-size: 14px;
-      font-weight: 700;
-      color: #1e1e24;
+      font-weight: 800;
+      color: var(--txt);
       margin-bottom: 8px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -162,24 +188,24 @@
       display: flex;
       justify-content: space-between;
       font-size: 12.5px;
-      color: #666;
+      color: var(--mut);
       margin-bottom: 5px;
       gap: 6px;
     }
-    .meta-line b { color: #1e1e24; text-align: right; }
-    .qty-badge { color: #d81b60 !important; font-size: 14px; }
-    .price-val { color: #6c63ff !important; font-weight: 800; font-size: 14px; }
+    .meta-line b { color: var(--txt); text-align: right; }
+    .qty-badge { color: var(--pri-d) !important; font-size: 14px; }
+    .price-val { color: var(--pri-d) !important; font-weight: 900; font-size: 14px; }
 
     .check-btn {
       margin-top: 12px;
       width: 100%;
       padding: 12px;
       border-radius: 14px;
-      border: 1.5px solid #e2e4ec;
-      background: #f8f9fc;
-      color: #1e1e24;
+      border: 1.5px solid #ffd8e6;
+      background: #fff8fb;
+      color: var(--pri-d);
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       touch-action: manipulation;
       display: flex;
@@ -188,8 +214,8 @@
       gap: 6px;
     }
     .prod-card.checked .check-btn {
-      background: #27ae60;
-      border-color: #27ae60;
+      background: #2e9e5b;
+      border-color: #2e9e5b;
       color: #fff;
     }
   </style>
@@ -220,7 +246,7 @@
     </div>
 
     <div class="card-box">
-      <label for="orderInput" style="display:block;font-size:13px;font-weight:700;margin-bottom:8px;color:#333">
+      <label for="orderInput" style="display:block;font-size:13px;font-weight:800;margin-bottom:8px;color:var(--txt)">
         Customer Order List ကို Paste လုပ်ပါ
       </label>
       <textarea id="orderInput" class="order-ta" placeholder="- Product Name (Barcode: 12345) x2 = 5000 MMK..."></textarea>
@@ -239,16 +265,27 @@
     const sheetURL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTIPF8a9TWTSt4W4u0CFRY-P4Vxk263gHeilyoCUhLI-qTcHN5ctEVO5Hz6pV9l76_y97l0zgstPWc9/pub?output=tsv';
     const DASHBOARD_URL = 'https://qodhandmade.com/dashboard';
     const gid = id => document.getElementById(id);
+    const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     let allItems = [];
     let currentRenderedCount = 0;
 
+    function safeGet(store, k) {
+      try { return store.getItem(k) || ''; } catch (e) { return ''; }
+    }
+    function safeSet(store, k, v) {
+      try { store.setItem(k, v); } catch (e) {}
+    }
+    function safeRemove(store, k) {
+      try { store.removeItem(k); } catch (e) {}
+    }
+
     function getHubToken() {
-      return String(sessionStorage.getItem('qod_token') || localStorage.getItem('qod_token') || '').trim();
+      return String(safeGet(sessionStorage, 'qod_token') || safeGet(localStorage, 'qod_token') || '').trim();
     }
 
     function getHubUser() {
       try {
-        const raw = sessionStorage.getItem('qod_user') || localStorage.getItem('qod_user');
+        const raw = safeGet(sessionStorage, 'qod_user') || safeGet(localStorage, 'qod_user');
         return raw ? JSON.parse(raw) : null;
       } catch (e) { return null; }
     }
@@ -268,7 +305,7 @@
       const err = gid('errorMsg');
       const val = inp.value.trim();
       if (val === '0808' || val === '080808') {
-        sessionStorage.setItem('qod_order_taking_auth', '1');
+        safeSet(sessionStorage, 'qod_order_taking_auth', '1');
         err.textContent = '';
         unlockApp();
       } else {
@@ -279,8 +316,8 @@
     }
 
     function logout() {
-      sessionStorage.removeItem('qod_order_taking_auth');
-      localStorage.removeItem('qod_order_taking_auth');
+      safeRemove(sessionStorage, 'qod_order_taking_auth');
+      safeRemove(localStorage, 'qod_order_taking_auth');
       const w = window.open(DASHBOARD_URL, '_blank', 'noopener,noreferrer');
       if (!w) {
         const a = document.createElement('a');
@@ -294,7 +331,7 @@
     }
 
     (function initSession() {
-      if (getHubToken() || sessionStorage.getItem('qod_order_taking_auth') === '1') {
+      if (getHubToken() || safeGet(sessionStorage, 'qod_order_taking_auth') === '1') {
         unlockApp();
       }
     })();
@@ -313,10 +350,10 @@
           const o = {};
           keys.forEach((k, i) => { o[k] = r[i] ? r[i].trim() : ''; });
           return o;
-        });
+        }).filter(o => o.name || o.barcode);
         gid('statusMsg').textContent = '✅ Data အဆင်သင့်ဖြစ်ပါပြီ။ Order List ကို Paste လုပ်၍ ရှာဖွေနိုင်ပါသည်။';
       } catch (e) {
-        gid('statusMsg').innerHTML = '<span style="color:#e74c3c">❌ Data ယူရာတွင် အခက်အခဲရှိနေပါသည်။ Reload ပြန်နှိပ်ပါ။</span>';
+        gid('statusMsg').innerHTML = '<span style="color:#e04f5f">❌ Data ယူရာတွင် အခက်အခဲရှိနေပါသည်။ Reload ပြန်နှိပ်ပါ။</span>';
       }
     }
 
@@ -360,8 +397,9 @@
       const lines = gid('orderInput').value.split('\n');
       const matched = [];
 
-      lines.forEach(line => {
-        if (!line.trim()) return;
+      lines.forEach(raw => {
+        const line = raw.trim();
+        if (!line) return;
         let barcode = null;
         const bcMatch = line.match(/Barcode:\s*([A-Za-z0-9_-]+)/i);
         if (bcMatch) barcode = bcMatch[1];
@@ -391,7 +429,7 @@
       updateProgress();
 
       if (!items.length) {
-        grid.innerHTML = '<div class="card-box" style="grid-column:1/-1;text-align:center;color:#e74c3c">Order list ထဲတွင် ပစ္စည်းရှာမတွေ့ပါ။ စာသားမှန်ကန်မှုရှိမရှိ စစ်ဆေးပါ။</div>';
+        grid.innerHTML = '<div class="card-box" style="grid-column:1/-1;text-align:center;color:#e04f5f">Order list ထဲတွင် ပစ္စည်းရှာမတွေ့ပါ။ စာသားမှန်ကန်မှုရှိမရှိ စစ်ဆေးပါ။</div>';
         return;
       }
 
@@ -402,14 +440,14 @@
         card.className = 'prod-card';
         card.innerHTML = `
           <div class="img-wrap">
-            <img src="${imgUrl}" alt="${(p.name || '').replace(/"/g, '&quot;')}" onerror="this.src='https://via.placeholder.com/300?text=No+Image'">
+            <img src="${esc(imgUrl)}" alt="${esc(p.name || '')}" onerror="this.src='https://via.placeholder.com/300?text=No+Image'">
           </div>
           <div class="prod-body">
-            <div class="prod-name">${p.name || 'N/A'}</div>
-            <div class="meta-line"><span>Code:</span><b>${p.barcode || '-'}</b></div>
-            <div class="meta-line"><span>Category:</span><b>${p.category || '-'}</b></div>
+            <div class="prod-name">${esc(p.name || 'N/A')}</div>
+            <div class="meta-line"><span>Code:</span><b>${esc(p.barcode || '-')}</b></div>
+            <div class="meta-line"><span>Category:</span><b>${esc(p.category || '-')}</b></div>
             <div class="meta-line"><span>Qty:</span><b class="qty-badge">${item.qty} ခု</b></div>
-            <div class="meta-line"><span>Price:</span><b class="price-val">${p.price || '0'} MMK</b></div>
+            <div class="meta-line"><span>Price:</span><b class="price-val">${esc(p.price || '0')} MMK</b></div>
             <button type="button" class="check-btn" onclick="toggleCardCheck(this)">☐ ပစ္စည်းထည့်ပြီးပြီ</button>
           </div>
         `;
