@@ -90,6 +90,12 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .pb-badge b{font-size:17px;line-height:1}
 .pb-badge small{font-size:9px;opacity:.95}
 
+/* Discount Filter Bar */
+.disc-filter-bar{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.disc-filter-bar::-webkit-scrollbar{display:none}
+.disc-chip{flex:0 0 auto;background:#ffffff;color:var(--pri-d);border:1.5px solid #ffd8e6;border-radius:18px;padding:7px 14px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(244,124,165,.08);transition:all .18s}
+.disc-chip.active{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border-color:transparent;box-shadow:0 5px 12px rgba(232,93,142,.28)}
+
 /* Sort Buttons */
 .sort-buttons{display:flex;align-items:center;gap:8px;padding:2px 0 12px}
 .sort-sub-row{display:flex;gap:8px;width:100%}
@@ -121,11 +127,14 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .card-img-slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;position:relative}
 .card-img-slide img{width:100%;height:100%;object-fit:cover}
 .card-badge-new{position:absolute;top:8px;left:8px;background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;font-size:9px;font-weight:800;padding:3px 8px;border-radius:12px;z-index:4;box-shadow:0 2px 6px rgba(232,93,142,.25)}
+.card-badge-disc{position:absolute;top:8px;right:8px;background:#ff4d7d;color:#fff;font-size:9.5px;font-weight:900;padding:3px 8px;border-radius:12px;z-index:4;box-shadow:0 2px 8px rgba(255,77,125,.35)}
 .swipe-hint{position:absolute;bottom:6px;right:6px;background:rgba(224,86,136,.75);color:#fff;font-size:8px;padding:2px 7px;border-radius:10px;z-index:5;pointer-events:none;font-weight:700}
 .card-body{padding:11px;flex-grow:1;display:flex;flex-direction:column}
 .card-title{font-size:12.5px;font-weight:800;line-height:1.35;margin:0 0 4px;min-height:2.7em;overflow:hidden;color:var(--txt);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .card-description{font-size:11px;color:#7a606b;margin:0 0 6px;line-height:1.35;max-height:2.8em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .card-price{font-size:13.5px;color:var(--pri-d);font-weight:900;margin:0 0 4px}
+.org-price{font-size:11px;color:#a08790;text-decoration:line-through;font-weight:600;margin-right:4px}
+.disc-pill{display:inline-block;background:#ffe0eb;color:#d6336c;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:8px;margin-left:4px;vertical-align:middle}
 .card-stock{font-size:11px;margin:0 0 4px;color:#2e9e5b;font-weight:700}
 .card-stock.out{color:#e04f5f}
 .card-barcode{font-size:10.5px;color:#8c717d;margin:0 0 6px;line-height:1.5;display:flex;flex-wrap:wrap;align-items:center;gap:2px}
@@ -233,14 +242,15 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
       <p class="pb-tag">EXCLUSIVE VIP OFFER</p>
       <p class="pb-title">Up to 10% OFF</p>
       <p class="pb-sub">Website မှ ငွေလွှဲမှာယူသူတိုင်း VIP % ရရှိမည်</p>
-      <button type="button" class="pb-btn" onclick="switchTab('category')">Shop Now →</button>
+      <button type="button" class="pb-btn" onclick="switchTab('discount')">Discount ကြည့်မည် →</button>
     </div>
     <div class="pb-badge"><b>10%</b><small>VIP OFF</small></div>
   </div>
 </div>
 
-<!-- CATEGORY / CATALOG VIEW -->
+<!-- CATEGORY / CATALOG / DISCOUNT VIEW -->
 <div id="catalogView" style="display:none">
+  <div id="discFilterBar" class="disc-filter-bar" style="display:none"></div>
   <div class="sort-buttons">
     <div id="subSortRow" class="sort-sub-row">
       <button type="button" class="sort-sub-btn" onclick="sortBySub('Price',0)">Price</button>
@@ -289,7 +299,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
     <div id="wo_orderSummary" style="background:var(--pri-l);padding:10px;border-radius:12px;margin-top:12px;font-size:12px;line-height:1.5;"></div>
     <button type="button" onclick="const b=gid('wo_promoBox');b.style.display=b.style.display==='none'?'block':'none'" class="c-btn" style="background:#ffe8f0;color:var(--pri-d);box-shadow:none;margin-top:10px">Discount Promotion ရယူရန်</button>
     <div id="wo_promoBox" style="display:none;background:#fff8fb;border:1.5px dashed var(--pri);border-radius:12px;padding:12px;margin-top:8px;font-size:12px;line-height:1.6;">
-      <b style="color:var(--pri-d)">VIP members ဖြစ်ရန်</b><br>• 1သိန်း နှင့် အထက် (3%)<br>• 3သိန်း နှင့်အထက် (5%)<br>• 5 သိန်းနှင့်အထက် (8%)<br>• 10 သိန်းနှင့်အထက်(10%)
+      <b style="color:var(--pri-d)">VIP members ဖြစ်ရန်</b><br>• 1သိန်း နှင့် အထက် (3%)<br>• 3သိန်း နှင့်အထက် (5%)<br>• 5 သိန်းနှင့်အထက် (8%)<br>• 10 သိန်းနှင့်အထက်(10%)<br><span style="font-size:11px;color:#8f727e">* Discount ပါပြီးသား ပစ္စည်းများကို VIP % ထပ်မလျှော့ပါ။</span>
     </div>
     <div style="text-align:center;margin-top:12px;background:#fff8e1;padding:10px;border-radius:12px;border:1px dashed var(--pri);">
       <p style="font-weight:bold;color:var(--pri-d);margin:0 0 8px;font-size:13px;">ငွေလွှဲရန် MMQR Scan</p>
@@ -327,9 +337,9 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
     <span class="b-badge" id="summaryCartCount">0</span>
     <span id="summaryCartTotal" style="display:none">0</span>
   </button>
-  <button type="button" class="b-item" id="bnNew" onclick="switchTab('new')">
-    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-    <span class="lbl">New</span>
+  <button type="button" class="b-item" id="bnDisc" onclick="switchTab('discount')">
+    <svg viewBox="0 0 24 24"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+    <span class="lbl">Discount</span>
   </button>
   <button type="button" class="b-item" id="bnHist" onclick="switchTab('history')">
     <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg>
@@ -346,26 +356,46 @@ const P='https://docs.google.com/spreadsheets/d/e/2PACX-1vTIPF8a9TWTSt4W4u0CFRY-
 const EP="https://script.google.com/macros/s/AKfycbwOMEKIncZdJjmasA10hjP7oOPME-_4nHt-_os2srsXQjJ0pR1m4DGjQtYTj3rVH3Um/exec";
 const ALL_IMG='https://img1.wsimg.com/isteam/ip/5261877d-8f6b-47bd-9252-5d4d6c9a0ecb/2BD32194-B579-4C49-9883-E1FBD3C9A3E6.png/:/rs=w:1440,h:1440';
 const CART_SVG='<svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>';
+const DISC_FILTERS=[0,3,5,10,20,30,50,70];
 
 const DEFAULT_POSTERS=[
   {title:'promotion',photo:ALL_IMG,caption:'NEW ARRIVAL\nHANDMADE SET',text:'အသစ်ရောက်ပစ္စည်းများ စုံလင်စွာ ရောက်ရှိနေပါပြီ',direction:'new'},
-  {title:'vip',photo:ALL_IMG,caption:'UP TO 10% OFF\nALL ORDERS',text:'Website မှ ငွေလွှဲမှာယူပြီး VIP Discount ရယူပါ',direction:'category'},
+  {title:'vip',photo:ALL_IMG,caption:'UP TO 10% OFF\nALL ORDERS',text:'Website မှ ငွေလွှဲမှာယူပြီး VIP Discount ရယူပါ',direction:'discount'},
   {title:'best seller',photo:ALL_IMG,caption:'CRAFT & GIFT\nSUPPLIES',text:'လက်ဆောင်နှင့် Handmade ပစ္စည်းအစုံအလင်',direction:'all'}
 ];
 let POSTERS=DEFAULT_POSTERS.slice();
 
 const gid=id=>document.getElementById(id);
 function safeGetArr(k){try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
-let items=[],cats=[],cart=safeGetArr('cart'),cCat=null,cSort=null,tF=null,isNew=false,hideOut=true,slip64='',vipList=[],currVip={valid:false,percent:0},heroIdx=0,heroTimer=null;
+let items=[],cats=[],cart=safeGetArr('cart'),cCat=null,cSort=null,tF=null,isNew=false,isDisc=false,discFilter=0,hideOut=true,slip64='',vipList=[],currVip={valid:false,percent:0},heroIdx=0,heroTimer=null;
 
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function driveUrl(u){u=String(u||'').trim();if(!u)return'';if(u.includes('drive.google.com/')){const m=u.match(/[-\w]{25,}/);if(m)return'https://lh3.googleusercontent.com/d/'+m[0]}return u}
+
+/* Discount Helpers — 50 Ks အနီးဆုံး ညှိပေးသည် */
+function getDiscPct(p){
+  if(!p)return 0;
+  const raw=String(p.discount||'').replace(/[^0-9.]/g,'');
+  const n=parseFloat(raw);
+  return (!isNaN(n)&&n>0&&n<100)?n:0;
+}
+function getPriceInfo(p){
+  const org=parseFloat(p&&p.price)||0;
+  const pct=getDiscPct(p);
+  if(pct>0){
+    const raw=org*(1-pct/100);
+    const fin=Math.max(0,Math.round(raw/50)*50);
+    return{org,pct,fin,hasDisc:fin<org};
+  }
+  return{org,pct:0,fin:org,hasDisc:false};
+}
 
 function handlePosterClick(dir){
   const d=String(dir||'').trim();
   const dl=d.toLowerCase();
   if(!d||dl==='category'){switchTab('category');return}
   if(dl==='new'){switchTab('new');return}
+  if(dl==='discount'){switchTab('discount');return}
   if(dl==='all'){openCategory('All');return}
   if(dl==='cart'){switchTab('cart');return}
   if(dl==='history'){switchTab('history');return}
@@ -417,30 +447,59 @@ function updateDots(){document.querySelectorAll('.hero-dot').forEach((d,i)=>d.cl
 function setBottomActive(id){document.querySelectorAll('.b-item').forEach(b=>b.classList.remove('active'));const el=gid(id);if(el)el.classList.add('active')}
 function goTop(){try{gid('appScroll').scrollTo({top:0,behavior:'smooth'})}catch(e){}}
 
+function renderDiscFilterBar(){
+  const bar=gid('discFilterBar');
+  if(!bar)return;
+  bar.innerHTML=DISC_FILTERS.map(v=>`<button type="button" class="disc-chip ${discFilter===v?'active':''}" onclick="setDiscFilter(${v})">${v===0?'All':v+'%'}</button>`).join('');
+}
+function setDiscFilter(v){
+  discFilter=v;
+  renderDiscFilterBar();
+  renderProducts(getDiscountItems(),'productGrid');
+}
+function getDiscountItems(){
+  return items.filter(p=>{
+    const pct=getDiscPct(p);
+    if(pct<=0)return false;
+    return discFilter===0?true:pct===discFilter;
+  });
+}
+
 function switchTab(tab){
   ['homeView','catalogView','cartModal','websiteOrderModal','historyModal'].forEach(k=>{const e=gid(k);if(e)e.style.display='none'});
-  gid('searchWrap').style.display=(tab==='home'||tab==='category'||tab==='new')?'flex':'none';
+  gid('searchWrap').style.display=(tab==='home'||tab==='category'||tab==='new'||tab==='discount')?'flex':'none';
+  if(gid('discFilterBar'))gid('discFilterBar').style.display=(tab==='discount')?'flex':'none';
   if(tab==='home'){
     setBottomActive('bnHome');
+    isNew=false;isDisc=false;
     gid('homeView').style.display='block';
     gid('searchInput').value='';
     tF=null;
     renderHomeNew();
   }else if(tab==='category'){
     setBottomActive('bnCat');
-    isNew=false;cSort=null;cCat=null;tF=null;
+    isNew=false;isDisc=false;cSort=null;cCat=null;tF=null;
     clearSortButtons();
     gid('tagFilters').style.display='none';
     gid('categoryButtons').style.display='grid';
     gid('catalogView').style.display='block';
     gid('productGrid').innerHTML='<p style="grid-column:1/-1;text-align:center;color:#888;padding:18px 0;">Category ကို ရွေးချယ်ပါ</p>';
   }else if(tab==='new'){
-    setBottomActive('bnNew');
-    isNew=true;cSort='Date';tF=null;
+    setBottomActive('bnHome');
+    isNew=true;isDisc=false;cSort='Date';tF=null;
     clearSortButtons();
     gid('categoryButtons').style.display='none';
     gid('catalogView').style.display='block';
     renderProducts(items.filter(p=>p.date&&p.date.trim()!==''),'productGrid');
+  }else if(tab==='discount'){
+    setBottomActive('bnDisc');
+    isNew=false;isDisc=true;cSort=null;cCat=null;tF=null;
+    clearSortButtons();
+    gid('tagFilters').style.display='none';
+    gid('categoryButtons').style.display='none';
+    gid('catalogView').style.display='block';
+    renderDiscFilterBar();
+    renderProducts(getDiscountItems(),'productGrid');
   }else if(tab==='cart'){
     setBottomActive('bnCart');
     renderCart();
@@ -457,10 +516,11 @@ function switchTab(tab){
 }
 
 function openCategory(cat){
-  cCat=cat;tF=null;isNew=false;cSort=null;
+  cCat=cat;tF=null;isNew=false;isDisc=false;cSort=null;
   gid('searchInput').value='';
   clearSortButtons();
   ['homeView','cartModal','websiteOrderModal','historyModal'].forEach(k=>{const e=gid(k);if(e)e.style.display='none'});
+  if(gid('discFilterBar'))gid('discFilterBar').style.display='none';
   gid('searchWrap').style.display='flex';
   gid('catalogView').style.display='block';
   gid('categoryButtons').style.display='none';
@@ -474,10 +534,48 @@ async function fetchVipList(){try{const r=await fetch(V);if(!r.ok)return;const t
 function parseVip(c){if(!c)return{valid:false,percent:0};const pm=c.match(/(10|8|5|3)\s*%/);if(!pm)return{valid:false,percent:0};const pct=parseInt(pm[1]),dm=c.match(/(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})/);if(!dm)return{valid:false,percent:0};let d=parseInt(dm[1]),m=parseInt(dm[2])-1,y=parseInt(dm[3]);if(y<100)y+=2000;const st=new Date(y,m,d);if(isNaN(st.getTime()))return{valid:false,percent:0};return{valid:new Date()<=new Date(y+1,m,d,23,59,59),percent:pct}}
 function getTier(a){return a>=1e6?10:a>=5e5?8:a>=3e5?5:a>=1e5?3:0}
 function checkVipPhone(v){const np=nPh(v),b=gid('wo_vipBadge'),inp=gid('wo_phone');currVip={valid:false,percent:0};if(np.length>=7){const f=vipList.find(x=>x.phone===np);if(f){const info=parseVip(f.code);if(info.valid){currVip={valid:true,percent:info.percent};if(b){b.style.cssText='display:block;margin-top:6px;padding:8px 10px;border-radius:10px;font-size:12px;font-weight:bold;background:#e8f5e9;color:#2e7d32;border:1.5px solid #4caf50;';b.innerHTML=`VIP Customer မှန်ကန်ပါသည် (${info.percent}%)`}if(inp)inp.style.borderColor='#4caf50';updateWoSummary();return}}}if(b)b.style.display='none';if(inp)inp.style.borderColor='#ffd8e6';updateWoSummary()}
-function updateWoSummary(){const box=gid('wo_orderSummary'),hint=gid('wo_newVipHint');if(!box)return;let sub=0,html='<b>Order List:</b><br>';cart.forEach(c=>{const p=getProduct(c.barcode);if(!p)return;const s=(parseFloat(p.price)||0)*c.qty;sub+=s;html+=`• ${esc(p.name)} x${c.qty} = ${s.toLocaleString()} MMK<br>`});const tPct=getTier(sub),eff=Math.max(currVip.valid?currVip.percent:0,tPct);if(hint)hint.style.display=(!currVip.valid&&tPct>0)?'block':'none';if(eff>0){const disc=Math.round(sub*(eff/100)),tot=sub-disc;html+=`<br><span style="color:#555;">မူလ: ${sub.toLocaleString()}</span><br><span style="color:#2e7d32;font-weight:bold;">VIP Discount (${eff}%): -${disc.toLocaleString()}</span><br><b style="color:#e05688;font-size:15px;">Total: ${tot.toLocaleString()} MMK</b>`}else{html+=`<br><b style="color:#e05688;font-size:14px;">Total: ${sub.toLocaleString()} MMK</b>`}box.innerHTML=html}
+
+/* Option (ခ): Discount ပါပြီးသား ပစ္စည်းတွေကို VIP % ထပ်မလျှော့ပါ */
+function updateWoSummary(){
+  const box=gid('wo_orderSummary'),hint=gid('wo_newVipHint');if(!box)return;
+  let subAfterProd=0,nonDiscSub=0,html='<b>Order List:</b><br>';
+  cart.forEach(c=>{
+    const p=getProduct(c.barcode);if(!p)return;
+    const pi=getPriceInfo(p);
+    const s=pi.fin*c.qty;
+    subAfterProd+=s;
+    if(!pi.hasDisc)nonDiscSub+=s;
+    html+=pi.hasDisc
+      ?`• ${esc(p.name)} x${c.qty} <span class="org-price">${(pi.org*c.qty).toLocaleString()}</span> = <b>${s.toLocaleString()} MMK</b> <span class="disc-pill">-${pi.pct}%</span><br>`
+      :`• ${esc(p.name)} x${c.qty} = ${s.toLocaleString()} MMK<br>`;
+  });
+  const tPct=getTier(nonDiscSub),eff=Math.max(currVip.valid?currVip.percent:0,tPct);
+  if(hint)hint.style.display=(!currVip.valid&&tPct>0)?'block':'none';
+  if(eff>0&&nonDiscSub>0){
+    const disc=Math.round((nonDiscSub*(eff/100))/50)*50;
+    const tot=subAfterProd-disc;
+    html+=`<br><span style="color:#555;">မူလ (Discount ပြီး): ${subAfterProd.toLocaleString()}</span><br><span style="color:#2e7d32;font-weight:bold;">VIP Discount (${eff}% on regular items): -${disc.toLocaleString()}</span><br><b style="color:#e05688;font-size:15px;">Total: ${tot.toLocaleString()} MMK</b>`;
+  }else{
+    html+=`<br><b style="color:#e05688;font-size:14px;">Total: ${subAfterProd.toLocaleString()} MMK</b>`;
+  }
+  box.innerHTML=html;
+}
 
 function notify(m){try{alert(m)}catch(e){}}
-function renderOrderHistory(){const el=gid('historyList'),h=safeGetArr('orderedHistory');if(!h.length){el.innerHTML='<p style="text-align:center;color:#777;padding:20px 0;">မှာယူထားသော Order မှတ်တမ်း မရှိသေးပါ။</p>';return}el.innerHTML=h.map(o=>{const dt=o.timestamp?new Date(o.timestamp).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}):'',its=(o.items||[]).map(i=>`• ${esc(i.name)} (${esc(i.barcode)}) x${i.qty} = ${Number(i.total||0).toLocaleString()} MMK`).join('<br>'),ci=o.customerInfo?`<div style="margin-top:6px;color:#555;font-size:11px;">${esc(o.customerInfo.name)} | ${esc(o.customerInfo.phone)}<br>${esc(o.customerInfo.address)}${o.customerInfo.note?`<br>${esc(o.customerInfo.note)}`:''}</div>`:'',sl=o.slipBase64?`<div style="margin-top:8px;text-align:center;"><img src="${o.slipBase64}" style="max-width:120px;border-radius:8px;border:1.5px solid #ffe0eb;"/></div>`:'';return`<div class="oh-card"><div class="oh-head"><span class="oh-id">${esc(o.orderId||'Order')}</span>${o.source?`<span class="oh-src">${esc(o.source)}</span>`:''}</div><div style="font-size:11px;color:#777;margin-bottom:6px;">${dt}</div><div>${its||'-'}</div>${ci}<div style="margin-top:8px;font-weight:800;color:#e05688;font-size:13px;">Total: ${Number(o.totalPrice||0).toLocaleString()} MMK</div>${sl}<button type="button" class="oh-copy" onclick="copyText('${esc(o.orderId||'')}',this)">Order ID Copy</button></div>`}).join('')}
+function renderOrderHistory(){
+  const el=gid('historyList'),h=safeGetArr('orderedHistory');
+  if(!h.length){el.innerHTML='<p style="text-align:center;color:#777;padding:20px 0;">မှာယူထားသော Order မှတ်တမ်း မရှိသေးပါ။</p>';return}
+  el.innerHTML=h.map(o=>{
+    const dt=o.timestamp?new Date(o.timestamp).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}):'';
+    const its=(o.items||[]).map(i=>{
+      const dTxt=i.discPct>0?` <span class="org-price">${Number(i.orgTotal||0).toLocaleString()}</span> <span class="disc-pill">-${i.discPct}%</span>`:'';
+      return`• ${esc(i.name)} (${esc(i.barcode)}) x${i.qty}${dTxt} = <b>${Number(i.total||0).toLocaleString()} MMK</b>`;
+    }).join('<br>');
+    const ci=o.customerInfo?`<div style="margin-top:6px;color:#555;font-size:11px;">${esc(o.customerInfo.name)} | ${esc(o.customerInfo.phone)}<br>${esc(o.customerInfo.address)}${o.customerInfo.note?`<br>${esc(o.customerInfo.note)}`:''}</div>`:'';
+    const sl=o.slipBase64?`<div style="margin-top:8px;text-align:center;"><img src="${o.slipBase64}" style="max-width:120px;border-radius:8px;border:1.5px solid #ffe0eb;"/></div>`:'';
+    return`<div class="oh-card"><div class="oh-head"><span class="oh-id">${esc(o.orderId||'Order')}</span>${o.source?`<span class="oh-src">${esc(o.source)}</span>`:''}</div><div style="font-size:11px;color:#777;margin-bottom:6px;">${dt}</div><div>${its||'-'}</div>${ci}<div style="margin-top:8px;font-weight:800;color:#e05688;font-size:13px;">Total: ${Number(o.totalPrice||0).toLocaleString()} MMK</div>${sl}<button type="button" class="oh-copy" onclick="copyText('${esc(o.orderId||'')}',this)">Order ID Copy</button></div>`;
+  }).join('');
+}
 
 function renderHomeNew(){
   const pool=hideOut?items.filter(p=>(parseInt(p.stock)||0)>0):items;
@@ -488,7 +586,7 @@ async function fetchProducts(){
   try{
     const res=await fetch(S);if(!res.ok)throw new Error();
     const txt=await res.text(),rows=txt.trim().split('\n').map(r=>r.split('\t')),keys=rows.shift().map(k=>k.trim().toLowerCase());
-    items=rows.map(r=>{const o={};keys.forEach((k,i)=>o[k]=r[i]?r[i].trim():'');o.tag=o.tag||'';return o});
+    items=rows.map(r=>{const o={};keys.forEach((k,i)=>o[k]=r[i]?r[i].trim():'');o.tag=o.tag||'';o.discount=o.discount||'';return o});
     cats=items.map(p=>p.category).filter(Boolean);
     generateCategoryButtons(ALL_IMG);
     renderHomeNew();
@@ -514,9 +612,10 @@ function generateCategoryButtons(allImg){
 function filteredItems(){const q=gid('searchInput').value.toLowerCase();let it=items;if(q)it=it.filter(p=>(p.name||'').toLowerCase().includes(q)||(p.barcode||'').toLowerCase().includes(q)||(p.tag||'').toLowerCase().includes(q));else if(cCat&&cCat!=='All')it=it.filter(p=>p.category===cCat);else if(tF&&!cCat)it=items;else if(cCat!=='All')return[];if(tF&&!q)it=it.filter(p=>p.tag===tF);return it}
 function filterByTag(t){
   tF=tF===t?null:t;
-  isNew=false;
+  isNew=false;isDisc=false;
   gid('searchInput').value='';
   ['homeView','cartModal','websiteOrderModal','historyModal'].forEach(k=>{const e=gid(k);if(e)e.style.display='none'});
+  if(gid('discFilterBar'))gid('discFilterBar').style.display='none';
   gid('searchWrap').style.display='flex';
   gid('catalogView').style.display='block';
   gid('categoryButtons').style.display='none';
@@ -526,15 +625,30 @@ function filterByTag(t){
   goTop();
 }
 function clearSortButtons(){document.querySelectorAll('.sort-sub-btn').forEach(b=>b.classList.remove('active'))}
-function sortBySub(t,i){if(cSort===t){cSort=null;clearSortButtons()}else{cSort=t;clearSortButtons();const sb=document.querySelectorAll('.sort-sub-btn');if(sb[i])sb[i].classList.add('active')}renderProducts(isNew?items.filter(p=>p.date&&p.date.trim()!==''):filteredItems(),'productGrid')}
+function sortBySub(t,i){
+  if(cSort===t){cSort=null;clearSortButtons()}
+  else{cSort=t;clearSortButtons();const sb=document.querySelectorAll('.sort-sub-btn');if(sb[i])sb[i].classList.add('active')}
+  const srcList=isDisc?getDiscountItems():(isNew?items.filter(p=>p.date&&p.date.trim()!==''):filteredItems());
+  renderProducts(srcList,'productGrid');
+}
 function toggleHideStock(){
   hideOut=!hideOut;
   const ic=gid('lockIcon');
   ic.innerHTML=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="${hideOut?'M7 11V7a5 5 0 0 1 10 0v4':'M7 11V7a5 5 0 0 1 9.9-1'}"></path></svg>`;
   if(gid('homeView').style.display!=='none')renderHomeNew();
-  if(gid('catalogView').style.display!=='none')renderProducts(isNew?items.filter(p=>p.date&&p.date.trim()!==''):filteredItems(),'productGrid');
+  if(gid('catalogView').style.display!=='none'){
+    const srcList=isDisc?getDiscountItems():(isNew?items.filter(p=>p.date&&p.date.trim()!==''):filteredItems());
+    renderProducts(srcList,'productGrid');
+  }
 }
-function sortItems(it){const s=it.slice();if(cSort==='Price')return s.sort((a,b)=>(parseFloat(a.price)||0)-(parseFloat(b.price)||0));if(cSort==='Stock')return s.sort((a,b)=>(parseInt(b.stock)||0)-(parseInt(a.stock)||0));if(cSort==='Name')return s.sort((a,b)=>(a.name||'').localeCompare(b.name||''));if(cSort==='Date')return s.sort((a,b)=>new Date(b.date||b.receiveddate||'2000-01-01')-new Date(a.date||a.receiveddate||'2000-01-01'));return it}
+function sortItems(it){
+  const s=it.slice();
+  if(cSort==='Price')return s.sort((a,b)=>getPriceInfo(a).fin-getPriceInfo(b).fin);
+  if(cSort==='Stock')return s.sort((a,b)=>(parseInt(b.stock)||0)-(parseInt(a.stock)||0));
+  if(cSort==='Name')return s.sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  if(cSort==='Date')return s.sort((a,b)=>new Date(b.date||b.receiveddate||'2000-01-01')-new Date(a.date||a.receiveddate||'2000-01-01'));
+  return it;
+}
 function getValidImages(p){const imgs=[];for(let i=1;i<=7;i++){const k=i===1?'image':'image'+i;if(p[k]&&p[k].trim()!==''){imgs.push(driveUrl(p[k]))}}return imgs.length?imgs:['https://via.placeholder.com/300?text=No+Image']}
 
 function renderProducts(itemsList,targetId='productGrid',isHomeGrid=false){
@@ -542,17 +656,21 @@ function renderProducts(itemsList,targetId='productGrid',isHomeGrid=false){
   if(cSort==='Date'&&!isHomeGrid)itemsList=itemsList.filter(p=>p.date&&p.date.trim()!=='');
   let sorted=isHomeGrid?itemsList.slice():(cSort?sortItems(itemsList):[...itemsList.filter(p=>p.image&&p.image.trim()!=='').sort((a,b)=>(parseInt(b.stock)||0)-(parseInt(a.stock)||0)),...itemsList.filter(p=>!p.image||p.image.trim()==='').sort((a,b)=>(parseInt(b.stock)||0)-(parseInt(a.stock)||0))]);
   const grid=gid(targetId);if(!grid)return;
-  if(!sorted.length){grid.innerHTML='<p style="grid-column:1/-1;text-align:center;color:#888;padding:18px 0;">'+(isHomeGrid?'အသစ်ရောက်ပစ္စည်း မရှိသေးပါ။':'Category ကို ရွေးချယ်ပါ')+'</p>';return}
-  if(!isHomeGrid){
+  if(!sorted.length){grid.innerHTML='<p style="grid-column:1/-1;text-align:center;color:#888;padding:18px 0;">'+(isHomeGrid?'အသစ်ရောက်ပစ္စည်း မရှိသေးပါ။':(isDisc?'Discount ပစ္စည်း မရှိသေးပါ။':'Category ကို ရွေးချယ်ပါ'))+'</p>';return}
+  if(!isHomeGrid&&!isDisc){
     const tc=gid('tagFilters'),tags=[...new Set(itemsList.map(p=>p.tag).filter(Boolean))];
     if(tags.length&&!gid('searchInput').value.trim()){tc.style.display='flex';tc.innerHTML='<span>Tag:</span> '+tags.map(t=>`<button type="button" class="tag-pill ${tF===t?'active':''}" onclick="filterByTag('${esc(t)}')">${esc(t)}</button>`).join('')}else tc.style.display='none';
   }
   grid.innerHTML='';
   sorted.forEach(p=>{
     const st=parseInt(p.stock)||0,inC=(cart.find(c=>c.barcode===p.barcode)||{}).qty||0,q=inC>0?inC:1,card=document.createElement('div'),imgs=getValidImages(p);
+    const pi=getPriceInfo(p);
+    const priceHtml=pi.hasDisc
+      ?`<p class="card-price"><span class="org-price">${pi.org.toLocaleString()}</span>${pi.fin.toLocaleString()} MMK<span class="disc-pill">-${pi.pct}%</span></p>`
+      :`<p class="card-price">Price: ${pi.org.toLocaleString()} MMK</p>`;
     const tagBtn=p.tag?`<button type="button" class="card-tag-btn" onclick="filterByTag('${esc(p.tag)}')">#${esc(p.tag)}</button>`:'';
     card.className='card';
-    card.innerHTML=`<a href="#" onclick="openProductDetail('${esc(p.barcode)}');return false;"><div class="card-img-container">${(p.date&&p.date.trim()!=='')?'<span class="card-badge-new">NEW</span>':''}<div class="card-img-slider">${imgs.map(img=>`<div class="card-img-slide"><img class="lazy-image" src="https://via.placeholder.com/300/fff7fa/fff7fa" data-src="${img}" alt="Img"/></div>`).join('')}</div>${imgs.length>1?'<div class="swipe-hint">Swipe ></div>':''}</div></a><div class="card-body"><h4 class="card-title">${esc(p.name)}</h4><p class="card-description">${esc(p.description)}</p><p class="card-price">Price: ${Number(p.price||0).toLocaleString()} MMK</p><p class="card-stock ${st===0?'out':''}">Stock: ${st}</p><p class="card-barcode">Barcode: ${esc(p.barcode)} ${tagBtn}</p><div class="qty-control"><button type="button" class="qty-btn" onclick="uLQ('${esc(p.barcode)}',-1,this)">-</button><input type="number" class="qty-input" min="0" max="${st}" value="${q}" onchange="uLQ('${esc(p.barcode)}',0,this)" data-barcode="${esc(p.barcode)}"/><button type="button" class="qty-btn" onclick="uLQ('${esc(p.barcode)}',1,this)">+</button></div><span class="qty-hint">ဝယ်ယူလိုသည့်အရေအတွက်ဖြည့်ရန်</span><button type="button" class="order-btn" onclick="addToCart('${esc(p.barcode)}',this)" ${st===0?'disabled':''}>${CART_SVG}<span>Add to Cart</span></button></div>`;
+    card.innerHTML=`<a href="#" onclick="openProductDetail('${esc(p.barcode)}');return false;"><div class="card-img-container">${(p.date&&p.date.trim()!=='')?'<span class="card-badge-new">NEW</span>':''}${pi.hasDisc?`<span class="card-badge-disc">-${pi.pct}%</span>`:''}<div class="card-img-slider">${imgs.map(img=>`<div class="card-img-slide"><img class="lazy-image" src="https://via.placeholder.com/300/fff7fa/fff7fa" data-src="${img}" alt="Img"/></div>`).join('')}</div>${imgs.length>1?'<div class="swipe-hint">Swipe ></div>':''}</div></a><div class="card-body"><h4 class="card-title">${esc(p.name)}</h4><p class="card-description">${esc(p.description)}</p>${priceHtml}<p class="card-stock ${st===0?'out':''}">Stock: ${st}</p><p class="card-barcode">Barcode: ${esc(p.barcode)} ${tagBtn}</p><div class="qty-control"><button type="button" class="qty-btn" onclick="uLQ('${esc(p.barcode)}',-1,this)">-</button><input type="number" class="qty-input" min="0" max="${st}" value="${q}" onchange="uLQ('${esc(p.barcode)}',0,this)" data-barcode="${esc(p.barcode)}"/><button type="button" class="qty-btn" onclick="uLQ('${esc(p.barcode)}',1,this)">+</button></div><span class="qty-hint">ဝယ်ယူလိုသည့်အရေအတွက်ဖြည့်ရန်</span><button type="button" class="order-btn" onclick="addToCart('${esc(p.barcode)}',this)" ${st===0?'disabled':''}>${CART_SVG}<span>Add to Cart</span></button></div>`;
     grid.appendChild(card);
   });
   const o=new IntersectionObserver((e,obs)=>e.forEach(en=>{if(en.isIntersecting){const i=en.target;i.src=i.getAttribute('data-src');i.classList.remove('lazy-image');obs.unobserve(i)}}),{root:gid('appScroll')});
@@ -568,26 +686,58 @@ function updateCart(b,q){let f=cart.find(c=>c.barcode===b);if(q<=0)cart=cart.fil
 function saveCart(){try{localStorage.setItem('cart',JSON.stringify(cart))}catch(e){}}
 function getProduct(b){return items.find(p=>p.barcode===b)}
 function getProductStock(b){const p=getProduct(b);return p?(parseInt(p.stock)||0):0}
-function renderCart(){cart=cart.filter(c=>{const p=getProduct(c.barcode);if(!p||parseInt(p.stock)<=0)return false;if(c.qty>parseInt(p.stock))c.qty=parseInt(p.stock);return true});saveCart();const mU=gid('cartItems'),tI=cart.reduce((s,i)=>s+i.qty,0),tP=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+((parseFloat(p&&p.price)||0)*c.qty)},0);gid('summaryCartCount').textContent=tI;if(gid('headCartCount'))gid('headCartCount').textContent=tI;gid('summaryCartTotal').textContent=tP.toLocaleString();mU.innerHTML=cart.length?'':'<li style="text-align:center;border:none;padding:15px;">စျေးခြင်းတောင်း အလွတ်ဖြစ်နေပါသည်။</li>';cart.forEach(c=>{const p=getProduct(c.barcode);if(!p)return;const lT=(parseFloat(p.price)||0)*c.qty,li=document.createElement('li');li.innerHTML=`<img src="${driveUrl(p.image)||'https://via.placeholder.com/40'}" style="width:40px;height:40px;object-fit:cover;border-radius:8px;flex-shrink:0;"/><span style="flex:1;min-width:110px;">${esc(p.name)} (${esc(p.barcode)})</span><div class="qty-control" style="margin:0;"><button type="button" class="qty-btn" onclick="cQty('${esc(c.barcode)}',-1)">-</button><input type="number" class="qty-input" min="0" max="${parseInt(p.stock)||0}" value="${c.qty}" onchange="oQIC('${esc(c.barcode)}',this)"/><button type="button" class="qty-btn" onclick="cQty('${esc(c.barcode)}',1)">+</button></div><span style="font-weight:bold;">${lT.toLocaleString()} Ks</span><button type="button" class="remove-btn" onclick="removeFromCart('${esc(c.barcode)}')">×</button>`;mU.appendChild(li)});gid('cartTotal').textContent=tP.toLocaleString()}
+function renderCart(){
+  cart=cart.filter(c=>{const p=getProduct(c.barcode);if(!p||parseInt(p.stock)<=0)return false;if(c.qty>parseInt(p.stock))c.qty=parseInt(p.stock);return true});
+  saveCart();
+  const mU=gid('cartItems'),tI=cart.reduce((s,i)=>s+i.qty,0),tP=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+(getPriceInfo(p).fin*c.qty)},0);
+  gid('summaryCartCount').textContent=tI;
+  if(gid('headCartCount'))gid('headCartCount').textContent=tI;
+  gid('summaryCartTotal').textContent=tP.toLocaleString();
+  mU.innerHTML=cart.length?'':'<li style="text-align:center;border:none;padding:15px;">စျေးခြင်းတောင်း အလွတ်ဖြစ်နေပါသည်။</li>';
+  cart.forEach(c=>{
+    const p=getProduct(c.barcode);if(!p)return;
+    const pi=getPriceInfo(p),lT=pi.fin*c.qty,li=document.createElement('li');
+    const pSpan=pi.hasDisc?`<span style="text-align:right"><span class="org-price">${(pi.org*c.qty).toLocaleString()}</span><br><b style="color:#e05688">${lT.toLocaleString()} Ks</b> <span class="disc-pill">-${pi.pct}%</span></span>`:`<span style="font-weight:bold;">${lT.toLocaleString()} Ks</span>`;
+    li.innerHTML=`<img src="${driveUrl(p.image)||'https://via.placeholder.com/40'}" style="width:40px;height:40px;object-fit:cover;border-radius:8px;flex-shrink:0;"/><span style="flex:1;min-width:110px;">${esc(p.name)} (${esc(p.barcode)})</span><div class="qty-control" style="margin:0;"><button type="button" class="qty-btn" onclick="cQty('${esc(c.barcode)}',-1)">-</button><input type="number" class="qty-input" min="0" max="${parseInt(p.stock)||0}" value="${c.qty}" onchange="oQIC('${esc(c.barcode)}',this)"/><button type="button" class="qty-btn" onclick="cQty('${esc(c.barcode)}',1)">+</button></div>${pSpan}<button type="button" class="remove-btn" onclick="removeFromCart('${esc(c.barcode)}')">×</button>`;
+    mU.appendChild(li);
+  });
+  gid('cartTotal').textContent=tP.toLocaleString();
+}
 function clearCart(){cart=[];saveCart();renderCart();syncQtyInputs()}
-function getMsg(){if(!cart.length)return'';let m='Order List:\n',t=0;cart.forEach(c=>{const p=getProduct(c.barcode);if(p){const sub=(parseFloat(p.price)||0)*c.qty;t+=sub;m+=`- ${p.name||''} (Barcode: ${p.barcode}) x${c.qty} = ${sub} MMK\n`}});return m+`Total: ${t.toLocaleString()} MMK\n\nကျေးဇူးပြု၍ Delivery ပို့ဆောင်ရန်အတွက် အမည် / ဖုန်း / လိပ်စာ ပေးပါရန်`}
+function getMsg(){
+  if(!cart.length)return'';
+  let m='Order List:\n',t=0;
+  cart.forEach(c=>{
+    const p=getProduct(c.barcode);if(!p)return;
+    const pi=getPriceInfo(p),sub=pi.fin*c.qty;t+=sub;
+    m+=pi.hasDisc
+      ?`- ${p.name||''} (Barcode: ${p.barcode}) x${c.qty} [Org: ${pi.org} → Disc -${pi.pct}%: ${pi.fin}] = ${sub.toLocaleString()} MMK\n`
+      :`- ${p.name||''} (Barcode: ${p.barcode}) x${c.qty} = ${sub.toLocaleString()} MMK\n`;
+  });
+  return m+`Total: ${t.toLocaleString()} MMK\n\nကျေးဇူးပြု၍ Delivery ပို့ဆောင်ရန်အတွက် အမည် / ဖုန်း / လိပ်စာ ပေးပါရန်`;
+}
 function genOrderId(){const n=new Date(),p=v=>String(v).padStart(2,'0');return`QOD-${n.getFullYear()}${p(n.getMonth()+1)}${p(n.getDate())}-${p(n.getHours())}${p(n.getMinutes())}${p(n.getSeconds())}`}
 function saveCur(slip64,customerInfo,orderId,snap,overrideTotal,source){
-  const src=snap||cart,oI=src.map(c=>{const p=getProduct(c.barcode),tP=(parseFloat(p&&p.price)||0)*c.qty;return{name:(p&&p.name)||'Product',barcode:c.barcode,qty:c.qty,total:tP}}),oT=overrideTotal!==undefined?overrideTotal:oI.reduce((s,it)=>s+it.total,0),id=orderId||genOrderId();
+  const src=snap||cart;
+  const oI=src.map(c=>{
+    const p=getProduct(c.barcode),pi=getPriceInfo(p);
+    return{name:(p&&p.name)||'Product',barcode:c.barcode,qty:c.qty,orgTotal:pi.org*c.qty,discPct:pi.pct,total:pi.fin*c.qty};
+  });
+  const oT=overrideTotal!==undefined?overrideTotal:oI.reduce((s,it)=>s+it.total,0),id=orderId||genOrderId();
   let h=safeGetArr('orderedHistory');
   h.unshift({orderId:id,timestamp:new Date().toISOString(),items:oI,totalPrice:oT,slipBase64:slip64||'',customerInfo:customerInfo||null,source:source||''});
   if(h.length>10)h.pop();
   try{localStorage.setItem('orderedHistory',JSON.stringify(h))}catch(e){
     if(h.length){h[0].slipBase64='';try{localStorage.setItem('orderedHistory',JSON.stringify(h))}catch(e2){}}
   }
-  renderOrderedBar();return id
+  renderOrderedBar();return id;
 }
 function copyClip(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:-9999px';document.body.appendChild(a);a.focus();a.select();return new Promise((r,j)=>{try{document.execCommand('copy')?r():j()}catch(e){j()}a.remove()})}
 function copyText(t,btn){copyClip(t).finally(()=>{if(btn){const o=btn.textContent;btn.textContent='ကူးယူပြီးပါပြီ';setTimeout(()=>btn.textContent=o,1500)}})}
-function coTg(){const m=getMsg();if(!m)return;const t=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+((parseFloat(p&&p.price)||0)*c.qty)},0);saveCur('','','',null,t,'Telegram');window.open('https://t.me/QODAdminmdy?text='+encodeURIComponent(m),'_blank')}
-function coSms(){const m=getMsg();if(!m)return;const t=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+((parseFloat(p&&p.price)||0)*c.qty)},0);saveCur('','','',null,t,'SMS');window.open('sms:+959977140017?&body='+encodeURIComponent(m),'_blank')}
-function coMsg(){const m=getMsg();if(!m)return;const t=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+((parseFloat(p&&p.price)||0)*c.qty)},0);saveCur('','','',null,t,'Messenger');copyClip(m).finally(()=>{notify('Order list copied!');window.open('https://www.facebook.com/share/1GreqYcnft/?mibextid=wwXIfr','_blank')})}
-function coVb(){const m=getMsg();if(!m)return;const t=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+((parseFloat(p&&p.price)||0)*c.qty)},0);saveCur('','','',null,t,'Viber');copyClip(m).finally(()=>{notify('Order list copied!');window.open('viber://contact?number=982828585','_blank')})}
+function coTg(){const m=getMsg();if(!m)return;const t=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+(getPriceInfo(p).fin*c.qty)},0);saveCur('','','',null,t,'Telegram');window.open('https://t.me/QODAdminmdy?text='+encodeURIComponent(m),'_blank')}
+function coSms(){const m=getMsg();if(!m)return;const t=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+(getPriceInfo(p).fin*c.qty)},0);saveCur('','','',null,t,'SMS');window.open('sms:+959977140017?&body='+encodeURIComponent(m),'_blank')}
+function coMsg(){const m=getMsg();if(!m)return;const t=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+(getPriceInfo(p).fin*c.qty)},0);saveCur('','','',null,t,'Messenger');copyClip(m).finally(()=>{notify('Order list copied!');window.open('https://www.facebook.com/share/1GreqYcnft/?mibextid=wwXIfr','_blank')})}
+function coVb(){const m=getMsg();if(!m)return;const t=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+(getPriceInfo(p).fin*c.qty)},0);saveCur('','','',null,t,'Viber');copyClip(m).finally(()=>{notify('Order list copied!');window.open('viber://contact?number=982828585','_blank')})}
 function handleSlipChange(inp){const f=inp.files&&inp.files[0],prev=gid('wo_slipPreview');prev.innerHTML='';slip64='';if(!f)return;const reader=new FileReader();reader.onload=e=>{const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas');let w=img.width,h=img.height,max=600;if(w>h&&w>max){h*=max/w;w=max}else if(h>max){w*=max/h;h=max}canvas.width=w;canvas.height=h;canvas.getContext('2d').drawImage(img,0,0,w,h);slip64=canvas.toDataURL('image/jpeg',0.5);prev.innerHTML=`<img src="${slip64}" style="max-width:140px;border-radius:10px;border:2px solid #ffe0eb;"/>`};img.src=e.target.result};reader.readAsDataURL(f)}
 function openWebsiteOrderModal(){if(!cart.length){switchTab('cart');return}if(gid('wo_promoBox'))gid('wo_promoBox').style.display='none';checkVipPhone(gid('wo_phone').value||'');updateWoSummary();const s=gid('wo_status');s.innerHTML='';s.style.cssText='margin-top:10px;';gid('wo_formBody').style.display='block';const b=gid('wo_submitBtn');b.disabled=false;b.style.display='block';switchTab('order')}
 function showErr(msg){const s=gid('wo_status');s.style.cssText='background:#ffebee;color:#c62828;padding:12px;border-radius:12px;border:1px solid #ef5350;text-align:center;font-weight:bold;font-size:13px;margin-top:10px;';s.innerHTML=msg}
@@ -599,12 +749,24 @@ async function submitWebsiteOrder(){
   if(!address||address.length<3)return showErr('ပို့ရမည့်လိပ်စာ အပြည့်အစုံ ဖြည့်ပါ။');
   if(!slip64)return showErr('ငွေလွှဲပြေစာ (Screenshot) ဓာတ်ပုံ ရွေးပေးပါ။');
   checkVipPhone(phone);
-  let orderText='',subTotal=0;
+  let orderText='',subAfterProd=0,nonDiscSub=0;
   const snap=cart.length?cart.slice():[];
-  snap.forEach(c=>{const p=getProduct(c.barcode);if(!p)return;const sub=(parseFloat(p.price)||0)*c.qty;subTotal+=sub;orderText+=`- ${p.name||''} (${p.barcode}) x${c.qty} = ${sub.toLocaleString()} MMK\n`});
-  let finalTotal=subTotal;
-  const eff=Math.max(currVip.valid?currVip.percent:0,getTier(subTotal));
-  if(eff>0){const disc=Math.round(subTotal*(eff/100));finalTotal=subTotal-disc;orderText+=`VIP Discount (${eff}%): -${disc.toLocaleString()} MMK\n`}
+  snap.forEach(c=>{
+    const p=getProduct(c.barcode);if(!p)return;
+    const pi=getPriceInfo(p),sub=pi.fin*c.qty;
+    subAfterProd+=sub;
+    if(!pi.hasDisc)nonDiscSub+=sub;
+    orderText+=pi.hasDisc
+      ?`- ${p.name||''} (${p.barcode}) x${c.qty} [Org:${pi.org} -${pi.pct}%:${pi.fin}] = ${sub.toLocaleString()} MMK\n`
+      :`- ${p.name||''} (${p.barcode}) x${c.qty} = ${sub.toLocaleString()} MMK\n`;
+  });
+  let finalTotal=subAfterProd;
+  const eff=Math.max(currVip.valid?currVip.percent:0,getTier(nonDiscSub));
+  if(eff>0&&nonDiscSub>0){
+    const disc=Math.round((nonDiscSub*(eff/100))/50)*50;
+    finalTotal=subAfterProd-disc;
+    orderText+=`VIP Discount (${eff}% on regular items): -${disc.toLocaleString()} MMK\n`;
+  }
   btn.disabled=true;btn.style.display='none';
   const fId=genOrderId();
   const b64=slip64;
@@ -622,16 +784,24 @@ async function submitWebsiteOrder(){
     if(rId!==fId){let h=safeGetArr('orderedHistory');if(h.length){h[0].orderId=rId;try{localStorage.setItem('orderedHistory',JSON.stringify(h))}catch(e){}}if(gid('wo_oidDisplay'))gid('wo_oidDisplay').textContent=rId}
   }catch(err){}
 }
-function openProductDetail(b){const p=getProduct(b);if(!p)return;const nW=window.open('','_blank');if(!nW)return;const st=parseInt(p.stock)||0,imgs=getValidImages(p);nW.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(p.name||'Details')}</title><style>body{font-family:Arial;margin:15px;background:#fff5f8}.box{max-width:550px;margin:auto;background:#fff;padding:18px;border-radius:20px;border:1.5px solid #ffe0eb}.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px}.sl img{flex:0 0 100%;width:100%;scroll-snap-align:start;border-radius:14px}h2{color:#e05688;margin:10px 0}.pr{font-size:22px;font-weight:bold;color:#e05688}.st{color:${st>0?'#2e9e5b':'#e04f5f'};font-weight:bold}.qc{display:flex;align-items:center;margin:12px 0}.qb{width:34px;height:34px;background:#ffe8f0;color:#e05688;border:none;border-radius:50%;font-size:16px;font-weight:bold}.qi{width:55px;text-align:center;margin:0 8px;padding:4px;font-size:16px;border:1px solid #ffd4e3;border-radius:10px}.ob{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border:none;padding:10px 18px;font-size:15px;border-radius:20px;cursor:pointer;font-weight:bold}</style></head><body><div class="box"><div class="sl">${imgs.map(i=>`<img src="${i}"/>`).join('')}</div>${imgs.length>1?'<p style="text-align:center;font-size:12px;color:#e05688;">ပုံများကို ဘေးသို့ရွှေ့ကြည့်ပါ</p>':''}<h2>${esc(p.name)}</h2><p>${esc(p.description)}</p><p class="pr">Price: ${Number(p.price||0).toLocaleString()} MMK</p><p class="st">Stock: ${st}</p><p>Barcode: ${esc(p.barcode)} ${p.tag?`#${esc(p.tag)}`:''}</p><div class="qc"><button class="qb" onclick="cQ(-1)">-</button><input id="qI" type="number" class="qi" min="1" max="${st}" value="1"><button class="qb" onclick="cQ(1)">+</button></div><button class="ob" onclick="aC()" ${st===0?'disabled':''}>Add to Cart</button><p><a href="javascript:window.close()" style="color:#e05688">ပြန်ထွက်မည်</a></p></div><script>function cQ(d){const i=document.getElementById('qI');i.value=Math.max(1,Math.min(parseInt(i.max),(parseInt(i.value||1)+d)));}function aC(){const q=parseInt(document.getElementById('qI').value)||1;if(window.opener&&window.opener.updateCart){window.opener.updateCart("${esc(p.barcode)}",q)}}<\/script></body></html>`);nW.document.close()}
+function openProductDetail(b){
+  const p=getProduct(b);if(!p)return;
+  const nW=window.open('','_blank');if(!nW)return;
+  const st=parseInt(p.stock)||0,imgs=getValidImages(p),pi=getPriceInfo(p);
+  const prHtml=pi.hasDisc?`<p class="pr"><span style="font-size:15px;color:#a08790;text-decoration:line-through;margin-right:6px">${pi.org.toLocaleString()}</span>${pi.fin.toLocaleString()} MMK <span style="background:#ffe0eb;color:#d6336c;font-size:13px;padding:2px 8px;border-radius:10px">-${pi.pct}%</span></p>`:`<p class="pr">Price: ${pi.org.toLocaleString()} MMK</p>`;
+  nW.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(p.name||'Details')}</title><style>body{font-family:Arial;margin:15px;background:#fff5f8}.box{max-width:550px;margin:auto;background:#fff;padding:18px;border-radius:20px;border:1.5px solid #ffe0eb}.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px}.sl img{flex:0 0 100%;width:100%;scroll-snap-align:start;border-radius:14px}h2{color:#e05688;margin:10px 0}.pr{font-size:22px;font-weight:bold;color:#e05688}.st{color:${st>0?'#2e9e5b':'#e04f5f'};font-weight:bold}.qc{display:flex;align-items:center;margin:12px 0}.qb{width:34px;height:34px;background:#ffe8f0;color:#e05688;border:none;border-radius:50%;font-size:16px;font-weight:bold}.qi{width:55px;text-align:center;margin:0 8px;padding:4px;font-size:16px;border:1px solid #ffd4e3;border-radius:10px}.ob{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border:none;padding:10px 18px;font-size:15px;border-radius:20px;cursor:pointer;font-weight:bold}</style></head><body><div class="box"><div class="sl">${imgs.map(i=>`<img src="${i}"/>`).join('')}</div>${imgs.length>1?'<p style="text-align:center;font-size:12px;color:#e05688;">ပုံများကို ဘေးသို့ရွှေ့ကြည့်ပါ</p>':''}<h2>${esc(p.name)}</h2><p>${esc(p.description)}</p>${prHtml}<p class="st">Stock: ${st}</p><p>Barcode: ${esc(p.barcode)} ${p.tag?`#${esc(p.tag)}`:''}</p><div class="qc"><button class="qb" onclick="cQ(-1)">-</button><input id="qI" type="number" class="qi" min="1" max="${st}" value="1"><button class="qb" onclick="cQ(1)">+</button></div><button class="ob" onclick="aC()" ${st===0?'disabled':''}>Add to Cart</button><p><a href="javascript:window.close()" style="color:#e05688">ပြန်ထွက်မည်</a></p></div><script>function cQ(d){const i=document.getElementById('qI');i.value=Math.max(1,Math.min(parseInt(i.max),(parseInt(i.value||1)+d)));}function aC(){const q=parseInt(document.getElementById('qI').value)||1;if(window.opener&&window.opener.updateCart){window.opener.updateCart("${esc(p.barcode)}",q)}}<\/script></body></html>`);nW.document.close();
+}
 
 gid('searchInput').addEventListener('input',()=>{
   const q=gid('searchInput').value.trim();
   if(!q){
-    if(cCat)renderProducts(filteredItems(),'productGrid');
+    if(isDisc)renderProducts(getDiscountItems(),'productGrid');
+    else if(cCat)renderProducts(filteredItems(),'productGrid');
     else switchTab('home');
     return;
   }
-  cCat=null;tF=null;isNew=false;
+  cCat=null;tF=null;isNew=false;isDisc=false;
+  if(gid('discFilterBar'))gid('discFilterBar').style.display='none';
   ['homeView','cartModal','websiteOrderModal','historyModal'].forEach(k=>{const e=gid(k);if(e)e.style.display='none'});
   gid('catalogView').style.display='block';
   gid('categoryButtons').style.display='none';
