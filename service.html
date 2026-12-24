@@ -19,21 +19,13 @@
     .pin-in{width:100%;padding:13px 14px;font-size:22px;letter-spacing:8px;text-align:center;border:1.5px solid #e6d3d9;border-radius:16px;background:#fcf8f9;color:var(--txt);outline:none;font-weight:800;margin-bottom:14px}
     .pin-in:focus{border-color:var(--pri);background:#fff}
     .l-btn{width:100%;padding:14px;border:none;border-radius:18px;font-size:15px;font-weight:800;background:linear-gradient(135deg,#c97f95,#b06078);color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(176,96,120,.28)}
-    .l-btn:disabled{opacity:.6}
+    .l-btn:active{transform:scale(.98)}
+    .l-btn:disabled{opacity:.6;cursor:wait}
     .l-err{min-height:18px;margin-top:10px;font-size:12.5px;color:#d32f2f;font-weight:600}
     #hubApp{display:none;width:100%;height:100vh;height:100dvh;flex-direction:column;position:relative;overflow:hidden}
     #hubApp.active{display:flex}
-    .hub-top{flex:0 0 auto;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 14px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:100}
-    .ht-left{display:flex;align-items:center;gap:9px;min-width:0}
-    .ht-avt{width:34px;height:34px;border-radius:50%;background:var(--pri-l);color:var(--pri-d);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-    .ht-info{min-width:0}
-    .ht-name{font-size:13.5px;font-weight:800;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .ht-role{font-size:10px;font-weight:700;color:var(--pri-d);background:var(--pri-l);padding:1px 7px;border-radius:10px;display:inline-block;margin-left:4px}
-    .ht-sub{font-size:10.5px;color:var(--mut)}
-    .ht-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
-    .ht-btn{border:1px solid var(--line);background:#fff;color:var(--pri-d);border-radius:12px;padding:6px 10px;font-size:11.5px;font-weight:700;cursor:pointer}
-    .hub-views{flex:1 1 auto;position:relative;width:100%;overflow:hidden;background:#fff}
-    .hub-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;display:none}
+    .hub-views{flex:1 1 auto;position:relative;width:100%;overflow:hidden;background:#fff;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+    .hub-frame{width:100%;height:100%;border:0;background:#fff;display:none}
     .hub-frame.active{display:block}
     .bnav-wrap{position:fixed;bottom:0;left:0;right:0;padding:0 10px calc(10px + env(safe-area-inset-bottom));z-index:9999;pointer-events:none}
     .bnav{pointer-events:auto;max-width:560px;margin:0 auto;background:rgba(255,255,255,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.95);border-radius:26px;padding:6px 8px;display:flex;align-items:center;justify-content:space-around;gap:2px;box-shadow:0 10px 30px rgba(143,66,88,.18),0 2px 8px rgba(0,0,0,.05)}
@@ -48,27 +40,14 @@
 
 <div id="loginWrap">
   <div class="l-card">
-    <input type="text" id="hubUser" class="usr-in" placeholder="username" autocomplete="username" onkeypress="if(event.key==='Enter')gid('hubPin').focus()" />
-    <input type="password" id="hubPin" class="pin-in" maxlength="6" inputmode="numeric" placeholder="••••••" autocomplete="current-password" onkeypress="if(event.key==='Enter')doHubLogin()" />
-    <button type="button" class="l-btn" id="hubLoginBtn" onclick="doHubLogin()">Login</button>
+    <input type="text" id="hubUser" class="usr-in" placeholder="username" autocomplete="username" />
+    <input type="password" id="hubPin" class="pin-in" maxlength="6" inputmode="numeric" placeholder="••••••" autocomplete="current-password" />
+    <button type="button" class="l-btn" id="hubLoginBtn">Login</button>
     <div class="l-err" id="hubErr"></div>
   </div>
 </div>
 
 <div id="hubApp">
-  <div class="hub-top">
-    <div class="ht-left">
-      <div class="ht-avt" id="htAvt">Q</div>
-      <div class="ht-info">
-        <div class="ht-name"><span id="htName">User</span><span class="ht-role" id="htRole">ROLE</span></div>
-        <div class="ht-sub" id="htViewTitle">Service Dashboard</div>
-      </div>
-    </div>
-    <div class="ht-right">
-      <button type="button" class="ht-btn" onclick="reloadCurrentFrame()">🔄 Reload</button>
-      <button type="button" class="ht-btn" onclick="hubLogout()">🚪 Logout</button>
-    </div>
-  </div>
   <div class="hub-views" id="hubViews">
     <iframe id="fr-orders" class="hub-frame" title="Order Taking System"></iframe>
     <iframe id="fr-stock" class="hub-frame" title="Stock Checker"></iframe>
@@ -79,32 +58,18 @@
   <div class="bnav-wrap"><div class="bnav" id="hubNav"></div></div>
 </div>
 
-<!-- ===== 1. ORDER TAKING V2 ===== -->
-<template id="tpl-orders"><!DOCTYPE html><html lang="my"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#f8f9fc;color:#1e1e24;line-height:1.5;padding-bottom:92px}.wrap{max-width:1120px;margin:0 auto;padding:16px 12px 24px}.card-box{background:#fff;border:1px solid #eceef2;border-radius:20px;padding:18px 16px;box-shadow:0 6px 20px rgba(0,0,0,.04);margin-bottom:14px}.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;padding:12px 16px;background:#fff;border:1px solid #eceef2;border-radius:18px}.pill{background:#f3f4f8;color:#2e2a5c;padding:5px 11px;border-radius:14px;font-size:12px;font-weight:700}.btn{width:100%;padding:12px 14px;border:none;border-radius:14px;font-size:14px;font-weight:700;cursor:pointer}.btn-accent{background:#6c63ff;color:#fff;margin-top:10px}.btn-soft{background:#f3f4f8;color:#444;width:auto;padding:7px 12px;border-radius:12px;font-size:12px}textarea.order-ta{width:100%;min-height:130px;padding:12px;border:1.5px solid #e2e4ec;border-radius:14px;background:#f8f9fc;font-size:14px;outline:none}.status-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:9px 12px;background:#fff;border:1px solid #eceef2;border-radius:14px;font-size:12.5px;color:#555}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:768px){.grid{grid-template-columns:repeat(3,1fr)}}@media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr)}}.prod-card{background:#fff;border:1.5px solid #eceef2;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}.prod-card.checked{background:#eef7ff;border-color:#4a90e2}.img-wrap{position:relative;width:100%;padding-top:90%;background:#f8f9fc}.img-wrap img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;padding:8px}.prod-body{padding:12px;flex:1;display:flex;flex-direction:column}.prod-name{font-size:13.5px;font-weight:700;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.meta-line{display:flex;justify-content:space-between;font-size:12px;color:#666;margin-bottom:4px}.qty-badge{color:#d81b60!important;font-size:13.5px}.price-val{color:#6c63ff!important;font-weight:800}.check-btn{margin-top:10px;width:100%;padding:10px;border-radius:12px;border:1.5px solid #e2e4ec;background:#f8f9fc;font-size:12.5px;font-weight:700;cursor:pointer}.prod-card.checked .check-btn{background:#27ae60;border-color:#27ae60;color:#fff}</style></head><body><div class="wrap"><div class="topbar"><div><b>📋 Order Taking System V2</b></div><div style="display:flex;gap:8px;align-items:center"><span class="pill" id="progressPill">Checked: 0 / 0</span><button class="btn btn-soft" onclick="resetChecks()">↺ Uncheck All</button></div></div><div class="card-box"><label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">Customer Order List ကို Paste လုပ်ပါ</label><textarea id="orderInput" class="order-ta" placeholder="- Product Name (Barcode: 12345) x2 = 5000 MMK..."></textarea><button class="btn btn-accent" onclick="processOrder()">🔎 ပစ္စည်းများကို ရှာဖွေပြသပါ</button></div><div class="status-bar"><span id="statusMsg">Data များကို ဆွဲယူနေပါသည်...</span><button class="btn btn-soft" onclick="fetchProducts()">🔄 Reload</button></div><div class="grid" id="orderGrid"></div></div><script>const sheetURL='https://docs.google.com/spreadsheets/d/e/2PACX-1vTIPF8a9TWTSt4W4u0CFRY-P4Vxk263gHeilyoCUhLI-qTcHN5ctEVO5Hz6pV9l76_y97l0zgstPWc9/pub?output=tsv',gid=i=>document.getElementById(i),E=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let allItems=[],cur=0;async function fetchProducts(){gid('statusMsg').textContent='⏳ Data ဆွဲယူနေပါသည်...';try{const r=await fetch(sheetURL,{cache:'no-store'}),rows=(await r.text()).trim().split('\n').map(x=>x.split('\t')),ks=(rows.shift()||[]).map(k=>k.trim().toLowerCase());allItems=rows.map(rw=>{const o={};ks.forEach((k,i)=>o[k]=rw[i]?rw[i].trim():'');return o});gid('statusMsg').textContent='✅ Data အဆင်သင့်ဖြစ်ပါပြီ။ Order List Paste လုပ်ပါ။'}catch(e){gid('statusMsg').textContent='❌ Reload ပြန်နှိပ်ပါ'}}function getImg(p){let u=p.image||p.image1||'';if(u.includes('drive.google.com/')){const m=u.match(/[-\w]{25,}/);if(m)return'https://lh3.googleusercontent.com/d/'+m[0]}return u||'https://via.placeholder.com/300?text=No+Image'}function up(){gid('progressPill').textContent='Checked: '+document.querySelectorAll('.prod-card.checked').length+' / '+cur}function tgl(b){const c=b.closest('.prod-card'),on=c.classList.toggle('checked');b.textContent=on?'✅ ထည့်ပြီးပါပြီ (Tap to Undo)':'☐ ပစ္စည်းထည့်ပြီးပြီ';up()}function resetChecks(){document.querySelectorAll('.prod-card').forEach(c=>{c.classList.remove('checked');const b=c.querySelector('.check-btn');if(b)b.textContent='☐ ပစ္စည်းထည့်ပြီးပြီ'});up()}function processOrder(){if(!allItems.length){gid('statusMsg').textContent='⏳ Data ဆွဲယူနေဆဲပါ...';return}const m=[];gid('orderInput').value.split('\n').forEach(raw=>{const l=raw.trim();if(!l)return;let bc=(l.match(/Barcode:\s*([A-Za-z0-9_-]+)/i)||[])[1];if(!bc){const f=allItems.find(p=>p.barcode&&l.includes(p.barcode));if(f)bc=f.barcode}if(bc){const p=allItems.find(x=>x.barcode===bc);if(p)m.push({p,q:parseInt((l.match(/x\s*(\d+)/i)||[])[1]||1,10)})}});const g=gid('orderGrid');g.innerHTML='';cur=m.length;up();if(!m.length){g.innerHTML='<div class="card-box" style="grid-column:1/-1;text-align:center;color:#e74c3c">Order list ထဲတွင် ပစ္စည်းရှာမတွေ့ပါ။</div>';return}m.forEach(({p,q})=>{const d=document.createElement('div');d.className='prod-card';d.innerHTML=`<div class="img-wrap"><img src="${getImg(p)}" onerror="this.src='https://via.placeholder.com/300?text=No+Image'"></div><div class="prod-body"><div class="prod-name">${E(p.name||'N/A')}</div><div class="meta-line"><span>Code:</span><b>${E(p.barcode||'-')}</b></div><div class="meta-line"><span>Category:</span><b>${E(p.category||'-')}</b></div><div class="meta-line"><span>Qty:</span><b class="qty-badge">${q} ခု</b></div><div class="meta-line"><span>Price:</span><b class="price-val">${E(p.price||'0')} MMK</b></div><button class="check-btn" onclick="tgl(this)">☐ ပစ္စည်းထည့်ပြီးပြီ</button></div>`;g.appendChild(d)})}fetchProducts();<\/script></body></html></template>
-
-<!-- ===== 2. STOCK CHECKER ===== -->
-<template id="tpl-stock"><!DOCTYPE html><html lang="my"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><style>:root{--bg:#fff;--c:#fff;--b:#eceef2;--t:#1e1e24;--m:#666;--i:#f8f9fc}*{margin:0;padding:0;box-sizing:border-box}body{font-family:sans-serif;background:var(--bg);color:var(--t);padding:10px 10px 92px}.bx{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:12px;margin-bottom:10px}.f{display:flex;justify-content:space-between;align-items:center;gap:8px}.sx{width:100%;padding:9px 12px;border:1.5px solid var(--b);border-radius:13px;background:var(--i);margin-bottom:8px;font-size:13px}.fr{display:flex;gap:6px;margin-bottom:8px}.fb{flex:1;padding:8px;border:1px solid var(--b);background:var(--i);border-radius:12px;font-size:12px;font-weight:700;cursor:pointer}.fb.act{background:#1e1e24;color:#fff}.b{width:100%;padding:12px;border:0;border-radius:16px;background:#1e1e24;color:#fff;font-weight:700;cursor:pointer;margin-bottom:10px}.cd{display:flex;justify-content:space-between;background:#fff;border:1px solid var(--b);border-radius:14px;padding:11px;margin-bottom:8px}.cd.fl{background:#f3f2ff;border-color:#6c63ff}.cd.rc{border:1.5px solid #f6a9a7;background:#fff6f6}.cr{display:flex;flex-direction:column;align-items:center;width:88px;gap:5px}.cr img{width:68px;height:68px;object-fit:cover;border-radius:10px}.stp{display:flex;border:1px solid var(--b);border-radius:9px;width:100%;background:var(--i)}.stb{width:25px;height:28px;border:0;background:0;font-weight:700;cursor:pointer}.qi{flex:1;width:100%;text-align:center;border:0;background:0;font-weight:700}.cbc{font-size:11px;color:var(--m)}#tst{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#1e1e24;color:#fff;padding:8px 16px;border-radius:20px;font-size:12px;opacity:0;transition:.25s;pointer-events:none}#tst.on{opacity:1}#tst.ok{background:#27ae60}#tst.err{background:#e74c3c}</style></head><body><div class="bx"><input id="si" class="sx" placeholder="🔍 နာမည် / Barcode..." oninput="sq=this.value.trim();rP()"><div class="fr"><button class="fb act" data-f="u" onclick="sF('u')">မစစ်ရသေး</button><button class="fb" data-f="t" onclick="sF('t')">စစ်ပြီးခဲ့သော</button></div><button class="b" id="sb" onclick="sRep()">🚀 Report ပို့မည်</button></div><div id="pl">ဒေတာများ ဆွဲယူနေသည်...</div><div id="tst"></div><script>const API='https://script.google.com/macros/s/AKfycbypgUFMQv_5_WXhX8VWZhMq0s3tVjJkvcMLxCcFipN8YLfUth2Ffp0mEpirq6SizpmM1Q/exec',TSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vTIPF8a9TWTSt4W4u0CFRY-P4Vxk263gHeilyoCUhLI-qTcHN5ctEVO5Hz6pV9l76_y97l0zgstPWc9/pub?output=tsv',NI='https://via.placeholder.com/85',$=i=>document.getElementById(i),K=s=>String(s||'').trim().toLowerCase(),E=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function gLS(k){try{return localStorage.getItem(k)||''}catch(e){try{return parent.localStorage.getItem(k)||''}catch(e2){return''}}}let T=gLS('qod_token'),U={};try{U=JSON.parse(gLS('qod_user')||'{}')}catch(e){}let inv=[],cf='u',sq='',cD=new Set(),cH=[],tP=[],caM={},caL={},imM={};function ts(m,t){const e=$('tst');e.textContent=m;e.className='on '+(t||'');setTimeout(()=>e.className='',2600)}async function api(a,d){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:a,token:T,...d}),cache:'no-store'}),j=await r.json();if(!j.ok)throw new Error(j.error||'Error');return j}async function lT(){const r=await fetch(TSV+'&t='+Date.now(),{cache:'no-store'}),rows=(await r.text()).trim().split('\n').map(x=>x.split('\t')),ks=rows[0].map(K);tP=[];caM={};caL={};imM={};for(let i=1;i<rows.length;i++){const o={};ks.forEach((k,x)=>o[k]=rows[i][x]?rows[i][x].trim():'');if(!o.name)continue;if(o.image)imM[o.name]=o.image;if(o.category){caM[o.name]=caL[K(o.name)]=o.category}tP.push({img:o.image||'',name:o.name,cat:o.category||'',stk:+o.stock||0,bc:o.barcode||''})}}async function lI(){const el=$('pl');el.innerHTML='<p style="text-align:center;padding:20px">ဆွဲယူနေသည်...</p>';try{const[me,rec]=await Promise.all([api('getMe',{}),api('getMyRecheckTasks',{}),lT()]);U=me.user;cD=new Set();cH=[];const h=await api('getHistory',{}),cy=U?.categoryCycles||{},cut=new Date(Date.now()-3*864e5).toISOString().slice(0,10);(h.history||[]).forEach(x=>{const ht=String(x.time||'').trim();(x.items||[]).forEach(it=>{const k=K(it.name),c=caL[k]||caM[it.name]||'',st=cy[c]||'';if((st?ht>=st:ht>=cut)&&!cD.has(k)){cD.add(k);cH.push({...it,t:x.time})}})});const rm={};(rec.tasks||[]).forEach(t=>rm[K(t.name)]={by:t.assignedBy});const rL=Object.keys(rm),ia=['admin','owner'].includes(K(U.role)),ac=(U.allowedCategories||[]).map(c=>c.trim());inv=[];tP.forEach(p=>{const k=K(p.name);if(rL.includes(k))return inv.push({...p,cnt:null,ir:1,aby:rm[k].by||''});if(!ia&&(!ac.includes(p.cat)||cD.has(k)))return;inv.push({...p,cnt:null,ir:0,aby:''})});inv.sort((a,b)=>b.ir-a.ir||b.stk-a.stk);rP()}catch(e){el.innerHTML='<p style="color:#e74c3c;text-align:center">'+E(e.message)+'</p>'}}function rP(){const el=$('pl'),ql=sq.toLowerCase();if(cf==='t'){const ft=cH.filter(it=>!ql||it.name.toLowerCase().includes(ql)||String(it.barcode||'').toLowerCase().includes(ql));el.innerHTML=!ft.length?'<p style="text-align:center;color:#888">စစ်ထားတာ မရှိသေးပါ</p>':ft.map(it=>`<div class="cd"><div style="flex:1"><b>${E(it.name)}</b><p class="cbc">BC: ${E(it.barcode)}</p><b style="font-size:12.5px">စစ်ပြီး: ${it.counted}</b><div class="cbc">${E(it.t)}</div></div><div class="cr"><img src="${E(imM[it.name]||NI)}" onerror="this.src='${NI}'"></div></div>`).join('');return}const fl=inv.filter(it=>!ql||it.name.toLowerCase().includes(ql)||it.bc.toLowerCase().includes(ql));el.innerHTML=!fl.length?'<p style="text-align:center;color:#888">စစ်ဆေးရန် ပစ္စည်း မကျန်တော့ပါ</p>':fl.map(it=>{const x=inv.indexOf(it);return`<div class="cd ${it.cnt!==null?'fl':''} ${it.ir?'rc':''}" id="c-${x}"><div style="flex:1;padding-right:8px"><b>${E(it.name)}</b>${it.ir?' <span style="color:#e74c3c;font-size:11px">(ပြန်စစ်)</span>':''}<p class="cbc">BC: ${E(it.bc)} | Stock: ${it.stk} | ${E(it.cat||'-')}</p></div><div class="cr"><img src="${E(it.img)}" onerror="this.src='${NI}'"><div class="stp"><button class="stb" onclick="st(${x},-1)">-</button><input type="number" class="qi" id="i-${x}" value="${it.cnt??''}" oninput="vQ(${x},this.value===''?null:+this.value)" inputmode="numeric"><button class="stb" onclick="st(${x},1)">+</button></div></div></div>`}).join('')}function st(x,d){const i=$('i-'+x),v=Math.max(0,(+i.value||0)+d);i.value=v;vQ(x,v)}function vQ(x,v){const it=inv[x];if(!it)return;it.cnt=(v!==null&&!isNaN(v))?v:null;$('c-'+x)?.classList.toggle('fl',it.cnt!==null)}function sF(f){cf=f;document.querySelectorAll('.fb').forEach(b=>b.classList.toggle('act',b.dataset.f===f));rP()}async function sRep(){const its=inv.filter(i=>i.cnt!==null);if(!its.length)return ts('စာရင်း ဖြည့်သွင်းပေးပါ','err');const b=$('sb');b.disabled=1;b.textContent='ပို့နေသည်...';try{await api('submitReport',{items:its.map(i=>({name:i.name,barcode:i.bc,counted:i.cnt,stock:i.stk})),accuracy:Math.round(its.filter(i=>i.cnt===i.stk).length/its.length*100),deviceInfo:navigator.userAgent});ts('✅ ပို့ပြီးပါပြီ ('+its.length+' ခု)','ok');await lI()}catch(e){ts('❌ '+e.message,'err')}finally{b.disabled=0;b.textContent='🚀 Report ပို့မည်'}}lI();<\/script></body></html></template>
-
-<!-- ===== 3. MANAGER PORTAL ===== -->
-<template id="tpl-manager"><!DOCTYPE html><html lang="my"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><style>*{box-sizing:border-box}body{margin:0;padding:12px 12px 92px;font-family:Arial,sans-serif;background:#FFF8E1;color:#333}.panel{background:#fff;border-radius:20px;padding:16px;margin-bottom:16px;border:1px solid #FFE082}.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.dash-btn{background:#FFFDE7;border:1.5px solid #FFE082;border-radius:14px;padding:12px;text-align:center}.num{font-size:22px;font-weight:800;color:#F57C00}.lbl{font-size:11.5px;color:#666}.search-box{width:100%;padding:12px 16px;border:2px solid #FFE082;border-radius:24px;margin-bottom:14px;font-size:14px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:768px){.grid{grid-template-columns:repeat(4,1fr)}}.card{background:#fff;border-radius:16px;border:1px solid #FFE082;overflow:hidden;text-align:center;padding:10px}.card img{width:100%;height:120px;object-fit:contain}</style></head><body><div class="panel"><div class="dashboard-grid"><div class="dash-btn"><div class="num" id="tP">0</div><div class="lbl">Total Product</div></div><div class="dash-btn"><div class="num" id="oS" style="color:#EF5350">0</div><div class="lbl">Out of Stock</div></div><div class="dash-btn"><div class="num" id="lS" style="color:#FFB300">0</div><div class="lbl">Low Stock</div></div><div class="dash-btn"><div class="num" id="nI" style="color:#9C27B0">0</div><div class="lbl">ပုံမရှိ</div></div></div></div><div class="panel"><input id="sq" class="search-box" placeholder="🔍 Barcode / နာမည်..." oninput="r()"><div class="grid" id="pg">Data ခေါ်နေပါသည်...</div></div><script>const EP="https://script.google.com/macros/s/AKfycbz4COtUjBfjtxGPkDk00YcDyjQ3qlTY1YpYSC_EYn9U7LvqU9AC4IkTXsrJfbb-jIUliw/exec",E=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function gTk(){try{return localStorage.getItem('qod_token')||''}catch(e){try{return parent.localStorage.getItem('qod_token')||''}catch(e2){return''}}}let ps=[];async function load(){try{const r=await fetch(EP+'?action=getAllProducts&token='+encodeURIComponent(gTk()),{cache:'no-store'}),j=await r.json();if(!j.ok){document.getElementById('pg').textContent=j.msg||'Access Denied';return}ps=j.data||[];let o=0,l=0,n=0;ps.forEach(p=>{const s=+p.stock||0;if(s===0)o++;if(s>0&&s<=5)l++;if(!p.image)n++});document.getElementById('tP').textContent=ps.length;document.getElementById('oS').textContent=o;document.getElementById('lS').textContent=l;document.getElementById('nI').textContent=n;r()}catch(e){document.getElementById('pg').textContent='Error loading'}}function r(){const q=document.getElementById('sq').value.toLowerCase(),f=ps.filter(p=>!q||String(p.name||'').toLowerCase().includes(q)||String(p.barcode||'').toLowerCase().includes(q)).slice(0,80);document.getElementById('pg').innerHTML=f.map(p=>{let im=p.image||'https://via.placeholder.com/150?text=No+Img';if(im.includes('drive.google.com/')){const m=im.match(/[-\w]{25,}/);if(m)im='https://lh3.googleusercontent.com/d/'+m[0]}return`<div class="card"><img src="${im}" onerror="this.src='https://via.placeholder.com/150'"><div style="font-size:12px;font-weight:700;margin:6px 0">${E(p.name)}</div><div style="color:#F57C00;font-weight:800;font-size:13px">${E(p.price||0)} MMK</div><div style="font-size:11px;color:#666">Stock: ${E(p.stock||0)} | ${E(p.barcode||'')}</div></div>`}).join('')}load();<\/script></body></html></template>
-
-<!-- ===== 4. ADMIN ORDER KANBAN ===== -->
-<template id="tpl-kanban"><!DOCTYPE html><html lang="my"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI',Arial,sans-serif;background:#FAFAF8;color:#2C1810;padding:10px 10px 92px}.srch{width:100%;padding:10px 14px;border:1.5px solid #E8C5C9;border-radius:12px;font-size:13.5px;margin-bottom:10px}.kcol{background:#fff;border:1px solid #F0EBEC;border-radius:14px;margin-bottom:10px;overflow:hidden}.kh{background:linear-gradient(135deg,#B76E79,#8B3A5C);color:#fff;padding:10px 12px;font-size:12px;font-weight:700;display:flex;justify-content:space-between}.oc{padding:11px 12px;border-bottom:1px solid #F5EAEC;font-size:12px}.oid{font-family:monospace;font-weight:700;color:#8B3A5C}</style></head><body><input id="sq" class="srch" placeholder="🔍 Search Order ID / အမည် / ဖုန်း..." oninput="r()"><div id="kb">⏳ Order များ ဖတ်နေပါသည်...</div><script>const API="https://script.google.com/macros/s/AKfycbwOMEKIncZdJjmasA10hjP7oOPME-_4nHt-_os2srsXQjJ0pR1m4DGjQtYTj3rVH3Um/exec",E=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),SL=["ငွေလွှဲမဝင်ပါ ပြန်လည်စစ်ဆေးမှာယူပါ","အော်ဒါစစ်ဆေးနေပါသည်","ငွေလွှဲဝင်ပါသည်","ပစ္စည်းများ ရွေးချယ်ပေးနေပါသည်","အော်ဒါထုတ်ပိုးနေပါသည်","ပို့ဆောင်ရန်စောင့်ဆိုင်းနေပါသည်","Deliveryအပ်နှံပြီးပါပြီ"];function gTk(){try{return localStorage.getItem('qod_token')||''}catch(e){try{return parent.localStorage.getItem('qod_token')||''}catch(e2){return''}}}let all=[];async function load(){try{const res=await fetch(API+"?action=getAllOrders&token="+encodeURIComponent(gTk()),{cache:"no-store"}),d=await res.json();if(!d.ok){document.getElementById('kb').textContent=d.error||'Access Denied';return}all=d.orders||[];r()}catch(e){document.getElementById('kb').textContent='Internet Error'}}function r(){const q=document.getElementById('sq').value.toLowerCase(),f=all.filter(o=>!q||String((o.orderId||'')+(o.name||'')+(o.phone||'')+(o.orderList||'')).toLowerCase().includes(q));document.getElementById('kb').innerHTML=SL.map(s=>{const a=f.filter(o=>o.status===s);return`<div class="kcol"><div class="kh"><span>${s}</span><span>${a.length}</span></div>${a.slice(0,15).map(o=>`<div class="oc"><div class="oid">${E(o.orderId)}</div><div><b>${E(o.name)}</b> • ${E(o.phone)}</div><div style="color:#8B3A5C;font-weight:700">${E(o.amount||0)} MMK</div></div>`).join('')||'<div class="oc" style="color:#bbb">မရှိပါ</div>'}</div>`}).join('')}load();<\/script></body></html></template>
-
-<!-- ===== 5. ACCOUNTING ===== -->
-<template id="tpl-accounting"><!DOCTYPE html><html lang="my"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:sans-serif;background:#fff;color:#1e1e24;padding:12px 12px 92px}.bx{background:#fff;border:1px solid #eceef2;border-radius:16px;padding:14px;margin-bottom:10px}.bx.pk{background:#fce4ec;border-color:#f8bbd0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.kv{font-size:19px;font-weight:800;color:#f06292}.row{display:flex;justify-content:space-between;padding:8px 10px;border:1px solid #eceef2;border-radius:10px;margin-top:6px;font-size:12px}</style></head><body><div id="vw">ဒေတာများ ဆွဲယူနေသည်...</div><script>const API='https://script.google.com/macros/s/AKfycbypgUFMQv_5_WXhX8VWZhMq0s3tVjJkvcMLxCcFipN8YLfUth2Ffp0mEpirq6SizpmM1Q/exec',TSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vTIPF8a9TWTSt4W4u0CFRY-P4Vxk263gHeilyoCUhLI-qTcHN5ctEVO5Hz6pV9l76_y97l0zgstPWc9/pub?output=tsv',fmt=n=>Math.round(+n||0).toLocaleString();function gTk(){try{return localStorage.getItem('qod_token')||''}catch(e){try{return parent.localStorage.getItem('qod_token')||''}catch(e2){return''}}}async function load(){try{const[ar,tr]=await Promise.all([fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'getAccountingData',token:gTk()}),cache:'no-store'}),fetch(TSV+'&t='+Date.now(),{cache:'no-store'})]);const ac=await ar.json();if(!ac.ok){document.getElementById('vw').textContent=ac.error||'Access Denied';return}const rows=(await tr.text()).trim().split('\n').map(x=>x.split('\t')),ks=rows[0].map(k=>k.trim().toLowerCase());let tq=0,tv=0;for(let i=1;i<rows.length;i++){const o={};ks.forEach((k,x)=>o[k]=rows[i][x]?rows[i][x].trim():'');const q=Math.max(0,+o.stock||0);tq+=q;tv+=q*(+o.price||0)}const rcp=ac.receipts||[],gs=rcp.reduce((s,r)=>s+(+r.gs||0),0),ns=rcp.reduce((s,r)=>s+(+r.ns||0),0);document.getElementById('vw').innerHTML=`<div class="bx pk"><b>👑 Stock တန်ဖိုး (Live)</b><div class="g2"><div><div style="font-size:11px;color:#666">အရေအတွက်</div><div class="kv">${fmt(tq)} ခု</div></div><div><div style="font-size:11px;color:#666">စုစုပေါင်းတန်ဖိုး</div><div class="kv">${fmt(tv)} Ks</div></div></div></div><div class="bx"><b>💰 Sales Summary (${rcp.length} ဘောက်ချာ)</b><div class="row"><span>Gross Sales</span><b>${fmt(gs)} Ks</b></div><div class="row"><span>Net Sales</span><b style="color:#f06292">${fmt(ns)} Ks</b></div></div>`}catch(e){document.getElementById('vw').textContent='Error loading accounting data'}}load();<\/script></body></html></template>
-
 <script>
 const AUTH_API='https://script.google.com/macros/s/AKfycbypgUFMQv_5_WXhX8VWZhMq0s3tVjJkvcMLxCcFipN8YLfUth2Ffp0mEpirq6SizpmM1Q/exec';
 const gid=id=>document.getElementById(id);
+
 const TABS=[
-  {id:'orders',ico:'📋',lbl:'Orders',title:'Order Taking System V2',roles:['owner','admin','staff']},
-  {id:'stock',ico:'📦',lbl:'Stock',title:'QOD Stock Checker',roles:['owner','admin','staff']},
-  {id:'manager',ico:'✨',lbl:'Manager',title:'QOD Manager Portal',roles:['owner','admin']},
-  {id:'kanban',ico:'🧾',lbl:'Kanban',title:'QOD Admin Portal',roles:['owner','admin']},
-  {id:'accounting',ico:'📊',lbl:'Account',title:'QOD Accounting',roles:['owner','admin']}
+  {id:'orders',     ico:'📋', lbl:'Orders',  src:'./orders.html',     roles:['owner','admin','staff']},
+  {id:'stock',      ico:'📦', lbl:'Stock',   src:'./stock.html',      roles:['owner','admin','staff']},
+  {id:'manager',    ico:'✨', lbl:'Manager', src:'./manager.html',    roles:['owner','admin']},
+  {id:'kanban',     ico:'🧾', lbl:'Kanban',  src:'./kanban.html',     roles:['owner','admin']},
+  {id:'accounting', ico:'📊', lbl:'Account', src:'./accounting.html', roles:['owner','admin']}
 ];
-let loadedFrames={},activeTab='';
+let loadedFrames={};
 
 function getToken(){try{return String(sessionStorage.getItem('qod_token')||localStorage.getItem('qod_token')||'').trim()}catch(e){return''}}
 function saveSession(tk,u){
@@ -154,18 +119,19 @@ function allowedTabs(u){
 function enterHub(u){
   gid('loginWrap').style.display='none';
   gid('hubApp').classList.add('active');
-  gid('htName').textContent=u.name||'User';
-  gid('htAvt').textContent=(u.name||'Q')[0].toUpperCase();
-  gid('htRole').textContent=String(u.role||'STAFF').toUpperCase();
   const tabs=allowedTabs(u);
-  gid('hubNav').innerHTML=tabs.map(t=>`<button type="button" class="b-item" id="bn-${t.id}" onclick="openTab('${t.id}')"><span class="ico">${t.ico}</span><span class="lbl">${t.lbl}</span></button>`).join('');
+  gid('hubNav').innerHTML=tabs.map(t=>
+    `<button type="button" class="b-item" id="bn-${t.id}" onclick="openTab('${t.id}')">
+       <span class="ico">${t.ico}</span>
+       <span class="lbl">${t.lbl}</span>
+     </button>`
+  ).join('');
   if(tabs.length)openTab(tabs[0].id);
 }
 
 function openTab(id){
-  activeTab=id;
   const meta=TABS.find(t=>t.id===id);
-  if(meta)gid('htViewTitle').textContent=meta.title;
+  if(!meta)return;
   document.querySelectorAll('.b-item').forEach(b=>b.classList.remove('active'));
   const nb=gid('bn-'+id);if(nb)nb.classList.add('active');
   document.querySelectorAll('.hub-frame').forEach(f=>f.classList.remove('active'));
@@ -173,27 +139,15 @@ function openTab(id){
   if(fr){
     fr.classList.add('active');
     if(!loadedFrames[id]){
-      const tpl=gid('tpl-'+id);
-      fr.srcdoc=tpl?tpl.innerHTML:'';
+      fr.src=meta.src;
       loadedFrames[id]=true;
     }
   }
 }
 
-function reloadCurrentFrame(){
-  if(!activeTab)return;
-  const fr=gid('fr-'+activeTab),tpl=gid('tpl-'+activeTab);
-  if(fr&&tpl)fr.srcdoc=tpl.innerHTML;
-}
-
-function hubLogout(){
-  try{['qod_token','qod_user','qod_order_taking_auth'].forEach(k=>{sessionStorage.removeItem(k);localStorage.removeItem(k)})}catch(e){}
-  loadedFrames={};
-  document.querySelectorAll('.hub-frame').forEach(f=>{f.srcdoc='';f.classList.remove('active')});
-  gid('hubApp').classList.remove('active');
-  gid('loginWrap').style.display='flex';
-  gid('hubUser').value='';gid('hubPin').value='';gid('hubErr').textContent='';
-}
+gid('hubLoginBtn').addEventListener('click',doHubLogin);
+gid('hubUser').addEventListener('keydown',e=>{if(e.key==='Enter')gid('hubPin').focus()});
+gid('hubPin').addEventListener('keydown',e=>{if(e.key==='Enter')doHubLogin()});
 
 (async function autoRestore(){
   const tk=getToken();if(!tk)return;
@@ -201,7 +155,7 @@ function hubLogout(){
     const r=await fetch(AUTH_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'getMe',token:tk}),cache:'no-store'});
     const j=await r.json();
     if(j.ok&&j.user){saveSession(tk,j.user);enterHub(j.user)}
-    else{hubLogout()}
+    else{['qod_token','qod_user','qod_order_taking_auth'].forEach(k=>{sessionStorage.removeItem(k);localStorage.removeItem(k)})}
   }catch(e){}
 })();
 </script>
