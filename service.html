@@ -9,9 +9,14 @@
   <meta name="theme-color" content="#fff7f3" />
   <title>QOD Service Dashboard</title>
   <style>
-    :root{--bg:#fdf8f5;--card:#fff;--pri:#b06078;--pri-d:#8f4258;--pri-l:#f5e5ea;--txt:#2d2226;--mut:#7e6a71;--line:#efe2e6;--sh:0 8px 28px rgba(143,66,88,.14)}
+    :root{
+      --bg:#fdf8f5;--card:#fff;--pri:#b06078;--pri-d:#8f4258;--pri-l:#f5e5ea;
+      --txt:#2d2226;--mut:#7e6a71;--line:#efe2e6;--sh:0 8px 28px rgba(143,66,88,.14);
+    }
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
     html,body{width:100%;height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt)}
+
+    /* Login Screen */
     #loginWrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at top right,#f8e6ec,#fdf8f5 60%);z-index:99999}
     .l-card{width:100%;max-width:360px;background:#fff;border:1px solid #f0e0e5;border-radius:24px;padding:26px 22px;text-align:center;box-shadow:var(--sh)}
     .usr-in{width:100%;padding:13px 14px;font-size:16px;text-align:center;border:1.5px solid #e6d3d9;border-radius:16px;background:#fcf8f9;color:var(--txt);outline:none;font-weight:700;margin-bottom:10px}
@@ -22,18 +27,94 @@
     .l-btn:active{transform:scale(.98)}
     .l-btn:disabled{opacity:.6;cursor:wait}
     .l-err{min-height:18px;margin-top:10px;font-size:12.5px;color:#d32f2f;font-weight:600}
-    #hubApp{display:none;width:100%;height:100vh;height:100dvh;flex-direction:column;position:relative;overflow:hidden}
-    #hubApp.active{display:flex}
-    .hub-views{flex:1 1 auto;position:relative;width:100%;overflow:hidden;background:#fff;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
-    .hub-frame{width:100%;height:100%;border:0;background:#fff;display:none}
+
+    /* Main Hub */
+    #hubApp{display:none;width:100%;height:100vh;height:100dvh;position:relative;overflow:hidden;background:#fff}
+    #hubApp.active{display:block}
+
+    /* Full-screen iframe layer */
+    .hub-views{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;background:#fff}
+    .hub-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;display:none}
     .hub-frame.active{display:block}
-    .bnav-wrap{position:fixed;bottom:0;left:0;right:0;padding:0 10px calc(10px + env(safe-area-inset-bottom));z-index:9999;pointer-events:none}
-    .bnav{pointer-events:auto;max-width:560px;margin:0 auto;background:rgba(255,255,255,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.95);border-radius:26px;padding:6px 8px;display:flex;align-items:center;justify-content:space-around;gap:2px;box-shadow:0 10px 30px rgba(143,66,88,.18),0 2px 8px rgba(0,0,0,.05)}
-    .b-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:none;color:#9d878f;padding:7px 2px;border-radius:18px;cursor:pointer;font-weight:700;transition:all .18s;min-width:0}
+
+    /* Floating Top Sticky Bar (Pill Only) */
+    .tnav-wrap{
+      position:fixed;top:0;left:0;right:0;
+      padding:calc(10px + env(safe-area-inset-top)) 12px 0;
+      z-index:9998;pointer-events:none;
+    }
+    .tnav{
+      pointer-events:auto;max-width:560px;margin:0 auto;
+      background:rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+      border:1px solid rgba(255,255,255,.95);border-radius:26px;padding:6px 10px 6px 12px;
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
+      box-shadow:0 8px 24px rgba(143,66,88,.16),0 2px 6px rgba(0,0,0,.05);
+    }
+    .tn-left{display:flex;align-items:center;gap:8px;min-width:0}
+    .tn-avt{
+      width:30px;height:30px;border-radius:50%;background:var(--pri-l);color:var(--pri-d);
+      font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    }
+    .tn-meta{min-width:0;line-height:1.15}
+    .tn-name{font-size:12.5px;font-weight:800;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tn-role{font-size:9px;font-weight:800;color:var(--pri-d);background:var(--pri-l);padding:1px 6px;border-radius:8px;display:inline-block;margin-left:4px;vertical-align:middle}
+    .tn-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+    .tn-btn{
+      border:1px solid var(--line);background:#fff;color:var(--pri-d);
+      border-radius:16px;padding:6px 11px;font-size:11.5px;font-weight:700;cursor:pointer;
+      display:inline-flex;align-items:center;gap:4px;transition:transform .12s;
+    }
+    .tn-btn:active{transform:scale(.92)}
+    .tn-btn.out{background:#fce4ec;border-color:#f8bbd0;color:#b03052}
+
+    /* Floating Bottom Sticky Bar (Pill Only) */
+    .bnav-wrap{
+      position:fixed;bottom:0;left:0;right:0;
+      padding:0 12px calc(12px + env(safe-area-inset-bottom));
+      z-index:9999;pointer-events:none;
+    }
+    .bnav{
+      pointer-events:auto;max-width:540px;margin:0 auto;
+      background:rgba(255,255,255,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+      border:1px solid rgba(255,255,255,.95);border-radius:28px;padding:6px 8px;
+      display:flex;align-items:center;justify-content:space-around;gap:2px;
+      box-shadow:0 10px 30px rgba(143,66,88,.2),0 2px 8px rgba(0,0,0,.06);
+    }
+    .b-item{
+      flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+      background:none;border:none;color:#9d878f;padding:7px 2px;border-radius:20px;
+      cursor:pointer;font-weight:700;transition:all .18s;min-width:0;
+    }
     .b-item:active{transform:scale(.92)}
     .b-item .ico{font-size:18px;line-height:1}
     .b-item .lbl{font-size:10px;line-height:1.1;white-space:nowrap}
-    .b-item.active{background:linear-gradient(135deg,#c97f95,#b06078);color:#fff;box-shadow:0 4px 12px rgba(176,96,120,.28)}
+    .b-item.active{
+      background:linear-gradient(135deg,#c97f95,#b06078);color:#fff;
+      box-shadow:0 4px 12px rgba(176,96,120,.3);
+    }
+
+    /* Setting Modal */
+    #setModal{
+      display:none;position:fixed;inset:0;background:rgba(45,34,38,.4);
+      backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+      z-index:10000;align-items:center;justify-content:center;padding:18px;
+    }
+    #setModal.open{display:flex}
+    .sm-card{
+      width:100%;max-width:360px;background:#fff;border-radius:24px;padding:20px 18px;
+      box-shadow:0 16px 40px rgba(0,0,0,.18);border:1px solid var(--line);
+    }
+    .sm-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:14px}
+    .sm-head h3{font-size:15.5px;font-weight:800;color:var(--pri-d)}
+    .sm-close{border:none;background:var(--pri-l);color:var(--pri-d);border-radius:50%;width:30px;height:30px;font-weight:800;cursor:pointer}
+    .sm-info{background:#fcf8f9;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:12px;color:var(--mut);line-height:1.5}
+    .sm-info b{color:var(--txt)}
+    .sm-btn{
+      width:100%;padding:12px;border:none;border-radius:14px;font-size:13.5px;font-weight:700;
+      cursor:pointer;margin-bottom:8px;background:var(--pri-l);color:var(--pri-d);
+    }
+    .sm-btn.pri{background:linear-gradient(135deg,#c97f95,#b06078);color:#fff}
+    .sm-btn.out{background:#ffebee;color:#c62828;margin-top:4px;margin-bottom:0}
   </style>
 </head>
 <body>
@@ -48,6 +129,23 @@
 </div>
 
 <div id="hubApp">
+  <!-- Floating Top Sticky Bar -->
+  <div class="tnav-wrap">
+    <div class="tnav">
+      <div class="tn-left">
+        <div class="tn-avt" id="htAvt">Q</div>
+        <div class="tn-meta">
+          <div class="tn-name"><span id="htName">User</span><span class="tn-role" id="htRole">ROLE</span></div>
+        </div>
+      </div>
+      <div class="tn-right">
+        <button type="button" class="tn-btn" id="openSetBtn">⚙️ Setting</button>
+        <button type="button" class="tn-btn out" id="topLogoutBtn">🚪 Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-screen iframe stack -->
   <div class="hub-views" id="hubViews">
     <iframe id="fr-orders" class="hub-frame" title="Order Taking System"></iframe>
     <iframe id="fr-stock" class="hub-frame" title="Stock Checker"></iframe>
@@ -55,7 +153,28 @@
     <iframe id="fr-kanban" class="hub-frame" title="Admin Order Kanban"></iframe>
     <iframe id="fr-accounting" class="hub-frame" title="Accounting"></iframe>
   </div>
-  <div class="bnav-wrap"><div class="bnav" id="hubNav"></div></div>
+
+  <!-- Floating Bottom Sticky Bar -->
+  <div class="bnav-wrap">
+    <div class="bnav" id="hubNav"></div>
+  </div>
+</div>
+
+<!-- Setting Modal -->
+<div id="setModal">
+  <div class="sm-card">
+    <div class="sm-head">
+      <h3>⚙️ Setting</h3>
+      <button type="button" class="sm-close" id="closeSetBtn">✕</button>
+    </div>
+    <div class="sm-info" id="smInfo">
+      User: <b id="smUser">-</b><br />
+      Role: <b id="smRole">-</b>
+    </div>
+    <button type="button" class="sm-btn pri" id="reloadTabBtn">🔄 လက်ရှိစာမျက်နှာ Reload လုပ်မည်</button>
+    <button type="button" class="sm-btn" id="reloadAllBtn">⚡ Dashboard အားလုံး Refresh လုပ်မည်</button>
+    <button type="button" class="sm-btn out" id="modalLogoutBtn">🚪 Logout (အကောင့်မှ ထွက်မည်)</button>
+  </div>
 </div>
 
 <script>
@@ -69,16 +188,45 @@ const TABS=[
   {id:'kanban',     ico:'🧾', lbl:'Kanban',  src:'./kanban.html',     roles:['owner','admin']},
   {id:'accounting', ico:'📊', lbl:'Account', src:'./accounting.html', roles:['owner','admin']}
 ];
-let loadedFrames={};
+let loadedFrames={},activeTab='',memToken='',memUser=null;
 
-function getToken(){try{return String(sessionStorage.getItem('qod_token')||localStorage.getItem('qod_token')||'').trim()}catch(e){return''}}
+function getToken(){
+  try{return String(sessionStorage.getItem('qod_token')||localStorage.getItem('qod_token')||memToken||'').trim()}
+  catch(e){return memToken}
+}
 function saveSession(tk,u){
+  memToken=tk;memUser=u;
   try{
     sessionStorage.setItem('qod_token',tk);localStorage.setItem('qod_token',tk);
     sessionStorage.setItem('qod_user',JSON.stringify(u));localStorage.setItem('qod_user',JSON.stringify(u));
     sessionStorage.setItem('qod_order_taking_auth','1');
   }catch(e){}
 }
+function clearSession(){
+  memToken='';memUser=null;
+  try{
+    ['qod_token','qod_user','qod_order_taking_auth'].forEach(k=>{
+      sessionStorage.removeItem(k);localStorage.removeItem(k);
+    });
+  }catch(e){}
+}
+
+function injectFramePadding(fr){
+  try{
+    const doc=fr.contentDocument||fr.contentWindow?.document;
+    if(!doc||!doc.head||doc.getElementById('qod-hub-pad'))return;
+    const st=doc.createElement('style');
+    st.id='qod-hub-pad';
+    st.textContent='body{padding-top:68px !important;padding-bottom:92px !important;}';
+    doc.head.appendChild(st);
+  }catch(e){}
+}
+
+document.querySelectorAll('.hub-frame').forEach(fr=>{
+  fr.addEventListener('load',()=>{
+    if(fr.src&&fr.src!=='about:blank')injectFramePadding(fr);
+  });
+});
 
 async function doHubLogin(){
   const userName=gid('hubUser').value.trim(),pin=gid('hubPin').value.trim(),btn=gid('hubLoginBtn'),err=gid('hubErr');
@@ -97,6 +245,7 @@ async function doHubLogin(){
     if(!j.ok){
       err.textContent='❌ '+(j.error||'username သို့မဟုတ် passcode မှားနေပါသည်');
       gid('hubPin').value='';
+      gid('hubPin').focus();
       return;
     }
     saveSession(j.token,j.user);
@@ -117,8 +266,15 @@ function allowedTabs(u){
 }
 
 function enterHub(u){
+  const nm=u.name||'User';
+  const rl=String(u.role||'STAFF').toUpperCase();
   gid('loginWrap').style.display='none';
   gid('hubApp').classList.add('active');
+  gid('htName').textContent=nm;
+  gid('htAvt').textContent=(nm||'Q')[0].toUpperCase();
+  gid('htRole').textContent=rl;
+  gid('smUser').textContent=nm;
+  gid('smRole').textContent=rl;
   const tabs=allowedTabs(u);
   gid('hubNav').innerHTML=tabs.map(t=>
     `<button type="button" class="b-item" id="bn-${t.id}" onclick="openTab('${t.id}')">
@@ -132,6 +288,7 @@ function enterHub(u){
 function openTab(id){
   const meta=TABS.find(t=>t.id===id);
   if(!meta)return;
+  activeTab=id;
   document.querySelectorAll('.b-item').forEach(b=>b.classList.remove('active'));
   const nb=gid('bn-'+id);if(nb)nb.classList.add('active');
   document.querySelectorAll('.hub-frame').forEach(f=>f.classList.remove('active'));
@@ -145,9 +302,51 @@ function openTab(id){
   }
 }
 
+async function hubLogout(){
+  gid('setModal').classList.remove('open');
+  const tk=getToken();
+  try{
+    if(tk){
+      await fetch(AUTH_API,{
+        method:'POST',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({action:'logout',token:tk}),
+        cache:'no-store'
+      });
+    }
+  }catch(e){}
+  finally{
+    clearSession();
+    loadedFrames={};
+    activeTab='';
+    document.querySelectorAll('.hub-frame').forEach(f=>{f.src='about:blank';f.classList.remove('active')});
+    gid('hubNav').innerHTML='';
+    gid('hubApp').classList.remove('active');
+    gid('loginWrap').style.display='flex';
+    gid('hubUser').value='';
+    gid('hubPin').value='';
+    gid('hubErr').textContent='';
+    gid('hubUser').focus();
+  }
+}
+
+function reloadCurrentTab(){
+  gid('setModal').classList.remove('open');
+  const meta=TABS.find(t=>t.id===activeTab);
+  const fr=gid('fr-'+activeTab);
+  if(meta&&fr)fr.src=meta.src;
+}
+
 gid('hubLoginBtn').addEventListener('click',doHubLogin);
 gid('hubUser').addEventListener('keydown',e=>{if(e.key==='Enter')gid('hubPin').focus()});
 gid('hubPin').addEventListener('keydown',e=>{if(e.key==='Enter')doHubLogin()});
+gid('openSetBtn').addEventListener('click',()=>gid('setModal').classList.add('open'));
+gid('closeSetBtn').addEventListener('click',()=>gid('setModal').classList.remove('open'));
+gid('setModal').addEventListener('click',e=>{if(e.target===gid('setModal'))gid('setModal').classList.remove('open')});
+gid('reloadTabBtn').addEventListener('click',reloadCurrentTab);
+gid('reloadAllBtn').addEventListener('click',()=>location.reload());
+gid('topLogoutBtn').addEventListener('click',hubLogout);
+gid('modalLogoutBtn').addEventListener('click',hubLogout);
 
 (async function autoRestore(){
   const tk=getToken();if(!tk)return;
@@ -155,7 +354,7 @@ gid('hubPin').addEventListener('keydown',e=>{if(e.key==='Enter')doHubLogin()});
     const r=await fetch(AUTH_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'getMe',token:tk}),cache:'no-store'});
     const j=await r.json();
     if(j.ok&&j.user){saveSession(tk,j.user);enterHub(j.user)}
-    else{['qod_token','qod_user','qod_order_taking_auth'].forEach(k=>{sessionStorage.removeItem(k);localStorage.removeItem(k)})}
+    else{clearSession()}
   }catch(e){}
 })();
 </script>
