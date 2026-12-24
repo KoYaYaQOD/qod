@@ -1,40 +1,137 @@
-<style>
-*{box-sizing:border-box;word-wrap:break-word;overflow-wrap:anywhere}
-body{margin:0;padding:0;font-family:Arial,sans-serif;background:#FFF8E1;color:#333;transition:.3s}body.dark{background:#121212;color:#E0E0E0}body.dark .panel{background:#1E1E1E;border-color:#333}body.dark .navbar{background:#F57C00}body.dark .panel-head{border-color:#444}body.dark .panel-head h3{color:#FFB300}body.dark .form-input,body.dark .search-box{background:#2C2C2C;border-color:#444;color:#fff}body.dark .category-button{background:#1E1E1E;border-color:#333;color:#E0E0E0}body.dark .card{background:#1E1E1E;border-color:#333}body.dark .card-title{color:#E0E0E0}body.dark .btn-home,body.dark .btn-outline{background:#1E1E1E;color:#FFB300;border-color:#FFB300}body.dark .activity-item{border-color:#333}body.dark .dash-btn,body.dark .dash-cat-item,body.dark .set-box{background:#2C2C2C;border-color:#444}body.dark .dash-btn .num{color:#FFB300}
-#mgrGuard{max-width:380px;margin:48px auto;background:#fff;padding:26px 22px;border-radius:22px;box-shadow:0 10px 30px rgba(245,124,0,.12);border:1.5px solid #FFE082;text-align:center}
-#mgrGuard h2{color:#1e1e24;margin-bottom:12px;font-size:20px;font-weight:800}
-.g-un,.g-pi{width:100%;padding:13px 14px;border:1.5px solid #e2e4ec;border-radius:16px;text-align:center;outline:none;background:#f8f9fc;color:#1e1e24}
-.g-un{font-size:16px;font-weight:700;margin-bottom:8px}
-.g-pi{font-size:24px;letter-spacing:8px;margin-bottom:12px}
-.g-btn{width:100%;padding:13px;border:none;border-radius:16px;background:#1e1e24;color:#fff;font-weight:700;font-size:14px;cursor:pointer}
-.g-btn:disabled{opacity:.55}
-.g-err{color:#e74c3c;font-size:12.5px;margin-top:10px;min-height:18px}
-.g-sub{font-size:11.5px;color:#888;margin-top:6px;min-height:16px}
-.navbar{background:#FFC107;padding:15px 25px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 15px rgba(255,193,7,.4);border-bottom-left-radius:30px;border-bottom-right-radius:30px;margin-bottom:30px}.navbar .logo{font-size:22px;font-weight:bold;color:#fff}.navbar .nav-links{display:flex;gap:8px;flex-wrap:wrap}.navbar .nav-links button{background:#fff;color:#F57C00;border:none;padding:8px 13px;border-radius:20px;font-weight:bold;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.1);font-size:12.5px}.navbar .nav-links button:hover{background:#F57C00;color:#fff}
-.container{max-width:1100px;margin:0 auto;padding:0 15px 40px}
-.form-group{margin-bottom:15px;text-align:left}.form-group label{display:block;font-size:13px;font-weight:bold;color:#616161;margin-bottom:6px}.form-input{width:100%;padding:14px 18px;border:2px solid #FFE082;border-radius:15px;font-size:14px;background:#FFFDE7;color:#333;transition:.3s}.form-input:focus{border-color:#FFB300;outline:none;background:#fff;box-shadow:0 0 12px rgba(255,179,0,.3)}
-select.form-input{appearance:none;background-image:url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23F57C00%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");background-repeat:no-repeat,repeat;background-position:right .7em top 50%,0 0;background-size:.65em auto,100%}
-.btn{background:linear-gradient(135deg,#FFCA28,#F57C00);color:#fff;border:none;padding:12px 24px;border-radius:30px;cursor:pointer;font-size:14px;font-weight:bold;box-shadow:0 6px 15px rgba(245,124,0,.3);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(245,124,0,.4)}.btn-outline{background:#fff;color:#F57C00;border:2px solid #F57C00;box-shadow:none}.btn-outline:hover{background:#FFF3E0}.btn-dark{background:#212121;color:#fff}.btn-dark:hover{background:#000}.btn-danger{background:#d32f2f;color:#fff;box-shadow:0 4px 10px rgba(211,47,47,.2)}.btn-danger:hover{background:#b71c1c}.btn:disabled{background:#ccc;cursor:not-allowed}.btn-home{background:#fff;color:#F57C00;border:2px solid #F57C00;padding:8px 15px;border-radius:20px;font-weight:bold;cursor:pointer;display:none;margin-bottom:20px}
-.panel{background:#fff;border-radius:30px;padding:25px;margin-bottom:25px;box-shadow:0 10px 30px rgba(0,0,0,.04);border:1px solid #FFF3E0}.panel-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed #FFE082;padding-bottom:15px;margin-bottom:25px;flex-wrap:wrap;gap:15px}.panel-head h3{margin:0;color:#F57C00;font-size:20px}
-.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:15px;margin-bottom:25px}.dash-btn{background:#fff;border:2px solid #FFF3E0;border-radius:20px;padding:15px;text-align:center;cursor:pointer;transition:.3s}.dash-btn:hover{border-color:#FFB300;transform:translateY(-3px)}.dash-btn.active{border-color:#FFB300;background:#FFF9C4;box-shadow:0 4px 10px rgba(255,179,0,.2);transform:translateY(-3px)}body.dark .dash-btn.active{background:#3E2723;border-color:#FFB300}
-.dash-btn .num{font-size:24px;font-weight:bold;color:#F57C00;margin-bottom:5px}.dash-btn .lbl{font-size:13px;color:#777;font-weight:bold}
-.dash-cat-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.dash-cat-item{background:#FFFDE7;border:1px solid #FFE082;border-radius:15px;padding:15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}.dash-cat-item:hover{background:#FFF9C4}.dash-cat-name{font-weight:bold;color:#F57C00;font-size:14px}.dash-cat-badge{background:#EF5350;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:bold}.dash-cat-badge.warn{background:#FFB300}
-.search-box{width:100%;padding:15px 25px;border:2px solid #FFE082;border-radius:30px;font-size:15px;outline:none;background:#FFFDE7;margin-bottom:25px}.search-box:focus{border-color:#FFB300;background:#fff}
-.category-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:15px;margin-bottom:25px}.category-button{display:flex;flex-direction:column;align-items:center;background:#fff;color:#555;border:2px solid #FFF3E0;border-radius:20px;padding:15px 10px;font-size:13px;font-weight:bold;cursor:pointer;gap:10px}.category-button:hover{transform:translateY(-3px);border-color:#FFE082}.category-button.active{background:#FFC107;color:#fff;border-color:#FFC107}.category-button img{width:60px;height:60px;object-fit:cover;border-radius:50%;background:#FFF9ED}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}@media(min-width:768px){.grid{grid-template-columns:repeat(3,1fr)}}@media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr);gap:25px}}
-.card{background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.06);display:flex;flex-direction:column;overflow:hidden;border:1px solid #FFF3E0;transition:.3s}.card:hover{transform:translateY(-8px)}.card-img-container{position:relative;width:100%;padding-top:100%;background:#FFF8E1}.card-img-container img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;padding:10px}.card-body{padding:15px 10px;flex-grow:1;display:flex;flex-direction:column;align-items:center;text-align:center}.card-title{font-size:14px;font-weight:bold;color:#424242;margin:0 0 8px;height:2.8em;overflow:hidden}.card-price{font-size:16px;color:#F57C00;font-weight:900;margin:0}.card-stock{font-size:12px;color:#66BB6A;margin:5px 0;font-weight:bold;background:#E8F5E9;padding:3px 8px;border-radius:10px}.card-stock.out{color:#EF5350;background:#FFEBEE}.card-barcode{font-size:14px;color:#555;font-weight:bold;margin:5px 0}.card-tag{font-size:10px;background:#f0f0f0;color:#777;padding:2px 6px;border-radius:10px;margin-bottom:10px}
-.order-btn{background:#212121;color:#fff;border:none;padding:10px;font-size:13px;font-weight:bold;border-radius:20px;margin-top:auto;cursor:pointer;width:100%}.order-btn:hover{background:#F57C00}
-.copy-btn{background:#fce4ec;border:1px solid #f06292;color:#d81b60;font-size:11px;padding:3px 6px;border-radius:6px;cursor:pointer}
-#activityLogList{max-height:300px;overflow-y:auto}.activity-item{padding:10px 0;border-bottom:1px dashed #FFE082;font-size:13px;color:#555}.activity-item .time{font-size:11px;color:#999;display:block;margin-top:3px}
-.noti{padding:15px;border-radius:15px;text-align:center;font-size:14px;font-weight:bold;margin-bottom:20px;display:none}.noti.success{background:#E8F5E9;color:#2E7D32}.noti.error{background:#FFEBEE;color:#C62828}
-#loader{display:none;text-align:center;padding:40px;font-weight:bold;color:#F57C00}.spinner{display:inline-block;width:20px;height:20px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
-.inline-delete-confirm{display:flex;gap:10px;width:100%}.inline-delete-confirm button{flex:1;padding:15px;border-radius:30px;border:none;font-weight:bold;font-size:14px;cursor:pointer;transition:.3s}.btn-cancel-inline{background:#e0e0e0;color:#333}body.dark .btn-cancel-inline{background:#444;color:#fff}.btn-confirm-inline{background:#d32f2f;color:#fff;box-shadow:0 4px 10px rgba(211,47,47,.3)}
-.set-box{background:#FFFDE7;border:1.5px solid #FFE082;border-radius:18px;padding:16px;margin-bottom:14px}
-.set-inp{width:100%;padding:11px 14px;border:1.5px solid #FFE082;border-radius:14px;font-size:16px;letter-spacing:4px;text-align:center;background:#fff;outline:none;margin-top:6px}
-.pt{display:flex;gap:8px;margin-bottom:12px}.pb{flex:1;padding:9px;border:1.5px solid #FFE082;background:#fff;border-radius:14px;font-size:13px;font-weight:bold;color:#666;cursor:pointer}.pb.act{background:#F57C00;color:#fff;border-color:#F57C00}
-.sw-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed #FFE082;font-size:13px;gap:10px}
-.tgl{border:none;border-radius:20px;background:#95a5a6;color:#fff;padding:6px 14px;font-size:11.5px;font-weight:bold;cursor:pointer;flex-shrink:0}.tgl.on{background:#27ae60}
-</style>
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QOD Manager Portal</title>
+  <style>
+    *{box-sizing:border-box;word-wrap:break-word;overflow-wrap:anywhere}
+    body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#ffeaf2 0%,#fff5f8 40%,#fff9fb 100%);color:#3d2b33;transition:.3s;min-height:100vh}
+    body.dark{background:#1c1418;color:#fceef3}
+    body.dark .panel{background:#291d22;border-color:#3f2d35}
+    body.dark .navbar{background:linear-gradient(135deg,#c96488,#a83e66)}
+    body.dark .panel-head{border-color:#4f3842}
+    body.dark .panel-head h3{color:#f9a8c4}
+    body.dark .form-input,body.dark .search-box{background:#32242a;border-color:#4f3842;color:#fff}
+    body.dark .category-button{background:#291d22;border-color:#3f2d35;color:#fceef3}
+    body.dark .card{background:#291d22;border-color:#3f2d35}
+    body.dark .card-title{color:#fceef3}
+    body.dark .btn-home,body.dark .btn-outline{background:#291d22;color:#f9a8c4;border-color:#f47ca5}
+    body.dark .activity-item{border-color:#3f2d35}
+    body.dark .dash-btn,body.dark .dash-cat-item,body.dark .set-box{background:#32242a;border-color:#4f3842}
+    body.dark .dash-btn .num{color:#f9a8c4}
+
+    #mgrGuard{max-width:380px;margin:48px auto;background:#fff;padding:26px 22px;border-radius:24px;box-shadow:0 10px 30px rgba(244,124,165,.18);border:1.5px solid #ffe0eb;text-align:center}
+    #mgrGuard h2{color:#e05688;margin-bottom:12px;font-size:20px;font-weight:800}
+    .g-un,.g-pi{width:100%;padding:13px 14px;border:1.5px solid #ffd8e6;border-radius:16px;text-align:center;outline:none;background:#fff8fb;color:#3d2b33}
+    .g-un:focus,.g-pi:focus{border-color:#e05688;background:#fff}
+    .g-un{font-size:16px;font-weight:700;margin-bottom:8px}
+    .g-pi{font-size:24px;letter-spacing:8px;margin-bottom:12px}
+    .g-btn{width:100%;padding:13px;border:none;border-radius:18px;background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 5px 14px rgba(232,93,142,.26)}
+    .g-btn:disabled{opacity:.55}
+    .g-err{color:#e04f5f;font-size:12.5px;margin-top:10px;min-height:18px}
+    .g-sub{font-size:11.5px;color:#8f727e;margin-top:6px;min-height:16px}
+
+    .navbar{background:linear-gradient(135deg,#f990b4,#e85d8e);padding:15px 25px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 6px 18px rgba(232,93,142,.28);border-bottom-left-radius:30px;border-bottom-right-radius:30px;margin-bottom:26px}
+    .navbar .logo{font-size:21px;font-weight:800;color:#fff}
+    .navbar .nav-links{display:flex;gap:8px;flex-wrap:wrap}
+    .navbar .nav-links button{background:#fff;color:#e05688;border:none;padding:8px 13px;border-radius:20px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(232,93,142,.15);font-size:12.5px}
+    .navbar .nav-links button:hover{background:#ffe8f0;color:#e05688}
+
+    .container{max-width:1100px;margin:0 auto;padding:0 15px 40px}
+    .form-group{margin-bottom:15px;text-align:left}
+    .form-group label{display:block;font-size:13px;font-weight:700;color:#6b4f5a;margin-bottom:6px}
+    .form-input{width:100%;padding:13px 16px;border:1.5px solid #ffd8e6;border-radius:16px;font-size:14px;background:#fff8fb;color:#3d2b33;transition:.2s}
+    .form-input:focus{border-color:#e05688;outline:none;background:#fff;box-shadow:0 0 12px rgba(244,124,165,.2)}
+    select.form-input{appearance:none;background-image:url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23e05688%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");background-repeat:no-repeat,repeat;background-position:right .7em top 50%,0 0;background-size:.65em auto,100%}
+
+    .btn{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border:none;padding:12px 24px;border-radius:30px;cursor:pointer;font-size:14px;font-weight:800;box-shadow:0 5px 14px rgba(232,93,142,.26);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(232,93,142,.34)}
+    .btn-outline{background:#ffe8f0;color:#e05688;border:1.5px solid #f47ca5;box-shadow:none}
+    .btn-outline:hover{background:#ffd6e5}
+    .btn-dark{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff}
+    .btn-dark:hover{opacity:.95}
+    .btn-danger{background:#e04f5f;color:#fff;box-shadow:0 4px 10px rgba(224,79,95,.2)}
+    .btn-danger:hover{background:#c93d4d}
+    .btn:disabled{background:#d8c4cc;cursor:not-allowed;box-shadow:none}
+    .btn-home{background:#ffe8f0;color:#e05688;border:1.5px solid #f47ca5;padding:8px 15px;border-radius:20px;font-weight:700;cursor:pointer;display:none;margin-bottom:20px}
+
+    .panel{background:#fff;border-radius:26px;padding:22px;margin-bottom:22px;box-shadow:0 6px 20px rgba(244,124,165,.1);border:1.5px solid #ffe2ec}
+    .panel-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed #ffd6e5;padding-bottom:14px;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+    .panel-head h3{margin:0;color:#e05688;font-size:19px;font-weight:800}
+
+    .dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:20px}
+    .dash-btn{background:#fff8fb;border:1.5px solid #ffe2ec;border-radius:20px;padding:15px;text-align:center;cursor:pointer;transition:.25s}
+    .dash-btn:hover{border-color:#f47ca5;transform:translateY(-2px)}
+    .dash-btn.active{border-color:transparent;background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;box-shadow:0 5px 14px rgba(232,93,142,.26);transform:translateY(-2px)}
+    .dash-btn.active .num,.dash-btn.active .lbl{color:#fff!important}
+    body.dark .dash-btn.active{background:linear-gradient(135deg,#c96488,#a83e66);border-color:#f47ca5}
+    .dash-btn .num{font-size:24px;font-weight:800;color:#e05688;margin-bottom:5px}
+    .dash-btn .lbl{font-size:12.5px;color:#8f727e;font-weight:700}
+
+    .dash-cat-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+    .dash-cat-item{background:#fff8fb;border:1.5px solid #ffd6e5;border-radius:16px;padding:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+    .dash-cat-item:hover{background:#ffe8f0}
+    .dash-cat-name{font-weight:700;color:#e05688;font-size:14px}
+    .dash-cat-badge{background:#e04f5f;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:bold}
+    .dash-cat-badge.warn{background:#f4a261}
+
+    .search-box{width:100%;padding:14px 22px;border:1.5px solid #ffd8e6;border-radius:30px;font-size:15px;outline:none;background:#fff8fb;color:#3d2b33;margin-bottom:22px}
+    .search-box:focus{border-color:#e05688;background:#fff;box-shadow:0 4px 14px rgba(244,124,165,.18)}
+
+    .category-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px;margin-bottom:22px}
+    .category-button{display:flex;flex-direction:column;align-items:center;background:#fff;color:#6b4f5a;border:1.5px solid #ffe2ec;border-radius:20px;padding:14px 10px;font-size:13px;font-weight:700;cursor:pointer;gap:10px;box-shadow:0 4px 12px rgba(244,124,165,.07)}
+    .category-button:hover{transform:translateY(-2px);border-color:#f47ca5}
+    .category-button.active{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border-color:transparent}
+    .category-button img{width:60px;height:60px;object-fit:cover;border-radius:50%;background:#fff7fa}
+
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    @media(min-width:768px){.grid{grid-template-columns:repeat(3,1fr)}}
+    @media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr);gap:20px}}
+    .card{background:#fff;border-radius:22px;box-shadow:0 6px 18px rgba(244,124,165,.1);display:flex;flex-direction:column;overflow:hidden;border:1.5px solid #ffe2ec;transition:.25s}
+    .card:hover{transform:translateY(-4px)}
+    .card-img-container{position:relative;width:100%;padding-top:100%;background:#fff7fa}
+    .card-img-container img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;padding:10px}
+    .card-body{padding:14px 10px;flex-grow:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+    .card-title{font-size:13.5px;font-weight:700;color:#3d2b33;margin:0 0 8px;height:2.8em;overflow:hidden}
+    .card-price{font-size:15.5px;color:#e05688;font-weight:900;margin:0}
+    .card-stock{font-size:12px;color:#2e9e5b;margin:5px 0;font-weight:bold;background:#e8f5e9;padding:3px 8px;border-radius:10px}
+    .card-stock.out{color:#e04f5f;background:#ffebee}
+    .card-barcode{font-size:13px;color:#6b4f5a;font-weight:bold;margin:5px 0}
+    .card-tag{font-size:10px;background:#ffe8f0;color:#e05688;padding:2px 8px;border-radius:10px;margin-bottom:10px;font-weight:700}
+
+    .order-btn{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border:none;padding:10px;font-size:12.5px;font-weight:800;border-radius:20px;margin-top:auto;cursor:pointer;width:100%;box-shadow:0 4px 10px rgba(232,93,142,.22)}
+    .order-btn:hover{opacity:.92}
+    .copy-btn{background:#ffe8f0;border:1px solid #f47ca5;color:#e05688;font-size:11px;padding:3px 6px;border-radius:6px;cursor:pointer}
+
+    #activityLogList{max-height:300px;overflow-y:auto}
+    .activity-item{padding:10px 0;border-bottom:1px dashed #ffe2ec;font-size:13px;color:#6b4f5a}
+    .activity-item .time{font-size:11px;color:#a08790;display:block;margin-top:3px}
+
+    .noti{padding:14px;border-radius:15px;text-align:center;font-size:14px;font-weight:bold;margin-bottom:18px;display:none}
+    .noti.success{background:#e8f5e9;color:#2e7d32}
+    .noti.error{background:#ffebee;color:#c62828}
+    #loader{display:none;text-align:center;padding:36px;font-weight:bold;color:#e05688}
+    .spinner{display:inline-block;width:20px;height:20px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite}
+    @keyframes s{to{transform:rotate(360deg)}}
+
+    .inline-delete-confirm{display:flex;gap:10px;width:100%}
+    .inline-delete-confirm button{flex:1;padding:14px;border-radius:30px;border:none;font-weight:bold;font-size:14px;cursor:pointer;transition:.2s}
+    .btn-cancel-inline{background:#ffe8f0;color:#e05688}
+    body.dark .btn-cancel-inline{background:#444;color:#fff}
+    .btn-confirm-inline{background:#e04f5f;color:#fff;box-shadow:0 4px 10px rgba(224,79,95,.3)}
+
+    .set-box{background:#fff8fb;border:1.5px solid #ffd6e5;border-radius:18px;padding:16px;margin-bottom:14px}
+    .set-inp{width:100%;padding:11px 14px;border:1.5px solid #ffd8e6;border-radius:14px;font-size:16px;letter-spacing:4px;text-align:center;background:#fff;outline:none;margin-top:6px;color:#3d2b33}
+    .pt{display:flex;gap:8px;margin-bottom:12px}
+    .pb{flex:1;padding:9px;border:1.5px solid #ffd6e5;background:#fff;border-radius:14px;font-size:13px;font-weight:bold;color:#8f727e;cursor:pointer}
+    .pb.act{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border-color:transparent}
+    .sw-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed #ffe2ec;font-size:13px;gap:10px}
+    .tgl{border:none;border-radius:20px;background:#b99ea9;color:#fff;padding:6px 14px;font-size:11.5px;font-weight:bold;cursor:pointer;flex-shrink:0}
+    .tgl.on{background:#2e9e5b}
+  </style>
+</head>
+<body>
 
 <div id="mgrGuard">
   <h2>✨ QOD Manager</h2>
@@ -57,13 +154,13 @@ select.form-input{appearance:none;background-image:url("data:image/svg+xml;chars
 
 <div class="panel" id="dashPanel"><div class="panel-head"><h3>📊 အနှစ်ချုပ် စာရင်း (Dashboard)</h3></div><div class="dashboard-grid">
 <div class="dash-btn" onclick="showDash('all')"><div class="num" id="totalProducts">0</div><div class="lbl">စုစုပေါင်း - Total Product</div></div>
-<div class="dash-btn" onclick="showDash('new')"><div class="num" id="newArrivals" style="color:#4CAF50">0</div><div class="lbl">အသစ်ရောက်</div></div>
-<div class="dash-btn" onclick="showDash('out')"><div class="num" id="outOfStock" style="color:#EF5350">0</div><div class="lbl">ကုန်သွား - Out of Stock</div></div>
-<div class="dash-btn" onclick="showDash('low')"><div class="num" id="lowStock" style="color:#FFB300">0</div><div class="lbl">လက်ကျန်နည်း - Low Stock</div></div>
-<div class="dash-btn" onclick="showDash('noimg')"><div class="num" id="noImgCount" style="color:#9C27B0">0</div><div class="lbl">ပုံထည့်ရန်လိုအပ်သော product</div></div>
-<div class="dash-btn" onclick="showDash('missing')"><div class="num" id="missingCount" style="color:#FF5722">-</div><div class="lbl">loyverse နှင့်တူညီရန် product Delete လုပ်ပါ</div></div>
-<div class="dash-btn" onclick="showDash('duplicate')"><div class="num" id="dupCount" style="color:#E91E63">0</div><div class="lbl">ထပ်နေသော ပစ္စည်းများ</div></div>
-</div><div id="dashCatSec" style="display:none;margin-top:20px"><h4 style="color:#F57C00;margin-bottom:10px" id="dashCatTitle"></h4><div class="dash-cat-list" id="dashCatList"></div></div></div>
+<div class="dash-btn" onclick="showDash('new')"><div class="num" id="newArrivals" style="color:#2e9e5b">0</div><div class="lbl">အသစ်ရောက်</div></div>
+<div class="dash-btn" onclick="showDash('out')"><div class="num" id="outOfStock" style="color:#e04f5f">0</div><div class="lbl">ကုန်သွား - Out of Stock</div></div>
+<div class="dash-btn" onclick="showDash('low')"><div class="num" id="lowStock" style="color:#f4a261">0</div><div class="lbl">လက်ကျန်နည်း - Low Stock</div></div>
+<div class="dash-btn" onclick="showDash('noimg')"><div class="num" id="noImgCount" style="color:#9c27b0">0</div><div class="lbl">ပုံထည့်ရန်လိုအပ်သော product</div></div>
+<div class="dash-btn" onclick="showDash('missing')"><div class="num" id="missingCount" style="color:#e05688">-</div><div class="lbl">loyverse နှင့်တူညီရန် product Delete လုပ်ပါ</div></div>
+<div class="dash-btn" onclick="showDash('duplicate')"><div class="num" id="dupCount" style="color:#e91e63">0</div><div class="lbl">ထပ်နေသော ပစ္စည်းများ</div></div>
+</div><div id="dashCatSec" style="display:none;margin-top:20px"><h4 style="color:#e05688;margin-bottom:10px" id="dashCatTitle"></h4><div class="dash-cat-list" id="dashCatList"></div></div></div>
 
 <div class="panel" id="addProductPanel" style="display:none">
 <div class="panel-head"><h3 id="formTitle">✏️ ပြင်ဆင်ရန်</h3><button class="btn-outline" onclick="closeForm()">✕ ပိတ်မည်</button></div>
@@ -74,7 +171,7 @@ select.form-input{appearance:none;background-image:url("data:image/svg+xml;chars
 <div class="form-group" style="margin:0"><label>အမျိုးအစား (Category)</label>
   <select id="p_cat" class="form-input"><option value="">-- ရွေးချယ်ပါ --</option></select>
   <input type="text" id="p_cat_new" class="form-input" style="margin-top:5px;display:none;" placeholder="Category အသစ် ရိုက်ထည့်ပါ">
-  <div style="text-align:right;margin-top:5px;"><a href="javascript:void(0)" onclick="toggleNewCategory()" style="font-size:12px;color:#F57C00;text-decoration:underline;" id="toggleCatLink">+ အသစ်ထည့်မည်</a></div>
+  <div style="text-align:right;margin-top:5px;"><a href="javascript:void(0)" onclick="toggleNewCategory()" style="font-size:12px;color:#e05688;text-decoration:underline;" id="toggleCatLink">+ အသစ်ထည့်မည်</a></div>
 </div>
 <div class="form-group" style="margin:0"><label>စျေးနှုန်း (Price)</label><input type="number" id="p_price" class="form-input"></div>
 <div class="form-group" style="margin:0"><label>လက်ကျန် (Stock)</label><input type="number" id="p_stock" class="form-input"></div>
@@ -96,7 +193,7 @@ select.form-input{appearance:none;background-image:url("data:image/svg+xml;chars
 <div class="panel"><div class="panel-head"><h3 id="listTitle">🛍️ ပစ္စည်းများ စာရင်း</h3></div>
 <button id="homeBtn" class="btn-home" onclick="goHome()">🏠 ပင်မစာမျက်နှာ (အားလုံး)</button>
 <input type="text" id="searchInput" class="search-box" placeholder="🔍 Barcode / နာမည် ဖြင့် ရှာမည်..." oninput="onSearch()">
-<div id="loader"><span class="spinner" style="border-top-color:#F57C00"></span> Data များ ခေါ်ယူနေပါသည်...</div>
+<div id="loader"><span class="spinner" style="border-top-color:#e05688"></span> Data များ ခေါ်ယူနေပါသည်...</div>
 <div class="category-buttons" id="categoryButtons"></div>
 <div class="grid" id="productGrid" style="display:none"></div></div>
 
@@ -149,16 +246,16 @@ function openMgrSet(){
   }
   gid('mgrSetPanel').style.display='block';
   let h=`<div class="set-box"><b>🔐 ကိုယ်ပိုင် Passcode (PIN) ပြောင်းလဲရန်</b>
-    <div style="font-size:12px;color:#666;margin-top:8px">၁။ လက်ရှိ PIN အဟောင်း</div>
+    <div style="font-size:12px;color:#8f727e;margin-top:8px">၁။ လက်ရှိ PIN အဟောင်း</div>
     <input type="password" id="m_opn" class="set-inp" placeholder="••••••" maxlength="6" inputmode="numeric">
-    <div style="font-size:12px;color:#666;margin-top:8px">၂။ PIN အသစ် (ဂဏန်း ၆ လုံး)</div>
+    <div style="font-size:12px;color:#8f727e;margin-top:8px">၂။ PIN အသစ် (ဂဏန်း ၆ လုံး)</div>
     <input type="password" id="m_npn1" class="set-inp" placeholder="••••••" maxlength="6" inputmode="numeric">
-    <div style="font-size:12px;color:#666;margin-top:8px">၃။ PIN အသစ် ထပ်မံရိုက်ပါ</div>
+    <div style="font-size:12px;color:#8f727e;margin-top:8px">၃။ PIN အသစ် ထပ်မံရိုက်ပါ</div>
     <input type="password" id="m_npn2" class="set-inp" placeholder="••••••" maxlength="6" inputmode="numeric">
     <button type="button" class="btn btn-dark" id="m_cpb" style="width:100%;margin-top:12px" onclick="doMgrChgPin()">✅ Passcode ပြောင်းလဲသိမ်းဆည်းမည်</button>
   </div>`;
   if(isOwner()){
-    h+=`<div class="set-box" style="border-color:#F57C00"><b style="color:#F57C00">👑 Owner — Manager Portal Permission Switch</b>
+    h+=`<div class="set-box" style="border-color:#f47ca5"><b style="color:#e05688">👑 Owner — Manager Portal Permission Switch</b>
       <div class="pt" style="margin-top:10px">
         <button type="button" class="pb act" id="mp_admin" onclick="setMgrPTab('admin')">🛡️ Admin</button>
         <button type="button" class="pb" id="mp_staff" onclick="setMgrPTab('staff')">👤 Staff</button>
@@ -264,7 +361,7 @@ function copyText(t,btn){navigator.clipboard.writeText(t).then(()=>{if(btn){cons
 
 async function fetchLogs(){if(!hasPerm('mgrLogs'))return;try{const r=await fetch(SHOP_EP+'?action=getManagerLogs&token='+encodeURIComponent(getTk()),{cache:'no-store'}),j=await r.json();if(j.ok&&Array.isArray(j.logs)){logs=j.logs;renderLogs()}}catch(e){}}
 async function addLog(act,det){const user=getCurUserName(),time=new Date().toLocaleString();logs.unshift({time,action:act,details:det,user});if(logs.length>100)logs.pop();if(hasPerm('mgrLogs'))renderLogs();try{await fetch(SHOP_EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'addManagerLog',token:getTk(),logAction:act,details:det,user})})}catch(e){}}
-function renderLogs(){const l=gid('activityLogList');if(!logs.length){l.innerHTML='<p style="text-align:center;color:#888">မှတ်တမ်း မရှိသေးပါ။</p>';return}l.innerHTML=logs.map(x=>`<div class="activity-item"><b>${x.action}</b>${x.user?` <span style="color:#F57C00;font-size:11px">(${x.user})</span>`:''} — ${x.details}<span class="time">🕒 ${x.time}</span></div>`).join('')}
+function renderLogs(){const l=gid('activityLogList');if(!logs.length){l.innerHTML='<p style="text-align:center;color:#8f727e">မှတ်တမ်း မရှိသေးပါ။</p>';return}l.innerHTML=logs.map(x=>`<div class="activity-item"><b>${x.action}</b>${x.user?` <span style="color:#e05688;font-size:11px">(${x.user})</span>`:''} — ${x.details}<span class="time">🕒 ${x.time}</span></div>`).join('')}
 async function clearLog(){if(!confirm('Google Sheet ထဲက ပြင်ဆင်မှု မှတ်တမ်းအားလုံးကို ရှင်းမှာ သေချာလား?'))return;logs=[];renderLogs();try{await fetch(SHOP_EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'clearManagerLogs',token:getTk()})})}catch(e){}}
 
 async function fetchProducts(){
@@ -285,12 +382,12 @@ function updateTagDropdown(tags){const select=gid('p_tag');select.innerHTML='<op
 function toggleNewCategory(){const s=gid('p_cat'),ni=gid('p_cat_new'),lk=gid('toggleCatLink');if(ni.style.display==='none'){ni.style.display='block';s.value='';ni.focus();lk.textContent='- ပိတ်မည်'}else{ni.style.display='none';ni.value='';lk.textContent='+ အသစ်ထည့်မည်'}}
 function getMissingProducts(){if(!loyverseNameSet.size)return[];return products.filter(p=>{const k=normalizeName(p.name);return k&&!loyverseNameSet.has(k)})}
 function updateDash(){let o=0,l=0,n=0,noImg=0;products.forEach(p=>{const s=parseInt(p.stock)||0;if(s===0)o++;if(s>0&&s<=5)l++;if(p.date&&p.date.trim()!=='')n++;if(!p.image||p.image.trim()==='')noImg++});gid('totalProducts').textContent=products.length;gid('newArrivals').textContent=n;gid('outOfStock').textContent=o;gid('lowStock').textContent=l;gid('noImgCount').textContent=noImg;const missing=getMissingProducts();gid('missingCount').textContent=loyverseNameSet.size?missing.length:'?';let dupCount=0;const bcMap={};products.forEach(p=>{if(p.barcode)bcMap[p.barcode]=(bcMap[p.barcode]||0)+1});for(let bc in bcMap)if(bcMap[bc]>1)dupCount+=bcMap[bc];gid('dupCount').textContent=dupCount}
-function showDash(type){cDashFilter=type;cCat=null;gid('searchInput').value='';gid('homeBtn').style.display='inline-flex';gid('productGrid').style.display='none';const dashBtns=document.querySelectorAll('.dash-btn');dashBtns.forEach(b=>b.classList.remove('active'));const idx={all:0,new:1,out:2,low:3,noimg:4,missing:5,duplicate:6};if(idx[type]!==undefined)dashBtns[idx[type]].classList.add('active');let title=type==='new'?'🆕 အသစ်ရောက်':type==='out'?'❌ ကုန်သွား - Out of Stock':type==='low'?'⚠️ လက်ကျန်နည်း - Low Stock':type==='noimg'?'🖼️ ပုံထည့်ရန်လိုအပ်သော product':type==='missing'?'🗑️ loyverse နှင့်တူညီရန် product Delete လုပ်ပါ':'🛍️ စုစုပေါင်း - Total Product';gid('listTitle').textContent=title;if(type==='missing'){if(!loyverseNameSet.size){showNoti('Loyverse CSV ဖိုင်ကို အရင် Upload လုပ်ပေးပါ။','error');gid('productGrid').innerHTML='<p style="grid-column:1/-1;text-align:center;padding:30px;color:#888">Loyverse CSV ဖိုင်ကို အရင် Upload လုပ်ပေးပါ။</p>';gid('productGrid').style.display='grid';return}gid('categoryButtons').style.display='none';gid('dashCatSec').style.display='none';renderProducts(getMissingProducts());return}if(type==='all'||type==='new'||type==='noimg'||type==='duplicate'){gid('dashCatSec').style.display='none';gid('categoryButtons').style.display=type==='new'||type==='noimg'||type==='duplicate'?'none':'grid';if(type==='new'||type==='noimg'||type==='duplicate')filterRender()}else{gid('categoryButtons').style.display='none';gid('dashCatSec').style.display='block';gid('dashCatTitle').textContent=title;const cc={};products.forEach(p=>{const s=parseInt(p.stock)||0;if((type==='out'&&s===0)||(type==='low'&&s>0&&s<=5)){const c=p.category||'Uncategorized';cc[c]=(cc[c]||0)+1}});const el=gid('dashCatList');el.innerHTML='';if(!Object.keys(cc).length)el.innerHTML='<p style="color:#888">ပစ္စည်း မရှိပါ။</p>';else Object.keys(cc).sort().forEach(c=>{const d=document.createElement('div');d.className='dash-cat-item';d.innerHTML=`<span class="dash-cat-name">📁 ${c}</span><span class="dash-cat-badge ${type==='low'?'warn':''}">${cc[c]} ခု</span>`;d.onclick=()=>{cCat=c;gid('dashCatSec').style.display='none';filterRender()};el.appendChild(d)})}}
+function showDash(type){cDashFilter=type;cCat=null;gid('searchInput').value='';gid('homeBtn').style.display='inline-flex';gid('productGrid').style.display='none';const dashBtns=document.querySelectorAll('.dash-btn');dashBtns.forEach(b=>b.classList.remove('active'));const idx={all:0,new:1,out:2,low:3,noimg:4,missing:5,duplicate:6};if(idx[type]!==undefined)dashBtns[idx[type]].classList.add('active');let title=type==='new'?'🆕 အသစ်ရောက်':type==='out'?'❌ ကုန်သွား - Out of Stock':type==='low'?'⚠️ လက်ကျန်နည်း - Low Stock':type==='noimg'?'🖼️ ပုံထည့်ရန်လိုအပ်သော product':type==='missing'?'🗑️ loyverse နှင့်တူညီရန် product Delete လုပ်ပါ':'🛍️ စုစုပေါင်း - Total Product';gid('listTitle').textContent=title;if(type==='missing'){if(!loyverseNameSet.size){showNoti('Loyverse CSV ဖိုင်ကို အရင် Upload လုပ်ပေးပါ။','error');gid('productGrid').innerHTML='<p style="grid-column:1/-1;text-align:center;padding:30px;color:#8f727e">Loyverse CSV ဖိုင်ကို အရင် Upload လုပ်ပေးပါ။</p>';gid('productGrid').style.display='grid';return}gid('categoryButtons').style.display='none';gid('dashCatSec').style.display='none';renderProducts(getMissingProducts());return}if(type==='all'||type==='new'||type==='noimg'||type==='duplicate'){gid('dashCatSec').style.display='none';gid('categoryButtons').style.display=type==='new'||type==='noimg'||type==='duplicate'?'none':'grid';if(type==='new'||type==='noimg'||type==='duplicate')filterRender()}else{gid('categoryButtons').style.display='none';gid('dashCatSec').style.display='block';gid('dashCatTitle').textContent=title;const cc={};products.forEach(p=>{const s=parseInt(p.stock)||0;if((type==='out'&&s===0)||(type==='low'&&s>0&&s<=5)){const c=p.category||'Uncategorized';cc[c]=(cc[c]||0)+1}});const el=gid('dashCatList');el.innerHTML='';if(!Object.keys(cc).length)el.innerHTML='<p style="color:#8f727e">ပစ္စည်း မရှိပါ။</p>';else Object.keys(cc).sort().forEach(c=>{const d=document.createElement('div');d.className='dash-cat-item';d.innerHTML=`<span class="dash-cat-name">📁 ${c}</span><span class="dash-cat-badge ${type==='low'?'warn':''}">${cc[c]} ခု</span>`;d.onclick=()=>{cCat=c;gid('dashCatSec').style.display='none';filterRender()};el.appendChild(d)})}}
 function genCats(cList){const cb=gid('categoryButtons');cb.innerHTML='';const mk=(name)=>{const b=document.createElement('button');b.className='category-button'+(cCat===name?' active':'');const f=products.find(p=>p.category===name);let img='https://via.placeholder.com/70?text=Cat';if(name!=='All'&&f){img=f.categoryimage||f.image||img;if(img.includes('drive.google.com/')){const m=img.match(/[-\w]{25,}/);if(m)img='https://lh3.googleusercontent.com/d/'+m[0]}}else if(name==='All')img='https://img1.wsimg.com/isteam/ip/5261877d-8f6b-47bd-9252-5d4d6c9a0ecb/2BD32194-B579-4C49-9883-E1FBD3C9A3E6.png/:/rs=w:1440,h:1440';b.innerHTML=`<img src="${img}" onerror="this.src='https://via.placeholder.com/70?text=Err'"><span>${name}</span>`;b.onclick=()=>{cCat=name;cb.querySelectorAll('.category-button').forEach(x=>x.classList.remove('active'));b.classList.add('active');cb.style.display='none';gid('homeBtn').style.display='inline-flex';gid('listTitle').textContent='🛍️ '+name;filterRender()};cb.appendChild(b)};mk('All');cList.sort().forEach(c=>mk(c));cb.style.display='grid';gid('homeBtn').style.display='none';gid('listTitle').textContent='🛍️ ပစ္စည်းများ'}
 function onSearch(){const q=gid('searchInput').value.trim().toLowerCase();if(q){gid('categoryButtons').style.display='none';gid('dashCatSec').style.display='none';gid('homeBtn').style.display='none';cCat=null;gid('listTitle').textContent='🔍 ရှာဖွေမှု'}else goHome();filterRender()}
 function goHome(){cCat=null;cDashFilter='all';gid('searchInput').value='';gid('homeBtn').style.display='none';gid('dashCatSec').style.display='none';gid('categoryButtons').style.display='grid';gid('productGrid').style.display='none';gid('listTitle').textContent='🛍️ ပစ္စည်းများ';gid('categoryButtons').querySelectorAll('.category-button').forEach(x=>x.classList.remove('active'));const dashBtns=document.querySelectorAll('.dash-btn');dashBtns.forEach(b=>b.classList.remove('active'));if(dashBtns[0])dashBtns[0].classList.add('active')}
 function filterRender(){const q=gid('searchInput').value.trim().toLowerCase();let f=products;if(q)f=f.filter(p=>(p.name||'').toLowerCase().includes(q)||(p.barcode||'').toLowerCase().includes(q)||(p.category||'').toLowerCase().includes(q));else if(cCat)f=f.filter(p=>p.category===cCat);if(cDashFilter==='new'){f=f.filter(p=>p.date&&p.date.trim()!=='');f.sort((a,b)=>new Date(b.date)-new Date(a.date))}else if(cDashFilter==='out')f=f.filter(p=>(parseInt(p.stock)||0)===0);else if(cDashFilter==='low')f=f.filter(p=>{const s=parseInt(p.stock)||0;return s>0&&s<=5});else if(cDashFilter==='noimg')f=f.filter(p=>!p.image||p.image.trim()==='');else if(cDashFilter==='duplicate'){const bcMap={};products.forEach(p=>{if(p.barcode)bcMap[p.barcode]=(bcMap[p.barcode]||0)+1});f=f.filter(p=>p.barcode&&bcMap[p.barcode]>1)}renderProducts(f)}
-function renderProducts(list){const g=gid('productGrid');g.innerHTML='';g.style.display='grid';if(!list.length){g.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:30px;color:#888">ပစ္စည်း မရှိပါ။</p>';return}const canEdit=hasPerm('mgrEdit')||hasPerm('mgrDelete');list.forEach(p=>{const st=parseInt(p.stock)||0,c=document.createElement('div');c.className='card';c.id='card_'+p.barcode;let img=p.image||'https://via.placeholder.com/300?text=No+Img';if(img.includes('drive.google.com/')){const m=img.match(/[-\w]{25,}/);if(m)img='https://lh3.googleusercontent.com/d/'+m[0]}const btnHtml=canEdit?`<button class="order-btn" onclick="editProduct('${String(p.barcode).trim()}')" style="margin-top:8px">✏️ အပြည့်အစုံ ပြင်မည်</button>`:'';c.innerHTML=`<div class="card-img-container"><img src="${img}" onerror="this.src='https://via.placeholder.com/300?text=Err'"></div><div class="card-body"><h4 class="card-title">${p.name||''} <button class="copy-btn" onclick="copyText('${(p.name||'').replace(/'/g,"\\'")}',this)">📋</button></h4><p class="card-price">${p.price||0} MMK</p><div class="card-stock ${st===0?'out':''}">Stock: ${st}</div><p class="card-barcode">${p.barcode} <button class="copy-btn" onclick="copyText('${p.barcode}',this)">📋</button></p><span class="card-tag">${p.category||''} ${p.tag?'| '+p.tag:''}</span>${btnHtml}</div>`;g.appendChild(c)})}
+function renderProducts(list){const g=gid('productGrid');g.innerHTML='';g.style.display='grid';if(!list.length){g.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:30px;color:#8f727e">ပစ္စည်း မရှိပါ။</p>';return}const canEdit=hasPerm('mgrEdit')||hasPerm('mgrDelete');list.forEach(p=>{const st=parseInt(p.stock)||0,c=document.createElement('div');c.className='card';c.id='card_'+p.barcode;let img=p.image||'https://via.placeholder.com/300?text=No+Img';if(img.includes('drive.google.com/')){const m=img.match(/[-\w]{25,}/);if(m)img='https://lh3.googleusercontent.com/d/'+m[0]}const btnHtml=canEdit?`<button class="order-btn" onclick="editProduct('${String(p.barcode).trim()}')" style="margin-top:8px">✏️ အပြည့်အစုံ ပြင်မည်</button>`:'';c.innerHTML=`<div class="card-img-container"><img src="${img}" onerror="this.src='https://via.placeholder.com/300?text=Err'"></div><div class="card-body"><h4 class="card-title">${p.name||''} <button class="copy-btn" onclick="copyText('${(p.name||'').replace(/'/g,"\\'")}',this)">📋</button></h4><p class="card-price">${p.price||0} MMK</p><div class="card-stock ${st===0?'out':''}">Stock: ${st}</div><p class="card-barcode">${p.barcode} <button class="copy-btn" onclick="copyText('${p.barcode}',this)">📋</button></p><span class="card-tag">${p.category||''} ${p.tag?'| '+p.tag:''}</span>${btnHtml}</div>`;g.appendChild(c)})}
 
 let currentDeleteData={bc:'',nm:''};
 function renderFormBtns(){
@@ -359,3 +456,5 @@ async function uploadLoyverseCSV(input){
 }
 initMgrAuth(false);
 </script>
+</body>
+</html>
