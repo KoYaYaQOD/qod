@@ -40,6 +40,70 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .filter-btn{width:46px;height:46px;border-radius:18px;border:1.5px solid #ffdbe8;background:#ffffff;color:var(--pri-d);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 16px rgba(244,124,165,.1);flex-shrink:0}
 .filter-btn:active{transform:scale(.94)}
 
+/* Floating Sticky Search Icon & Overlay (No Lock Button) */
+.float-search-btn{
+  position:fixed;
+  top:calc(12px + env(safe-area-inset-top));
+  right:14px;
+  width:46px;height:46px;
+  border-radius:50%;
+  border:1.5px solid #fff;
+  background:linear-gradient(135deg,#f990b4,#e85d8e);
+  color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 24px rgba(232,93,142,.38),0 2px 6px rgba(0,0,0,.08);
+  cursor:pointer;
+  z-index:9990;
+  opacity:0;
+  transform:scale(.45) translateY(-16px) rotate(-18deg);
+  pointer-events:none;
+  transition:opacity .28s ease,transform .42s cubic-bezier(.34,1.56,.64,1);
+}
+.float-search-btn.show{
+  opacity:1;
+  transform:scale(1) translateY(0) rotate(0deg);
+  pointer-events:auto;
+}
+.float-search-btn:active{transform:scale(.9)}
+.float-search-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+.float-search-overlay{
+  position:fixed;
+  top:0;left:0;right:0;
+  padding:calc(12px + env(safe-area-inset-top)) 14px 12px;
+  z-index:9995;
+  opacity:0;
+  transform:translateY(-110%);
+  pointer-events:none;
+  transition:opacity .25s ease,transform .36s cubic-bezier(.22,1,.36,1);
+}
+.float-search-overlay.open{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+.fso-inner{
+  max-width:560px;margin:0 auto;
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1.5px solid #ffd8e6;
+  border-radius:28px;
+  padding:6px 8px 6px 14px;
+  box-shadow:0 12px 32px rgba(244,124,165,.26),0 2px 8px rgba(0,0,0,.06);
+}
+.fso-input{
+  flex:1;border:none;outline:none;background:transparent;
+  font-size:15px;color:var(--txt);padding:8px 0;min-width:0;
+}
+.fso-input::placeholder{color:#bfa3af}
+.fso-close{
+  width:34px;height:34px;border-radius:50%;border:none;
+  background:var(--pri-l);color:var(--pri-d);font-weight:900;font-size:15px;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
+}
+.fso-close:active{transform:scale(.9)}
+
 /* Responsive Hero Promotion Poster Carousel */
 .hero-wrap{position:relative;margin-bottom:18px}
 .hero-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:24px;gap:12px}
@@ -142,10 +206,24 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .qty-btn{width:26px;height:26px;background:var(--pri-l);color:var(--pri-d);border:1px solid #ffd4e3;border-radius:50%;cursor:pointer;font-weight:900;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
 .qty-input{width:40px;text-align:center;margin:0 5px;border:1px solid #ffd4e3;border-radius:10px;font-size:12px;padding:3px;background:#fff;color:var(--txt);font-weight:700}
 .qty-hint{font-size:9.5px;color:#997d89;margin:0 0 8px;display:block}
-.order-btn{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border:none;padding:9px 10px;font-size:12px;font-weight:800;border-radius:16px;margin-top:auto;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;width:100%;box-shadow:0 5px 12px rgba(232,93,142,.26);transition:transform .12s}
+.order-btn{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border:none;padding:9px 10px;font-size:12px;font-weight:800;border-radius:16px;margin-top:auto;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;width:100%;box-shadow:0 5px 12px rgba(232,93,142,.26);transition:transform .12s,box-shadow .2s}
 .order-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .order-btn:active{transform:scale(.96)}
 .order-btn[disabled]{background:#e6d8de;color:#a18d96;box-shadow:none;cursor:not-allowed}
+
+/* Soft Pastel Unicorn Purple Gradient for Added to Cart State */
+@keyframes unicornShift{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.order-btn.added-unicorn{
+  background:linear-gradient(125deg,#d8b4fe,#e9d5ff,#fbcfe8,#c4b5fd,#d8b4fe)!important;
+  background-size:260% 260%!important;
+  animation:unicornShift 2.4s ease infinite;
+  box-shadow:0 6px 16px rgba(192,132,252,.38)!important;
+  color:#5b21b6!important;
+}
 
 /* Panels */
 .page-panel{display:none;background:#ffffff;width:100%;max-width:560px;margin:4px auto 16px;border:1.5px solid #ffe0eb;border-radius:24px;padding:18px;box-shadow:var(--sh);overflow:hidden}
@@ -181,7 +259,21 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .b-item.center-cart svg{width:24px;height:24px}
 .b-badge{position:absolute;top:0;right:14%;background:var(--pri-d);color:#fff;font-size:9px;font-weight:800;min-width:16px;height:16px;padding:0 4px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #fff}
 .b-item.center-cart .b-badge{top:2px;right:2px;background:#fff;color:var(--pri-d);border-color:var(--pri-d)}
-</style></head><body><div id="appWrap"><div id="appScroll"><div class="container">
+</style></head><body><div id="appWrap">
+
+<!-- Floating Sticky Search Icon & Overlay Bar (Search Input + Close Button only) -->
+<button type="button" id="floatSearchBtn" class="float-search-btn" aria-label="Search" onclick="openFloatSearch()">
+  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+</button>
+<div id="floatSearchOverlay" class="float-search-overlay">
+  <div class="fso-inner">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f47ca5" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input id="floatSearchInput" class="fso-input" placeholder="ရှာရန် ~ အမျိုးအစား / နာမည် / barcode" autocomplete="off"/>
+    <button type="button" class="fso-close" onclick="closeFloatSearch()" aria-label="Close">✕</button>
+  </div>
+</div>
+
+<div id="appScroll"><div class="container">
 
 <!-- Top Header -->
 <div class="app-head">
@@ -367,10 +459,66 @@ let POSTERS=DEFAULT_POSTERS.slice();
 
 const gid=id=>document.getElementById(id);
 function safeGetArr(k){try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
-let items=[],cats=[],cart=safeGetArr('cart'),cCat=null,cSort=null,tF=null,isNew=false,isDisc=false,discFilter=0,hideOut=true,slip64='',vipList=[],currVip={valid:false,percent:0},heroIdx=0,heroTimer=null;
+let items=[],cats=[],cart=safeGetArr('cart'),cCat=null,cSort=null,tF=null,isNew=false,isDisc=false,discFilter=0,hideOut=true,slip64='',vipList=[],currVip={valid:false,percent:0},heroIdx=0,heroTimer=null,searchBarHidden=false;
 
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function driveUrl(u){u=String(u||'').trim();if(!u)return'';if(u.includes('drive.google.com/')){const m=u.match(/[-\w]{25,}/);if(m)return'https://lh3.googleusercontent.com/d/'+m[0]}return u}
+
+/* Floating Sticky Search Icon & Overlay Controls */
+function openFloatSearch(){
+  const ov=gid('floatSearchOverlay'),fi=gid('floatSearchInput'),si=gid('searchInput');
+  if(!ov||!fi)return;
+  fi.value=si?si.value:'';
+  ov.classList.add('open');
+  gid('floatSearchBtn').classList.remove('show');
+  setTimeout(()=>{try{fi.focus()}catch(e){}},120);
+}
+function closeFloatSearch(){
+  const ov=gid('floatSearchOverlay');
+  if(ov)ov.classList.remove('open');
+  if(searchBarHidden&&gid('searchWrap').style.display!=='none'){
+    gid('floatSearchBtn').classList.add('show');
+  }
+}
+function handleSearchInput(val){
+  const q=String(val||'').trim();
+  if(!q){
+    if(isDisc)renderProducts(getDiscountItems(),'productGrid');
+    else if(cCat)renderProducts(filteredItems(),'productGrid');
+    else switchTab('home');
+    return;
+  }
+  cCat=null;tF=null;isNew=false;isDisc=false;
+  if(gid('discFilterBar'))gid('discFilterBar').style.display='none';
+  ['homeView','cartModal','websiteOrderModal','historyModal'].forEach(k=>{const e=gid(k);if(e)e.style.display='none'});
+  gid('catalogView').style.display='block';
+  gid('categoryButtons').style.display='none';
+  setBottomActive('bnCat');
+  renderProducts(filteredItems(),'productGrid');
+}
+
+/* Watch #searchWrap visibility on scroll */
+(function initSearchObserver(){
+  const wrap=gid('searchWrap'),root=gid('appScroll'),btn=gid('floatSearchBtn'),ov=gid('floatSearchOverlay');
+  if(!wrap||!root||!btn||'IntersectionObserver' in window===false)return;
+  const obs=new IntersectionObserver(entries=>{
+    const en=entries[0];
+    if(wrap.style.display==='none'){
+      searchBarHidden=false;
+      btn.classList.remove('show');
+      if(ov)ov.classList.remove('open');
+      return;
+    }
+    searchBarHidden=!en.isIntersecting;
+    if(searchBarHidden){
+      if(!ov||!ov.classList.contains('open'))btn.classList.add('show');
+    }else{
+      btn.classList.remove('show');
+      if(ov)ov.classList.remove('open');
+    }
+  },{root,threshold:0.05});
+  obs.observe(wrap);
+})();
 
 /* Discount Helpers — 50 Ks အနီးဆုံး ညှိပေးသည် */
 function getDiscPct(p){
@@ -467,13 +615,19 @@ function getDiscountItems(){
 
 function switchTab(tab){
   ['homeView','catalogView','cartModal','websiteOrderModal','historyModal'].forEach(k=>{const e=gid(k);if(e)e.style.display='none'});
-  gid('searchWrap').style.display=(tab==='home'||tab==='category'||tab==='new'||tab==='discount')?'flex':'none';
+  const showSearch=(tab==='home'||tab==='category'||tab==='new'||tab==='discount');
+  gid('searchWrap').style.display=showSearch?'flex':'none';
+  if(!showSearch){
+    gid('floatSearchBtn').classList.remove('show');
+    gid('floatSearchOverlay').classList.remove('open');
+  }
   if(gid('discFilterBar'))gid('discFilterBar').style.display=(tab==='discount')?'flex':'none';
   if(tab==='home'){
     setBottomActive('bnHome');
     isNew=false;isDisc=false;
     gid('homeView').style.display='block';
     gid('searchInput').value='';
+    if(gid('floatSearchInput'))gid('floatSearchInput').value='';
     tF=null;
     renderHomeNew();
   }else if(tab==='category'){
@@ -518,6 +672,7 @@ function switchTab(tab){
 function openCategory(cat){
   cCat=cat;tF=null;isNew=false;isDisc=false;cSort=null;
   gid('searchInput').value='';
+  if(gid('floatSearchInput'))gid('floatSearchInput').value='';
   clearSortButtons();
   ['homeView','cartModal','websiteOrderModal','historyModal'].forEach(k=>{const e=gid(k);if(e)e.style.display='none'});
   if(gid('discFilterBar'))gid('discFilterBar').style.display='none';
@@ -614,6 +769,7 @@ function filterByTag(t){
   tF=tF===t?null:t;
   isNew=false;isDisc=false;
   gid('searchInput').value='';
+  if(gid('floatSearchInput'))gid('floatSearchInput').value='';
   ['homeView','cartModal','websiteOrderModal','historyModal'].forEach(k=>{const e=gid(k);if(e)e.style.display='none'});
   if(gid('discFilterBar'))gid('discFilterBar').style.display='none';
   gid('searchWrap').style.display='flex';
@@ -678,7 +834,22 @@ function renderProducts(itemsList,targetId='productGrid',isHomeGrid=false){
 }
 function syncQtyInputs(){document.querySelectorAll('.qty-input[data-barcode]').forEach(i=>{const b=i.getAttribute('data-barcode'),inC=(cart.find(c=>c.barcode===b)||{}).qty||0;i.value=inC>0?inC:1})}
 function uLQ(b,d,el){const i=el.closest('.qty-control').querySelector('.qty-input'),m=getProductStock(b);if(m<=0){i.value=0;return}let v=(parseInt(i.value)||0)+d;i.value=Math.max(1,Math.min(v,m))}
-function addToCart(b,btn){if(getProductStock(b)<=0)return;const i=btn.closest('.card-body').querySelector(`.qty-input[data-barcode="${b}"]`);if(!i)return;const q=parseInt(i.value)||1;updateCart(b,q);if(btn){btn.innerHTML='<span>Cart ထဲ ထည့်ပြီး ✓</span>';btn.style.background='#2e9e5b';setTimeout(()=>{btn.innerHTML=CART_SVG+'<span>Add to Cart</span>';btn.style.background=''},900)}}
+function addToCart(b,btn){
+  if(getProductStock(b)<=0)return;
+  const i=btn.closest('.card-body').querySelector(`.qty-input[data-barcode="${b}"]`);
+  if(!i)return;
+  const q=parseInt(i.value)||1;
+  updateCart(b,q);
+  if(btn){
+    btn.classList.add('added-unicorn');
+    btn.innerHTML='<span>Cart ထဲ ထည့်ပြီး ✨</span>';
+    clearTimeout(btn._ut);
+    btn._ut=setTimeout(()=>{
+      btn.classList.remove('added-unicorn');
+      btn.innerHTML=CART_SVG+'<span>Add to Cart</span>';
+    },1200);
+  }
+}
 function cQty(b,d){let v=((cart.find(c=>c.barcode===b)||{}).qty||0)+d;updateCart(b,Math.max(0,Math.min(v,getProductStock(b))))}
 function oQIC(b,i){let v=Math.max(0,Math.min(parseInt(i.value)||0,getProductStock(b)));i.value=v;updateCart(b,v)}
 function removeFromCart(b){cart=cart.filter(c=>c.barcode!==b);saveCart();renderCart();syncQtyInputs()}
@@ -792,22 +963,19 @@ function openProductDetail(b){
   nW.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(p.name||'Details')}</title><style>body{font-family:Arial;margin:15px;background:#fff5f8}.box{max-width:550px;margin:auto;background:#fff;padding:18px;border-radius:20px;border:1.5px solid #ffe0eb}.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px}.sl img{flex:0 0 100%;width:100%;scroll-snap-align:start;border-radius:14px}h2{color:#e05688;margin:10px 0}.pr{font-size:22px;font-weight:bold;color:#e05688}.st{color:${st>0?'#2e9e5b':'#e04f5f'};font-weight:bold}.qc{display:flex;align-items:center;margin:12px 0}.qb{width:34px;height:34px;background:#ffe8f0;color:#e05688;border:none;border-radius:50%;font-size:16px;font-weight:bold}.qi{width:55px;text-align:center;margin:0 8px;padding:4px;font-size:16px;border:1px solid #ffd4e3;border-radius:10px}.ob{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border:none;padding:10px 18px;font-size:15px;border-radius:20px;cursor:pointer;font-weight:bold}</style></head><body><div class="box"><div class="sl">${imgs.map(i=>`<img src="${i}"/>`).join('')}</div>${imgs.length>1?'<p style="text-align:center;font-size:12px;color:#e05688;">ပုံများကို ဘေးသို့ရွှေ့ကြည့်ပါ</p>':''}<h2>${esc(p.name)}</h2><p>${esc(p.description)}</p>${prHtml}<p class="st">Stock: ${st}</p><p>Barcode: ${esc(p.barcode)} ${p.tag?`#${esc(p.tag)}`:''}</p><div class="qc"><button class="qb" onclick="cQ(-1)">-</button><input id="qI" type="number" class="qi" min="1" max="${st}" value="1"><button class="qb" onclick="cQ(1)">+</button></div><button class="ob" onclick="aC()" ${st===0?'disabled':''}>Add to Cart</button><p><a href="javascript:window.close()" style="color:#e05688">ပြန်ထွက်မည်</a></p></div><script>function cQ(d){const i=document.getElementById('qI');i.value=Math.max(1,Math.min(parseInt(i.max),(parseInt(i.value||1)+d)));}function aC(){const q=parseInt(document.getElementById('qI').value)||1;if(window.opener&&window.opener.updateCart){window.opener.updateCart("${esc(p.barcode)}",q)}}<\/script></body></html>`);nW.document.close();
 }
 
+/* Sync Main Search Input & Floating Search Input */
 gid('searchInput').addEventListener('input',()=>{
-  const q=gid('searchInput').value.trim();
-  if(!q){
-    if(isDisc)renderProducts(getDiscountItems(),'productGrid');
-    else if(cCat)renderProducts(filteredItems(),'productGrid');
-    else switchTab('home');
-    return;
-  }
-  cCat=null;tF=null;isNew=false;isDisc=false;
-  if(gid('discFilterBar'))gid('discFilterBar').style.display='none';
-  ['homeView','cartModal','websiteOrderModal','historyModal'].forEach(k=>{const e=gid(k);if(e)e.style.display='none'});
-  gid('catalogView').style.display='block';
-  gid('categoryButtons').style.display='none';
-  setBottomActive('bnCat');
-  renderProducts(filteredItems(),'productGrid');
+  const v=gid('searchInput').value;
+  if(gid('floatSearchInput'))gid('floatSearchInput').value=v;
+  handleSearchInput(v);
 });
+if(gid('floatSearchInput')){
+  gid('floatSearchInput').addEventListener('input',()=>{
+    const v=gid('floatSearchInput').value;
+    gid('searchInput').value=v;
+    handleSearchInput(v);
+  });
+}
 
 fetchPosters();
 fetchProducts();
