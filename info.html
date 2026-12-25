@@ -1,1066 +1,877 @@
-<!DOCTYPE html><html lang="my"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta name="apple-mobile-web-app-title" content="Queen Of Dreamer"/><meta name="mobile-web-app-capable" content="yes"/><meta name="theme-color" content="#ffeaf2"/><title>Queen Of Dreamer Shop</title><style>
+<!DOCTYPE html>
+
+<html lang="my">
+
+<head>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+
+<meta name="apple-mobile-web-app-capable" content="yes" />
+
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+<meta name="apple-mobile-web-app-title" content="QOD Shop Info" />
+
+<meta name="theme-color" content="#ffeaf2" />
+
+<title>Shop Info — Queen Of Dreamer</title>
+
+<style>
+
 :root{
-  --bg:#ffffff;
-  --card:#ffffff;
-  --pri:#f47ca5;
-  --pri-d:#e05688;
-  --pri-l:#ffe8f0;
-  --soft:#fff5f8;
-  --txt:#3d2b33;
-  --mut:#8f727e;
-  --line:#f2e4e9;
-  --sh:0 6px 20px rgba(0,0,0,.06);
-}
-*{box-sizing:border-box;word-wrap:break-word;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#ffffff;color:var(--txt)}
-#appWrap{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;background:#ffffff}
-#appScroll{width:100%;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding:0 0 calc(108px + env(safe-area-inset-bottom));background:#ffffff}
-.top-pink-zone{background:linear-gradient(180deg,#ffe4ef 0%,#fff2f6 65%,#ffffff 100%);padding:calc(14px + env(safe-area-inset-top)) 14px 4px}
-.top-pink-zone .container{max-width:1080px;margin:0 auto}
-.main-white-zone{background:#ffffff;padding:0 14px}
-.main-white-zone .container{max-width:1080px;margin:0 auto}
 
-/* Top App Header */
-.app-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;position:relative}
+--bg:#ffffff;
+
+--card:#ffffff;
+
+--pri:#f47ca5;
+
+--pri-d:#e05688;
+
+--pri-l:#ffe8f0;
+
+--soft:#fff5f8;
+
+--txt:#3d2b33;
+
+--mut:#8f727e;
+
+--line:#f2e4e9;
+
+--sh:0 4px 16px rgba(0,0,0,.045);
+
+}
+
+*{box-sizing:border-box;margin:0;padding:0;word-wrap:break-word;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+
+html,body{width:100%;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#ffffff;color:var(--txt);line-height:1.6;overflow-x:hidden}
+
+
+
+/* Full Page Top Pink Gradient Zone */
+
+.top-pink-zone{
+
+width:100%;
+
+background:linear-gradient(180deg,#ffe4ef 0%,#fff2f6 65%,#ffffff 100%);
+
+padding:calc(16px + env(safe-area-inset-top)) 16px 20px;
+
+}
+
+.container{width:100%;max-width:100%;margin:0 auto}
+
+
+
+/* Top Header */
+
+.app-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+
 .head-left{display:flex;align-items:center;gap:10px;min-width:0}
-.icon-circ{width:42px;height:42px;border-radius:50%;border:1.5px solid #ffdbe8;background:#ffffff;color:var(--pri-d);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;position:relative;box-shadow:0 4px 12px rgba(244,124,165,.14);flex-shrink:0;transition:transform .12s}
+
+.icon-circ{
+
+width:42px;height:42px;border-radius:50%;border:1.5px solid #ffdbe8;
+
+background:#ffffff;color:var(--pri-d);display:inline-flex;align-items:center;justify-content:center;
+
+cursor:pointer;text-decoration:none;box-shadow:0 4px 12px rgba(244,124,165,.14);flex-shrink:0;transition:transform .12s;
+
+}
+
 .icon-circ:active{transform:scale(.93)}
-.icon-circ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.h-badge{position:absolute;top:-3px;right:-3px;background:var(--pri-d);color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;padding:0 4px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;border:2px solid #fff}
+
+.icon-circ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
 .brand-box{min-width:0}
-.brand-sub{font-size:11px;color:var(--mut);margin:0;line-height:1.2}
-.brand-name{font-size:20px;font-weight:900;color:var(--pri-d);margin:0;letter-spacing:-.3px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand-tag{font-size:10px;color:#b08c9b;margin:1px 0 0;font-weight:600}
-.head-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
 
-/* Top Menu Dropdown (Shopping + Shop Info) */
-.menu-wrap{position:relative;flex-shrink:0}
-.menu-drop{
-  position:absolute;
-  top:50px;left:0;
-  min-width:210px;
-  background:rgba(255,255,255,.98);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border:1.5px solid #ffdbe8;
-  border-radius:20px;
-  padding:8px;
-  box-shadow:0 12px 30px rgba(244,124,165,.22),0 4px 10px rgba(0,0,0,.06);
-  z-index:10050;
-  opacity:0;
-  transform:translateY(-8px) scale(.94);
-  transform-origin:top left;
-  pointer-events:none;
-  transition:opacity .2s ease,transform .24s cubic-bezier(.34,1.56,.64,1);
-}
-.menu-drop.open{
-  opacity:1;
-  transform:translateY(0) scale(1);
-  pointer-events:auto;
-}
-.menu-item{
-  width:100%;
-  display:flex;align-items:center;gap:10px;
-  padding:11px 13px;
-  border:none;border-radius:14px;
-  background:transparent;color:var(--txt);
-  font-size:13.5px;font-weight:800;
-  text-decoration:none;cursor:pointer;
-  transition:background .15s,color .15s;
-}
-.menu-item:hover,.menu-item:active{background:var(--pri-l);color:var(--pri-d)}
-.menu-item .m-ico{
-  width:28px;height:28px;border-radius:10px;
-  background:var(--pri-l);color:var(--pri-d);
-  display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;
-}
-.menu-item.active-item{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff}
-.menu-item.active-item .m-ico{background:rgba(255,255,255,.25);color:#fff}
-.menu-sep{height:1px;background:#f5e4ea;margin:4px 8px}
+.brand-sub{font-size:11px;color:var(--mut);line-height:1.2}
 
-/* Search Bar */
-.search-row{display:flex;align-items:center;gap:8px;margin-bottom:14px}
-.search-box-wrap{flex:1;position:relative;display:flex;align-items:center}
-.search-ico{position:absolute;left:14px;color:var(--pri);pointer-events:none;display:flex}
-.search-box{width:100%;padding:12px 14px 12px 42px;font-size:15px;border:1.5px solid #ffdbe8;border-radius:24px;outline:none;background:#ffffff;color:var(--txt);box-shadow:0 6px 16px rgba(244,124,165,.1);transition:border-color .2s,box-shadow .2s}
-.search-box::placeholder{color:#bfa3af}
-.search-box:focus{border-color:var(--pri);box-shadow:0 6px 18px rgba(244,124,165,.22)}
-.filter-btn{width:46px;height:46px;border-radius:18px;border:1.5px solid #ffdbe8;background:#ffffff;color:var(--pri-d);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 16px rgba(244,124,165,.1);flex-shrink:0}
-.filter-btn:active{transform:scale(.94)}
+.brand-name{font-size:20px;font-weight:900;color:var(--pri-d);letter-spacing:-.3px;line-height:1.15}
 
-/* Floating Sticky Search Icon & Overlay (No Lock Button) */
-.float-search-btn{
-  position:fixed;
-  top:calc(12px + env(safe-area-inset-top));
-  right:14px;
-  width:46px;height:46px;
-  border-radius:50%;
-  border:1.5px solid #fff;
-  background:linear-gradient(135deg,#f990b4,#e85d8e);
-  color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 10px 24px rgba(232,93,142,.38),0 2px 6px rgba(0,0,0,.08);
-  cursor:pointer;
-  z-index:9990;
-  opacity:0;
-  transform:scale(.45) translateY(-16px) rotate(-18deg);
-  pointer-events:none;
-  transition:opacity .28s ease,transform .42s cubic-bezier(.34,1.56,.64,1);
-}
-.float-search-btn.show{
-  opacity:1;
-  transform:scale(1) translateY(0) rotate(0deg);
-  pointer-events:auto;
-}
-.float-search-btn:active{transform:scale(.9)}
-.float-search-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.brand-tag{font-size:10px;color:#b08c9b;font-weight:600}
 
-.float-search-overlay{
-  position:fixed;
-  top:0;left:0;right:0;
-  padding:calc(12px + env(safe-area-inset-top)) 14px 12px;
-  z-index:9995;
-  opacity:0;
-  transform:translateY(-110%);
-  pointer-events:none;
-  transition:opacity .25s ease,transform .36s cubic-bezier(.22,1,.36,1);
-}
-.float-search-overlay.open{
-  opacity:1;
-  transform:translateY(0);
-  pointer-events:auto;
-}
-.fso-inner{
-  max-width:560px;margin:0 auto;
-  display:flex;align-items:center;gap:8px;
-  background:rgba(255,255,255,.97);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  border:1.5px solid #ffd8e6;
-  border-radius:28px;
-  padding:6px 8px 6px 14px;
-  box-shadow:0 12px 32px rgba(244,124,165,.22),0 2px 8px rgba(0,0,0,.06);
-}
-.fso-input{
-  flex:1;border:none;outline:none;background:transparent;
-  font-size:15px;color:var(--txt);padding:8px 0;min-width:0;
-}
-.fso-input::placeholder{color:#bfa3af}
-.fso-close{
-  width:34px;height:34px;border-radius:50%;border:none;
-  background:var(--pri-l);color:var(--pri-d);font-weight:900;font-size:15px;
-  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
-}
-.fso-close:active{transform:scale(.9)}
 
-/* Responsive Hero Promotion Poster Carousel */
-.hero-wrap{position:relative;margin-bottom:14px}
-.hero-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:24px;gap:12px}
-.hero-slider::-webkit-scrollbar{display:none}
-.hero-slide{flex:0 0 100%;scroll-snap-align:start;position:relative;border-radius:24px;overflow:hidden;min-height:180px;background:linear-gradient(125deg,#ffe2ec 0%,#ffd0e1 55%,#fff0f5 100%);color:var(--txt);padding:20px;display:flex;align-items:center;justify-content:space-between;gap:14px;border:1.5px solid #ffdbe8;box-shadow:0 10px 26px rgba(244,124,165,.16)}
-.hero-slide.s2{background:linear-gradient(125deg,#f6e6ff 0%,#ebd2fa 55%,#fdf4ff 100%);border-color:#ead5f7}
-.hero-slide.s3{background:linear-gradient(125deg,#ffe9df 0%,#ffd8c7 55%,#fff5f0 100%);border-color:#ffdfd1}
-.hero-txt{flex:1;min-width:0;z-index:2}
-.hero-pill{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;background:#ffffff;color:var(--pri-d);padding:4px 11px;border-radius:20px;margin-bottom:8px;box-shadow:0 2px 8px rgba(244,124,165,.14)}
-.hero-title{font-size:21px;font-weight:900;line-height:1.2;margin:0 0 6px;color:var(--pri-d)}
-.hero-desc{font-size:11.5px;color:#6b4f5a;margin:0 0 12px;line-height:1.4;font-weight:600}
-.hero-cta{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border:none;border-radius:20px;padding:8px 16px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 6px 14px rgba(232,93,142,.28)}
-.hero-img{width:118px;height:118px;border-radius:20px;object-fit:cover;border:3px solid #ffffff;box-shadow:0 8px 20px rgba(244,124,165,.22);flex-shrink:0;z-index:2;background:#fff}
-@media(min-width:768px){
-  .hero-slide{min-height:255px;padding:28px 36px;gap:28px}
-  .hero-pill{font-size:11px;padding:4px 12px}
-  .hero-title{font-size:30px;margin-bottom:10px}
-  .hero-desc{font-size:14px;margin-bottom:18px;max-width:480px}
-  .hero-cta{font-size:13px;padding:10px 22px}
-  .hero-img{width:205px;height:205px;border-radius:24px}
-}
-.hero-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
-.hero-dot{width:7px;height:7px;border-radius:7px;background:#f7c6d7;transition:all .25s;cursor:pointer}
-.hero-dot.active{width:22px;background:var(--pri-d)}
 
-/* Section Header */
-.sec-head{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 10px}
-.sec-title{font-size:16.5px;font-weight:900;color:var(--txt);margin:0}
-.sec-link{font-size:12px;font-weight:800;color:var(--pri-d);background:none;border:none;cursor:pointer;padding:2px 4px}
+/* Welcome Hero Card */
 
-/* Circular Horizontal Categories on Home */
-.cat-strip{display:flex;gap:12px;overflow-x:auto;padding:10px 8px;scrollbar-width:none;background:#ffffff;border-radius:22px;border:1.5px solid #f0e8ec;box-shadow:0 4px 14px rgba(0,0,0,.04)}
-.cat-strip::-webkit-scrollbar{display:none}
-.cat-chip{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;cursor:pointer;flex:0 0 68px;padding:0;color:var(--txt)}
-.cat-chip-img{width:58px;height:58px;border-radius:18px;padding:3px;border:1.5px solid #f0e4e9;background:#ffffff;box-shadow:0 3px 8px rgba(0,0,0,.05);transition:border-color .2s,transform .15s}
-.cat-chip:active .cat-chip-img{transform:scale(.94)}
-.cat-chip.active .cat-chip-img{border-color:var(--pri-d);background:#fff5f8}
-.cat-chip-img img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}
-.cat-chip span{font-size:10.5px;font-weight:700;color:var(--txt);text-align:center;line-height:1.15;max-width:68px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hero-card{
 
-/* Exclusive Offer Banner */
-.promo-banner{margin:18px 0 8px;background:linear-gradient(120deg,#ffe6ef,#ffd5e4);border:1.5px solid #ffdbe8;border-radius:22px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 6px 18px rgba(244,124,165,.14)}
-.pb-tag{font-size:9.5px;font-weight:800;letter-spacing:.7px;color:var(--pri-d);margin:0 0 3px}
-.pb-title{font-size:19px;font-weight:900;color:var(--pri-d);margin:0 0 2px}
-.pb-sub{font-size:11.5px;color:#6b4f5a;margin:0 0 10px;font-weight:600}
-.pb-btn{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border:none;border-radius:20px;padding:8px 16px;font-size:11.5px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(232,93,142,.25)}
-.pb-badge{width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,#f990b4,#e05688);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;box-shadow:0 6px 16px rgba(224,86,136,.32);border:3px solid #fff}
-.pb-badge b{font-size:17px;line-height:1}
-.pb-badge small{font-size:9px;opacity:.95}
+width:100%;
 
-/* Discount Filter Bar */
-.disc-filter-bar{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
-.disc-filter-bar::-webkit-scrollbar{display:none}
-.disc-chip{flex:0 0 auto;background:#ffffff;color:var(--pri-d);border:1.5px solid #ffd8e6;border-radius:18px;padding:7px 14px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.04);transition:all .18s}
-.disc-chip.active{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border-color:transparent;box-shadow:0 5px 12px rgba(232,93,142,.28)}
+background:linear-gradient(125deg,#ffe2ec 0%,#ffd0e1 55%,#fff0f5 100%);
 
-/* Sort Buttons */
-.sort-buttons{display:flex;align-items:center;gap:8px;padding:2px 0 12px}
-.sort-sub-row{display:flex;gap:8px;width:100%}
-.sort-sub-btn{background:#ffffff;color:var(--pri-d);border:1.5px solid #f0e0e6;border-radius:16px;padding:9px 10px;font-size:12px;font-weight:800;cursor:pointer;flex:1;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.03);transition:all .2s}
-.sort-sub-btn.active{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(232,93,142,.28)}
+border:1.5px solid #ffdbe8;border-radius:22px;padding:24px 18px;text-align:center;
 
-/* Category Grid */
-.category-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:10px;margin:0 auto 14px}
-.category-button{display:flex;flex-direction:column;align-items:center;background:#ffffff;color:var(--txt);border:1.5px solid #f0e4e9;border-radius:20px;padding:12px 6px;font-size:12px;font-weight:800;cursor:pointer;gap:7px;min-height:118px;justify-content:center;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.04);line-height:1.25;transition:all .2s}
-.category-button.active{background:#fff5f8;border:2px solid var(--pri-d);color:var(--pri-d)}
-.category-button:active{transform:scale(.96)}
-.category-button img{width:66px;height:66px;object-fit:cover;border-radius:16px;flex-shrink:0;background:#ffffff}
+box-shadow:0 8px 22px rgba(244,124,165,.16);
 
-/* Tag Filter Bar */
-.tag-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 2px 10px;font-size:12px;color:var(--mut)}
-.tag-pill{background:#fff0f5;color:var(--pri-d);border:1px solid #ffd4e3;padding:4px 11px;border-radius:14px;font-size:11px;font-weight:800;cursor:pointer;transition:all .15s}
-.tag-pill.active{background:var(--pri-d);color:#fff;border-color:var(--pri-d)}
-.card-tag-btn{background:#f7f5f6;color:var(--pri-d);border:1px solid #eee0e5;padding:2px 7px;font-size:10px;font-weight:700;border-radius:8px;cursor:pointer;margin-left:4px;vertical-align:middle}
-.card-tag-btn:hover{background:#ffe8f0}
-
-/* Product Grid & Cards — Pure White for True Product Color */
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;padding:2px 0 10px}
-@media(min-width:768px){.grid{grid-template-columns:repeat(3,1fr);gap:14px}}
-@media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr);gap:16px}}
-.card{background:#ffffff;border-radius:20px;box-shadow:0 4px 16px rgba(0,0,0,.055);border:1px solid #f0e8ec;display:flex;flex-direction:column;height:100%;overflow:hidden;position:relative;transition:transform .15s}
-.card-img-container{position:relative;width:100%;padding-top:100%;background:#ffffff;overflow:hidden;touch-action:pan-y;border-bottom:1px solid #f7f3f5}
-.card-img-slider{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scrollbar-width:none;background:#ffffff}
-.card-img-slider::-webkit-scrollbar{display:none}
-.card-img-slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;position:relative;background:#ffffff}
-.card-img-slide img{width:100%;height:100%;object-fit:cover;background:#ffffff}
-.card-badge-new{position:absolute;top:8px;left:8px;background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;font-size:9px;font-weight:800;padding:3px 8px;border-radius:12px;z-index:4;box-shadow:0 2px 6px rgba(232,93,142,.25)}
-.card-badge-disc{position:absolute;top:8px;right:8px;background:#ff4d7d;color:#fff;font-size:9.5px;font-weight:900;padding:3px 8px;border-radius:12px;z-index:4;box-shadow:0 2px 8px rgba(255,77,125,.35)}
-.swipe-hint{position:absolute;bottom:6px;right:6px;background:rgba(224,86,136,.75);color:#fff;font-size:8px;padding:2px 7px;border-radius:10px;z-index:5;pointer-events:none;font-weight:700}
-.card-body{padding:11px;flex-grow:1;display:flex;flex-direction:column;background:#ffffff}
-.card-title{font-size:12.5px;font-weight:800;line-height:1.35;margin:0 0 4px;min-height:2.7em;overflow:hidden;color:var(--txt);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.card-description{font-size:11px;color:#7a606b;margin:0 0 6px;line-height:1.35;max-height:2.8em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.card-price{font-size:13.5px;color:var(--pri-d);font-weight:900;margin:0 0 4px}
-.org-price{font-size:11px;color:#a08790;text-decoration:line-through;font-weight:600;margin-right:4px}
-.disc-pill{display:inline-block;background:#ffe0eb;color:#d6336c;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:8px;margin-left:4px;vertical-align:middle}
-.card-stock{font-size:11px;margin:0 0 4px;color:#2e9e5b;font-weight:700}
-.card-stock.out{color:#e04f5f}
-.card-barcode{font-size:10.5px;color:#8c717d;margin:0 0 6px;line-height:1.5;display:flex;flex-wrap:wrap;align-items:center;gap:2px}
-.qty-control{display:flex;align-items:center;margin:2px 0 4px}
-.qty-btn{width:26px;height:26px;background:var(--pri-l);color:var(--pri-d);border:1px solid #ffd4e3;border-radius:50%;cursor:pointer;font-weight:900;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
-.qty-input{width:40px;text-align:center;margin:0 5px;border:1px solid #e6d8de;border-radius:10px;font-size:12px;padding:3px;background:#fff;color:var(--txt);font-weight:700}
-.qty-hint{font-size:9.5px;color:#997d89;margin:0 0 8px;display:block}
-.order-btn{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border:none;padding:9px 10px;font-size:12px;font-weight:800;border-radius:16px;margin-top:auto;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;width:100%;box-shadow:0 5px 12px rgba(232,93,142,.26);transition:transform .12s,box-shadow .2s}
-.order-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.order-btn:active{transform:scale(.96)}
-.order-btn[disabled]{background:#e6d8de;color:#a18d96;box-shadow:none;cursor:not-allowed}
-
-/* Soft Pastel Unicorn Purple Gradient for Added to Cart State */
-@keyframes unicornShift{
-  0%{background-position:0% 50%}
-  50%{background-position:100% 50%}
-  100%{background-position:0% 50%}
-}
-.order-btn.added-unicorn{
-  background:linear-gradient(125deg,#d8b4fe,#e9d5ff,#fbcfe8,#c4b5fd,#d8b4fe)!important;
-  background-size:260% 260%!important;
-  animation:unicornShift 2.4s ease infinite;
-  box-shadow:0 6px 16px rgba(192,132,252,.38)!important;
-  color:#5b21b6!important;
 }
 
-/* Panels */
-.page-panel{display:none;background:#ffffff;width:100%;max-width:560px;margin:4px auto 16px;border:1.5px solid #f0e4e9;border-radius:24px;padding:18px;box-shadow:var(--sh);overflow:hidden}
-.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1.5px solid var(--pri-l);padding-bottom:10px;margin-bottom:12px;flex-wrap:wrap}
-.panel-head h3{margin:0;color:var(--pri-d);font-size:16px;font-weight:900}
-.close-btn{background:var(--pri-l);color:var(--pri-d);border:none;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:800;cursor:pointer}
-#cartItems{list-style:none;padding:0;margin:0;width:100%}
-#cartItems li{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:12px;padding-bottom:8px;border-bottom:1px solid #f5eef1;gap:6px;flex-wrap:wrap}
-.remove-btn{background:none;border:none;color:#e04f5f;font-weight:bold;cursor:pointer;font-size:18px;padding:0 4px}
-.clear-cart-btn{background:#d9a9ba;color:#fff;border:none;padding:6px 11px;border-radius:20px;cursor:pointer;font-size:11px;font-weight:700;flex-shrink:0}
-.wo-input{width:100%;padding:11px 13px;border:1.5px solid #ead8df;border-radius:14px;margin-top:5px;font-size:14px;font-family:inherit;background:#ffffff;color:var(--txt);outline:none}
-.wo-input:focus{border-color:var(--pri-d);background:#fff}
-.wo-label{display:block;font-weight:800;font-size:13px;margin-top:10px;color:var(--txt)}
-.c-btn{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border:none;padding:13px;border-radius:18px;cursor:pointer;width:100%;margin-top:8px;font-weight:800;font-size:14px;box-shadow:0 6px 16px rgba(232,93,142,.28)}
-.app-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-.app-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:var(--pri-l);color:var(--pri-d);border:1.5px solid #ffd6e5;border-radius:16px;padding:10px 4px;cursor:pointer;font-size:10px;font-weight:800}
-.app-btn svg{width:22px;height:22px;fill:currentColor}
-.oh-card{background:#ffffff;border:1.5px solid #f0e4e9;border-radius:16px;padding:12px;margin-bottom:12px;font-size:12px;line-height:1.5}
-.oh-head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;border-bottom:1px dashed #f0cdd9;padding-bottom:6px;margin-bottom:8px}
-.oh-id{font-weight:800;color:var(--pri-d);font-size:13px;user-select:all}
-.oh-src{background:var(--pri-d);color:#fff;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:700}
-.oh-copy{background:var(--pri-d);color:#fff;border:none;padding:6px 12px;border-radius:12px;font-size:11px;font-weight:800;cursor:pointer;margin-top:6px}
+.hero-pill{
 
-/* Bottom Floating Sticky Bar */
-.bnav-wrap{position:fixed;bottom:0;left:0;right:0;padding:0 12px calc(10px + env(safe-area-inset-bottom));z-index:9999;pointer-events:none}
-.bnav{pointer-events:auto;max-width:520px;margin:0 auto;background:rgba(255,255,255,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1.5px solid #f0e2e7;border-radius:30px;padding:6px 10px;display:flex;align-items:center;justify-content:space-around;box-shadow:0 10px 28px rgba(0,0,0,.09),0 2px 8px rgba(244,124,165,.12)}
-.b-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:none;color:#b297a2;padding:6px 2px;cursor:pointer;position:relative;font-weight:800;transition:color .2s,transform .12s}
-.b-item:active{transform:scale(.92)}
-.b-item svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-.b-item span.lbl{font-size:10px;line-height:1.1;white-space:nowrap}
-.b-item.active{color:var(--pri-d)}
-.b-item.center-cart{flex:0 0 58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;margin-top:-24px;box-shadow:0 8px 20px rgba(232,93,142,.4);border:4px solid #ffffff}
-.b-item.center-cart svg{width:24px;height:24px}
-.b-badge{position:absolute;top:0;right:14%;background:var(--pri-d);color:#fff;font-size:9px;font-weight:800;min-width:16px;height:16px;padding:0 4px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #fff}
-.b-item.center-cart .b-badge{top:2px;right:2px;background:#fff;color:var(--pri-d);border-color:var(--pri-d)}
-</style></head><body><div id="appWrap">
+display:inline-block;background:#fff;color:var(--pri-d);font-size:10px;font-weight:800;
 
-<!-- Floating Sticky Search Icon & Overlay Bar (Search Input + Close Button only) -->
-<button type="button" id="floatSearchBtn" class="float-search-btn" aria-label="Search" onclick="openFloatSearch()">
-  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-</button>
-<div id="floatSearchOverlay" class="float-search-overlay">
-  <div class="fso-inner">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f47ca5" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <input id="floatSearchInput" class="fso-input" placeholder="ရှာရန် ~ အမျိုးအစား / နာမည် / barcode" autocomplete="off"/>
-    <button type="button" class="fso-close" onclick="closeFloatSearch()" aria-label="Close">✕</button>
-  </div>
+letter-spacing:.8px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:8px;
+
+box-shadow:0 2px 8px rgba(244,124,165,.14);
+
+}
+
+.hero-card h2{font-size:22px;font-weight:900;color:var(--pri-d);margin-bottom:6px}
+
+.hero-card p{font-size:13.5px;color:#5d434e;font-weight:600;margin-bottom:14px}
+
+.shop-btn{
+
+display:inline-flex;align-items:center;justify-content:center;gap:6px;
+
+background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;text-decoration:none;
+
+border:none;border-radius:24px;padding:11px 26px;font-size:13px;font-weight:800;
+
+cursor:pointer;box-shadow:0 6px 16px rgba(232,93,142,.28);transition:transform .12s;
+
+}
+
+.shop-btn:active{transform:scale(.96)}
+
+
+
+/* Full Page Pure White Zone */
+
+.main-white-zone{
+
+width:100%;
+
+background:#ffffff;
+
+padding:8px 16px calc(40px + env(safe-area-inset-bottom));
+
+}
+
+
+
+/* Info Section Cards */
+
+.info-card{
+
+width:100%;
+
+background:#ffffff;border:1.5px solid var(--line);border-radius:20px;
+
+padding:18px 16px;margin-bottom:14px;box-shadow:var(--sh);
+
+}
+
+.sec-head{
+
+display:flex;align-items:center;gap:8px;padding-bottom:10px;margin-bottom:12px;
+
+border-bottom:1.5px solid var(--pri-l);
+
+}
+
+.sec-ico{
+
+width:32px;height:32px;border-radius:12px;background:var(--pri-l);color:var(--pri-d);
+
+display:inline-flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;
+
+}
+
+.sec-head h3{font-size:15.5px;font-weight:900;color:var(--pri-d)}
+
+
+
+/* Address, Map Button & Phones */
+
+.addr-box{
+
+background:#fff8fb;border:1px solid #ffe2ec;border-radius:14px;padding:14px;
+
+font-size:13.5px;font-weight:600;color:var(--txt);margin-bottom:12px;
+
+}
+
+.map-btn{
+
+display:inline-flex;align-items:center;justify-content:center;gap:6px;
+
+margin-top:10px;width:100%;
+
+background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;
+
+text-decoration:none;border-radius:14px;padding:10px 14px;
+
+font-size:13px;font-weight:800;box-shadow:0 4px 12px rgba(232,93,142,.24);
+
+}
+
+.map-btn:active{transform:scale(.98)}
+
+.phone-list{display:flex;flex-direction:column;gap:8px}
+
+.phone-row{
+
+display:flex;align-items:center;justify-content:space-between;gap:8px;
+
+background:#ffffff;border:1.5px solid #f0e4e9;border-radius:14px;padding:11px 12px;
+
+}
+
+.phone-info{min-width:0}
+
+.phone-num{font-size:14.5px;font-weight:800;color:var(--pri-d);text-decoration:none;display:block;line-height:1.25}
+
+.phone-tag{font-size:11px;color:var(--mut);font-weight:600}
+
+.phone-acts{display:flex;gap:6px;flex-shrink:0}
+
+.mini-btn{
+
+border:1px solid #ffd6e5;background:var(--pri-l);color:var(--pri-d);
+
+border-radius:12px;padding:6px 10px;font-size:11.5px;font-weight:800;
+
+cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:3px;
+
+}
+
+.mini-btn.pri{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border:none}
+
+.mini-btn:active{transform:scale(.94)}
+
+
+
+/* Opening Hours */
+
+.hours-list{display:flex;flex-direction:column;gap:6px}
+
+.hour-row{
+
+display:flex;justify-content:space-between;align-items:center;
+
+padding:9px 12px;border-radius:12px;font-size:13px;color:#5d434e;
+
+background:#fffcfd;border:1px solid #f7eff2;
+
+}
+
+.hour-row.today{
+
+background:var(--pri-l);border-color:#ffd4e3;color:var(--pri-d);font-weight:900;
+
+}
+
+.open-badge{
+
+display:inline-block;margin-left:6px;background:var(--pri-d);color:#fff;
+
+font-size:9px;font-weight:800;padding:1.5px 7px;border-radius:10px;vertical-align:middle;
+
+}
+
+
+
+/* How to Order Steps */
+
+.steps-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+
+@media(min-width:640px){.steps-grid{grid-template-columns:repeat(4,1fr)}}
+
+.step-item{
+
+background:#fff8fb;border:1px solid #ffe2ec;border-radius:16px;padding:14px 10px;text-align:center;
+
+}
+
+.step-num{
+
+width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#f990b4,#e85d8e);
+
+color:#fff;font-size:12.5px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;
+
+margin-bottom:6px;
+
+}
+
+.step-title{font-size:12.5px;font-weight:800;color:var(--txt);margin-bottom:2px}
+
+.step-desc{font-size:11px;color:var(--mut);line-height:1.35}
+
+
+
+/* Delivery Method Items */
+
+.deli-item{
+
+display:flex;gap:10px;align-items:flex-start;padding:12px;
+
+border-radius:14px;background:#fffcfd;border:1px solid #f2e4e9;margin-bottom:9px;font-size:13px;
+
+}
+
+.deli-item:last-child{margin-bottom:0}
+
+.deli-dot{
+
+width:26px;height:26px;border-radius:8px;background:var(--pri-l);color:var(--pri-d);
+
+font-size:13px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;
+
+}
+
+
+
+/* Payment MMQR Card */
+
+.qr-wrap{
+
+background:#f8fbff;border:1.5px solid #d9e8ff;border-radius:20px;padding:20px 14px;text-align:center;
+
+}
+
+.qr-brand{font-size:12px;font-weight:800;color:#124a94;letter-spacing:.4px;margin-bottom:4px}
+
+.qr-title{font-size:16px;font-weight:900;color:#0e3d7a;margin-bottom:12px}
+
+.qr-img{
+
+width:100%;max-width:250px;border-radius:14px;background:#fff;padding:6px;
+
+border:1px solid #e1ecff;box-shadow:0 6px 18px rgba(18,74,148,.12);
+
+}
+
+.qr-merchant{font-size:14.5px;font-weight:900;color:#0e3d7a;margin-top:10px}
+
+.qr-partner{font-size:11px;color:#526a8a;margin-top:2px;font-weight:600}
+
+.pay-acc{
+
+margin-top:12px;background:#fff;border:1px dashed #f47ca5;border-radius:14px;padding:11px 14px;
+
+display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;
+
+}
+
+.pay-acc b{color:var(--pri-d)}
+
+
+
+/* Footer */
+
+.footer-cta{text-align:center;margin-top:8px}
+
+.footer-note{font-size:12px;color:var(--mut);margin-top:16px;text-align:center;font-weight:600}
+
+
+
+/* Toast */
+
+.toast{
+
+position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(90px);
+
+background:#3d2b33;color:#fff;padding:9px 18px;border-radius:26px;font-size:12.5px;font-weight:700;
+
+opacity:0;transition:all .25s ease;pointer-events:none;z-index:9999;
+
+}
+
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+</style>
+
+</head>
+
+<body>
+
+
+
+<!-- FULL PAGE TOP PINK GRADIENT ZONE -->
+
+<div class="top-pink-zone">
+
+<div class="container">
+
+<div class="app-head">
+
+<div class="head-left">
+
+<a href="./index.html" class="icon-circ" aria-label="Back to Shop" title="Shop သို့ ပြန်သွားမည်">
+
+<svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+
+</a>
+
+<div class="brand-box">
+
+<p class="brand-sub">Shop Information</p>
+
+<h1 class="brand-name">Queen Of Dreamer</h1>
+
+<p class="brand-tag">Handmade & Craft Supplies</p>
+
 </div>
 
-<div id="appScroll">
-
-<!-- TOP PINK GRADIENT ZONE (Header + Search + Hero Poster) -->
-<div class="top-pink-zone"><div class="container">
-  <div class="app-head">
-    <div class="head-left">
-      <div class="menu-wrap" id="menuWrap">
-        <button type="button" class="icon-circ" id="menuToggleBtn" onclick="toggleTopMenu(event)" aria-label="Menu" title="Menu">
-          <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
-        <div class="menu-drop" id="topMenuDrop">
-          <button type="button" class="menu-item active-item" onclick="closeTopMenu();switchTab('home')">
-            <span class="m-ico">🛍️</span>
-            <span>Shopping</span>
-          </button>
-          <div class="menu-sep"></div>
-          <a href="./shop-info.html" class="menu-item" onclick="closeTopMenu()">
-            <span class="m-ico">ℹ️</span>
-            <span>Shop Info</span>
-          </a>
-        </div>
-      </div>
-      <div class="brand-box">
-        <p class="brand-sub">Hello, Handmade Lover!</p>
-        <h1 class="brand-name">Queen Of Dreamer</h1>
-        <p class="brand-tag">Handmade & Craft Supplies</p>
-      </div>
-    </div>
-    <div class="head-right">
-      <button type="button" class="icon-circ" onclick="switchTab('history')" title="Order History">
-        <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg>
-        <span class="h-badge" id="headHistoryCount">0</span>
-      </button>
-      <button type="button" class="icon-circ" onclick="switchTab('cart')" title="Cart">
-        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-        <span class="h-badge" id="headCartCount">0</span>
-      </button>
-    </div>
-  </div>
-
-  <div id="searchWrap" class="search-row">
-    <div class="search-box-wrap">
-      <span class="search-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-      <input id="searchInput" class="search-box" placeholder="ရှာရန် ~ အမျိုးအစား / နာမည် / barcode" autocomplete="off"/>
-    </div>
-    <button id="hideStockBtn" type="button" class="filter-btn" onclick="toggleHideStock()" title="Stock 0 ဖျောက်/ဖော်ရန်">
-      <span id="lockIcon" style="display:inline-flex;align-items:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span>
-    </button>
-  </div>
-
-  <div class="hero-wrap" id="heroWrapBox">
-    <div class="hero-slider" id="heroSlider"></div>
-    <div class="hero-dots" id="heroDots"></div>
-  </div>
-</div></div>
-
-<!-- PURE WHITE CONTENT ZONE (Categories, Products, Cart, History) -->
-<div class="main-white-zone"><div class="container">
-
-<!-- HOME PAGE VIEW -->
-<div id="homeView">
-  <div class="sec-head">
-    <h2 class="sec-title">Categories</h2>
-    <button type="button" class="sec-link" onclick="switchTab('category')">View All →</button>
-  </div>
-  <div class="cat-strip" id="homeCatStrip"></div>
-
-  <div class="sec-head">
-    <h2 class="sec-title">အသစ်ရောက်</h2>
-    <button type="button" class="sec-link" onclick="switchTab('new')">View All →</button>
-  </div>
-  <div class="grid" id="homeNewGrid">Please Wait…</div>
-
-  <div class="promo-banner">
-    <div>
-      <p class="pb-tag">EXCLUSIVE VIP OFFER</p>
-      <p class="pb-title">Up to 10% OFF</p>
-      <p class="pb-sub">Website မှ ငွေလွှဲမှာယူသူတိုင်း VIP % ရရှိမည်</p>
-      <button type="button" class="pb-btn" onclick="switchTab('discount')">Discount ကြည့်မည် →</button>
-    </div>
-    <div class="pb-badge"><b>10%</b><small>VIP OFF</small></div>
-  </div>
 </div>
 
-<!-- CATEGORY / CATALOG / DISCOUNT VIEW -->
-<div id="catalogView" style="display:none">
-  <div id="discFilterBar" class="disc-filter-bar" style="display:none"></div>
-  <div class="sort-buttons">
-    <div id="subSortRow" class="sort-sub-row">
-      <button type="button" class="sort-sub-btn" onclick="sortBySub('Price',0)">Price</button>
-      <button type="button" class="sort-sub-btn" onclick="sortBySub('Stock',1)">Stock</button>
-      <button type="button" class="sort-sub-btn" onclick="sortBySub('Name',2)">Name</button>
-    </div>
-  </div>
-  <div class="category-buttons" id="categoryButtons" style="display:grid;"></div>
-  <div id="tagFilters" class="tag-bar" style="display:none;"></div>
-  <div class="grid" id="productGrid">Please Wait…</div>
+<a href="./index.html" class="mini-btn pri" style="padding:8px 14px;border-radius:20px;font-size:12px;">🛍️ Shop</a>
+
 </div>
 
-<!-- CART PANEL -->
-<div id="cartModal" class="page-panel">
-  <div class="panel-head"><h3>Your Cart</h3><button type="button" class="close-btn" onclick="switchTab('home')">ပြန်ကြည့်မည်</button></div>
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-    <p style="font-size:11px;color:#777;margin:0;flex:1;">(Screenshot ရိုက်၍လည်း Chatbox တွင် ပေးပို့ မှာယူနိုင်ပါသည်)</p>
-    <button type="button" class="clear-cart-btn" onclick="clearCart()">Clear Cart</button>
-  </div>
-  <ul id="cartItems"></ul>
-  <p style="text-align:right;font-weight:800;font-size:15px;margin-top:10px;color:var(--pri-d)">Total: <span id="cartTotal">0</span> MMK</p>
-  <p style="text-align:center;font-size:11px;color:#888;margin:4px 0 8px;line-height:1.4;">( Website တွင် ငွေလွှဲမှာယူပါက သတ်မှတ်ထားသည့် VIP Discount များ ရရှိနိုင်သည်)</p>
-  <button type="button" class="c-btn" onclick="openWebsiteOrderModal()">Website တွင် ငွေလွှဲ မှာယူမည်</button>
-  <div class="app-row">
-    <button type="button" class="app-btn" onclick="coTg()"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.1.17.24.18.34.02.07.02.21.01.33z"/></svg><span>Telegram</span></button>
-    <button type="button" class="app-btn" onclick="coSms()"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg><span>SMS</span></button>
-    <button type="button" class="app-btn" onclick="coMsg()"><svg viewBox="0 0 24 24"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.13.26.35.27.57l.05 1.78c.02.63.67 1.04 1.24.78l1.98-.87c.17-.08.36-.1.55-.06.88.24 1.81.37 2.77.37 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm5.89 7.64l-2.93 4.67c-.46.73-1.44.92-2.13.4l-2.34-1.75a.6.6 0 0 0-.72 0l-3.16 2.4c-.42.32-.97-.19-.68-.64l2.93-4.67c.46-.73 1.44-.92 2.13-.4l2.34 1.75a.6.6 0 0 0 .72 0l3.16-2.4c.42-.32.97.19.68.64z"/></svg><span>Messenger</span></button>
-    <button type="button" class="app-btn" onclick="coVb()"><svg viewBox="0 0 24 24"><path d="M19.44 4.56C17.65 2.89 15.02 2 12 2 6.5 2 2 6.1 2 11.2c0 2.66 1.15 5.01 3.1 6.7v3.3c0 .45.54.67.85.35l2.76-2.76c1.05.28 2.15.41 3.29.41 5.5 0 10-4.1 10-9.2 0-2.85-1.15-5.38-2.56-6.64zm-2.3 10.61c-.41 1.13-1.66 1.84-2.75 1.49-2.84-.93-6.06-4.01-7.06-6.79-.4-1.08.35-2.32 1.48-2.73.41-.15.86.02 1.09.39l1.02 1.65c.2.32.14.73-.14.99l-.58.54c-.16.15-.2.39-.1.58.62 1.17 1.63 2.17 2.82 2.78.19.1.43.06.58-.1l.54-.58c.26-.28.67-.34.99-.14l1.65 1.02c.37.23.54.68.4 1.1z"/></svg><span>Viber</span></button>
-  </div>
+
+
+<div class="hero-card">
+
+<span class="hero-pill">Hello</span>
+
+<h2>Queen Of Dreamer</h2>
+
+<p>Queen Of Dreamer မှ နွေးထွေးစွာ ကြိုဆိုပါတယ်</p>
+
+<a href="./index.html" class="shop-btn">SHOP NOW →</a>
+
 </div>
 
-<!-- WEBSITE ORDER MODAL -->
-<div id="websiteOrderModal" class="page-panel">
-  <div class="panel-head"><h3>Website Order Form</h3><button type="button" class="close-btn" onclick="switchTab('cart')">ပိတ်မည်</button></div>
-  <div id="wo_formBody">
-    <label class="wo-label">အမည် <span style="color:red">*</span></label>
-    <input id="wo_name" type="text" class="wo-input" placeholder="သင့်အမည်"/>
-    <label class="wo-label">ဖုန်းနံပါတ် <span style="color:red">*</span></label>
-    <input id="wo_phone" type="tel" class="wo-input" placeholder="09xxxxxxxxx" oninput="checkVipPhone(this.value)"/>
-    <div id="wo_vipBadge" style="display:none;margin-top:6px;padding:8px 10px;border-radius:10px;font-size:12px;font-weight:bold;"></div>
-    <div id="wo_newVipHint" style="display:none;margin-top:5px;font-size:11px;color:#e05688;font-weight:bold;">VIP Discount ရယူရန် နောက်တစ်ကြိမ်ဝယ်ယူပါက ယခု ဖုန်းနံပါတ်ကို မှတ်သားပြီး ဖြည့်သွင်းပါ</div>
-    <label class="wo-label">ပို့ရမည့်လိပ်စာ <span style="color:red">*</span></label>
-    <textarea id="wo_address" rows="2" class="wo-input" placeholder="အမှတ်၊ လမ်း၊ မြို့နယ်"></textarea>
-    <label class="wo-label">မှတ်ချက် (optional)</label>
-    <input id="wo_note" type="text" class="wo-input" placeholder="ဥပမာ - ညနေပို့ပါ"/>
-    <div id="wo_orderSummary" style="background:var(--pri-l);padding:10px;border-radius:12px;margin-top:12px;font-size:12px;line-height:1.5;"></div>
-    <button type="button" onclick="const b=gid('wo_promoBox');b.style.display=b.style.display==='none'?'block':'none'" class="c-btn" style="background:#ffe8f0;color:var(--pri-d);box-shadow:none;margin-top:10px">Discount Promotion ရယူရန်</button>
-    <div id="wo_promoBox" style="display:none;background:#fff8fb;border:1.5px dashed var(--pri);border-radius:12px;padding:12px;margin-top:8px;font-size:12px;line-height:1.6;">
-      <b style="color:var(--pri-d)">VIP members ဖြစ်ရန်</b><br>• 1သိန်း နှင့် အထက် (3%)<br>• 3သိန်း နှင့်အထက် (5%)<br>• 5 သိန်းနှင့်အထက် (8%)<br>• 10 သိန်းနှင့်အထက်(10%)<br><span style="font-size:11px;color:#8f727e">* Discount ပါပြီးသား ပစ္စည်းများကို VIP % ထပ်မလျှော့ပါ။</span>
-    </div>
-    <div style="text-align:center;margin-top:12px;background:#fff8e1;padding:10px;border-radius:12px;border:1px dashed var(--pri);">
-      <p style="font-weight:bold;color:var(--pri-d);margin:0 0 8px;font-size:13px;">ငွေလွှဲရန် MMQR Scan</p>
-      <img src="https://img1.wsimg.com/isteam/ip/d3642a51-77b3-417d-ab7c-e3bbb3d57d25/IMG_1613.jpg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:984,h:1472" alt="MMQR" style="max-width:180px;width:100%;border-radius:10px;"/>
-      <p style="font-size:11px;color:#555;margin:8px 0 0;"><b>09977140017</b> Kyaw Zay Ya (KBZpay,AYAPay,WavePay,UABPay)</p>
-    </div>
-    <label class="wo-label">ငွေလွှဲပြေစာ (Screenshot) <span style="color:red">*</span></label>
-    <input id="wo_slip" type="file" accept="image/*" onchange="handleSlipChange(this)" class="wo-input" style="padding:8px;font-size:12px;"/>
-    <div id="wo_slipPreview" style="margin-top:8px;text-align:center;"></div>
-    <button id="wo_submitBtn" type="button" onclick="submitWebsiteOrder()" class="c-btn" style="margin-top:14px">Order တင်မည်</button>
-  </div>
-  <div id="wo_status" style="margin-top:10px;"></div>
 </div>
 
-<!-- ORDER HISTORY PANEL -->
-<div id="historyModal" class="page-panel">
-  <div class="panel-head"><h3>Order History</h3><button type="button" class="close-btn" onclick="switchTab('home')">ပြန်ကြည့်မည်</button></div>
-  <div id="historyList"></div>
 </div>
 
-</div></div></div>
 
-<!-- Floating Bottom Sticky Bar -->
-<div class="bnav-wrap"><div class="bnav">
-  <button type="button" class="b-item active" id="bnHome" onclick="switchTab('home')">
-    <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
-    <span class="lbl">Home</span>
-  </button>
-  <button type="button" class="b-item" id="bnCat" onclick="switchTab('category')">
-    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-    <span class="lbl">Category</span>
-  </button>
-  <button type="button" class="b-item center-cart" id="bnCart" onclick="switchTab('cart')" aria-label="Cart">
-    <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-    <span class="b-badge" id="summaryCartCount">0</span>
-    <span id="summaryCartTotal" style="display:none">0</span>
-  </button>
-  <button type="button" class="b-item" id="bnDisc" onclick="switchTab('discount')">
-    <svg viewBox="0 0 24 24"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
-    <span class="lbl">Discount</span>
-  </button>
-  <button type="button" class="b-item" id="bnHist" onclick="switchTab('history')">
-    <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg>
-    <span class="b-badge" id="orderedBarCount">0</span>
-    <span class="lbl">History</span>
-    <span id="orderedBarInfo" style="display:none"></span>
-  </button>
-</div></div></div>
+
+<!-- FULL PAGE PURE WHITE CONTENT ZONE -->
+
+<div class="main-white-zone">
+
+<div class="container">
+
+
+
+<!-- How to Order -->
+
+<div class="info-card">
+
+<div class="sec-head">
+
+<span class="sec-ico">🛒</span>
+
+<h3>ဝယ်ယူပုံ အဆင့်ဆင့်</h3>
+
+</div>
+
+<div class="steps-grid">
+
+<div class="step-item">
+
+<div class="step-num">1</div>
+
+<div class="step-title">ပစ္စည်းရွေးချယ်</div>
+
+<div class="step-desc">Website မှ လိုချင်သော ပစ္စည်းများကို Add to Cart နှိပ်ပါ</div>
+
+</div>
+
+<div class="step-item">
+
+<div class="step-num">2</div>
+
+<div class="step-title">အချက်အလက်ဖြည့်</div>
+
+<div class="step-desc">အမည်၊ ဖုန်းနံပါတ်နှင့် ပို့ရမည့်လိပ်စာ ဖြည့်သွင်းပါ</div>
+
+</div>
+
+<div class="step-item">
+
+<div class="step-num">3</div>
+
+<div class="step-title">ငွေလွှဲ & Slip တင်</div>
+
+<div class="step-desc">MMQR သို့ ငွေလွှဲပြီး Screenshot ပူးတွဲတင်ပါ</div>
+
+</div>
+
+<div class="step-item">
+
+<div class="step-num">4</div>
+
+<div class="step-title">Order ID မှတ်ထား</div>
+
+<div class="step-desc">Admin မှ စစ်ဆေးပြီး အမြန်ဆုံး ပို့ဆောင်ပေးပါမည်</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- Contact, Address & Google Map -->
+
+<div class="info-card">
+
+<div class="sec-head">
+
+<span class="sec-ico">📍</span>
+
+<h3>ဆိုင်လိပ်စာ နှင့် ဆက်သွယ်ရန်</h3>
+
+</div>
+
+<div class="addr-box">
+
+<div>Queen of Dreamer, 37 67E conner, Mandalay, Myanmar (Burma)</div>
+
+<a href="https://maps.app.goo.gl/ct1rZFHEsSpNKstc8" target="_blank" rel="noopener noreferrer" class="map-btn">
+
+🗺️ Google Map တွင် လမ်းညွှန်ကြည့်မည်
+
+</a>
+
+</div>
+
+<div class="phone-list">
+
+<div class="phone-row">
+
+<div class="phone-info">
+
+<a href="tel:09982828585" class="phone-num">09982828585</a>
+
+<span class="phone-tag">(Viber) (Telegram)</span>
+
+</div>
+
+<div class="phone-acts">
+
+<a href="tel:09982828585" class="mini-btn pri">📞 ခေါ်မည်</a>
+
+<button type="button" class="mini-btn" onclick="copyNum('09982828585')">Copy</button>
+
+</div>
+
+</div>
+
+<div class="phone-row">
+
+<div class="phone-info">
+
+<a href="tel:09758444419" class="phone-num">09758444419</a>
+
+</div>
+
+<div class="phone-acts">
+
+<a href="tel:09758444419" class="mini-btn pri">📞 ခေါ်မည်</a>
+
+<button type="button" class="mini-btn" onclick="copyNum('09758444419')">Copy</button>
+
+</div>
+
+</div>
+
+<div class="phone-row">
+
+<div class="phone-info">
+
+<a href="tel:09665982865" class="phone-num">09665982865</a>
+
+</div>
+
+<div class="phone-acts">
+
+<a href="tel:09665982865" class="mini-btn pri">📞 ခေါ်မည်</a>
+
+<button type="button" class="mini-btn" onclick="copyNum('09665982865')">Copy</button>
+
+</div>
+
+</div>
+
+<div class="phone-row">
+
+<div class="phone-info">
+
+<a href="tel:09267971786" class="phone-num">09267971786</a>
+
+</div>
+
+<div class="phone-acts">
+
+<a href="tel:09267971786" class="mini-btn pri">📞 ခေါ်မည်</a>
+
+<button type="button" class="mini-btn" onclick="copyNum('09267971786')">Copy</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- Opening Hours -->
+
+<div class="info-card">
+
+<div class="sec-head">
+
+<span class="sec-ico">🕒</span>
+
+<h3>ဆိုင်ဖွင့်ချိန် (Hours)</h3>
+
+</div>
+
+<div class="hours-list" id="hoursList"></div>
+
+</div>
+
+
+
+<!-- Delivery Method -->
+
+<div class="info-card">
+
+<div class="sec-head">
+
+<span class="sec-ico">🚚</span>
+
+<h3>Delivery Method</h3>
+
+</div>
+
+<div class="deli-item">
+
+<span class="deli-dot">🚌</span>
+
+<div>နေ့စဉ် ကားဂိတ် သို့ ပို့ဆောင်ပေးပါသည် နေ့လည် 3နာရီ မတိုင်ခင် ငွေလွှဲသော order များကို နေ့ချင်း ကားဂိတ်ချပေးပါသည် (မြန်မာနိုင်ငံအတွင်း ကားရောက်သည့် မည်သည့် မြို့မဆို ပို့ဆောင်ပေးပါသည်)</div>
+
+</div>
+
+<div class="deli-item">
+
+<span class="deli-dot">📦</span>
+
+<div>မြန်မာနိုင်ငံရှိ အိမ်အရောက် Service ရသော ဘယ်မြို့ကို မဆို ပို့ဆောင်ပေးပါသည် ဆိုင်မှ Wepozt နှင့် အဓိက ထားပို့ပေးပြီး မိမိ ပို့ဆောင်စေလိုသည့် Delivery များနှင့်လဲ အပ်နှံပေးပါသည် (ကြာချိန် 1ရက်မှ 7ရက်) (အိမ်အရောက် ငွေကောက် ဝန်ဆောင်မှုကို အခြားမြို့များပို့ဆောင်ရာတွင် လတ်တလောမရသေးပါ)</div>
+
+</div>
+
+<div class="deli-item">
+
+<span class="deli-dot">🏍️</span>
+
+<div>Mandalay တွင်း အမြန်ပေးပို့စေလိုပါက ငွေလွှဲပြီး တစ်နာရီအတွင်းပို့ဆောင်သည့် Deli နှင့် ပို့ဆောင်ပေးပါသည်။ မိမိက အိမ်အရောက်ငွေကောက်နှင့် ပို့ဆောင်စေလိုပါက တစ်ရက်အတွင်းရောက် Deli နှင့် ပို့ဆောင်ပေးပါသည်။ (မြို့ပြင် နှင့် မြို့အနီးမြို့နယ်များကို 2 ရက်အတွင်း ပို့ဆောင်ပေးပါသည်)</div>
+
+</div>
+
+<div class="deli-item">
+
+<span class="deli-dot">📝</span>
+
+<div>ပစ္စည်းအမြန် မိမိထံ ရောက်ရှိစေရန် Customer ဖက်မှ လိပ်စာ နှင့် ဖုန်းနံပါတ်များကို မှန်ကန်စွာ ပေးရန်လိုအပ်ပြီး ဖုန်းဆက်လျှင် ကိုင်ပေးပါရန်လိုအပ်ပါသည်။ ပစ္စည်းလွဲချော်မှုနှင့် အပျက်အစီး ပျောက်ပျက်မှု မဖြစ်စေရန် Delivery အရှေ့တွင် ပစ္စည်းများ ဖောက်စစ်ပေးရန်လိုအပ်ပါသည်။</div>
+
+</div>
+
+<div class="deli-item">
+
+<span class="deli-dot">🤝</span>
+
+<div>အပျက်အစီးများပါခဲ့ပါက ဆိုင်မှ ထည့်ပေးလိုက်သည့် ပစ္စည်းများ ကောင်းမွန်ကြောင်း ပြောပြီး Delivery နှင့် ညှိနှိုင်းနိုင်ပါသည် (လတ်တလော ပို့ဆောင်ရခက်သည့် အခြေအနေများကိုလဲ Customer များ အထူးနားလည်စေလိုပါသည်) (ဆိုင်ဖက်မှ ပစ္စည်းမှားပြီး ပို့ဆောင်ခဲ့လျှင် ဆိုင်ဖက်မှ အပြည့်အဝ တာဝန်ယူပါသည်)</div>
+
+</div>
+
+</div>
+
+
+
+<!-- Payment MMQR -->
+
+<div class="info-card">
+
+<div class="sec-head">
+
+<span class="sec-ico">💳</span>
+
+<h3>ငွေပေးချေမှု (Scan the MMQR)</h3>
+
+</div>
+
+<div class="qr-wrap">
+
+<div class="qr-brand">MyanmarPay</div>
+
+<div class="qr-title">Scan the MMQR here</div>
+
+<img
+
+class="qr-img"
+
+src="https://img1.wsimg.com/isteam/ip/d3642a51-77b3-417d-ab7c-e3bbb3d57d25/IMG_1613.jpg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:984,h:1472"
+
+alt="Queen Of Dreamer MMQR"
+
+/>
+
+<div class="qr-merchant">QUEEN OF DREAMER(1)</div>
+
+<div class="qr-partner">Merchants Partner: AYA PAY • By CENTRAL BANK OF MYANMAR</div>
+
+<div class="pay-acc">
+
+<span><b>09977140017</b> — Kyaw Zay Ya<br><small style="color:#8f727e">KBZPay, AYAPay, WavePay, UABPay</small></span>
+
+<button type="button" class="mini-btn pri" onclick="copyNum('09977140017')">Copy No.</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- Bottom Shop Now -->
+
+<div class="footer-cta">
+
+<a href="./index.html" class="shop-btn" style="width:100%;max-width:360px;padding:13px 24px;">🛍️ SHOP NOW (ပစ္စည်းများ ကြည့်မည်)</a>
+
+</div>
+
+<p class="footer-note">© Queen Of Dreamer — Since 2017</p>
+
+
+
+</div>
+
+</div>
+
+
+
+<div id="toast" class="toast"></div>
+
+
 
 <script>
-const S='https://docs.google.com/spreadsheets/d/e/2PACX-1vTIPF8a9TWTSt4W4u0CFRY-P4Vxk263gHeilyoCUhLI-qTcHN5ctEVO5Hz6pV9l76_y97l0zgstPWc9/pub?output=tsv';
-const V='https://docs.google.com/spreadsheets/d/e/2PACX-1vTVy8LXpsUKpiRja_VtOLJM4gcGJK65JT5J5iyBHAeY4c6In7JF63uFVpUjLkQszp1OO8BXk_hgbSp9/pub?output=tsv';
-const P='https://docs.google.com/spreadsheets/d/e/2PACX-1vTIPF8a9TWTSt4W4u0CFRY-P4Vxk263gHeilyoCUhLI-qTcHN5ctEVO5Hz6pV9l76_y97l0zgstPWc9/pub?gid=1732080993&single=true&output=tsv';
-const EP="https://script.google.com/macros/s/AKfycbwOMEKIncZdJjmasA10hjP7oOPME-_4nHt-_os2srsXQjJ0pR1m4DGjQtYTj3rVH3Um/exec";
-const ALL_IMG='https://img1.wsimg.com/isteam/ip/5261877d-8f6b-47bd-9252-5d4d6c9a0ecb/2BD32194-B579-4C49-9883-E1FBD3C9A3E6.png/:/rs=w:1440,h:1440';
-const CART_SVG='<svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>';
-const DISC_FILTERS=[0,3,5,10,20,30,50,70];
 
-const DEFAULT_POSTERS=[
-  {title:'promotion',photo:ALL_IMG,caption:'NEW ARRIVAL\nHANDMADE SET',text:'အသစ်ရောက်ပစ္စည်းများ စုံလင်စွာ ရောက်ရှိနေပါပြီ',direction:'new'},
-  {title:'vip',photo:ALL_IMG,caption:'UP TO 10% OFF\nALL ORDERS',text:'Website မှ ငွေလွှဲမှာယူပြီး VIP Discount ရယူပါ',direction:'discount'},
-  {title:'best seller',photo:ALL_IMG,caption:'CRAFT & GIFT\nSUPPLIES',text:'လက်ဆောင်နှင့် Handmade ပစ္စည်းအစုံအလင်',direction:'all'}
+const DAYS = [
+
+{ key: 1, label: 'Mon', time: '09:00 am – 07:00 pm' },
+
+{ key: 2, label: 'Tue', time: '09:00 am – 07:00 pm' },
+
+{ key: 3, label: 'Wed', time: '09:00 am – 07:00 pm' },
+
+{ key: 4, label: 'Thu', time: '09:00 am – 07:00 pm' },
+
+{ key: 5, label: 'Fri', time: '09:00 am – 07:00 pm' },
+
+{ key: 6, label: 'Sat', time: '09:00 am – 07:00 pm' },
+
+{ key: 0, label: 'Sun', time: '09:00 am – 07:00 pm' }
+
 ];
-let POSTERS=DEFAULT_POSTERS.slice();
 
-const gid=id=>document.getElementById(id);
-function safeGetArr(k){try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
-let items=[],cats=[],cart=safeGetArr('cart'),cCat=null,cSort=null,tF=null,isNew=false,isDisc=false,discFilter=0,hideOut=true,slip64='',vipList=[],currVip={valid:false,percent:0},heroIdx=0,heroTimer=null,searchBarHidden=false;
 
-function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
-function driveUrl(u){u=String(u||'').trim();if(!u)return'';if(u.includes('drive.google.com/')){const m=u.match(/[-\w]{25,}/);if(m)return'https://lh3.googleusercontent.com/d/'+m[0]}return u}
 
-/* Top Menu Toggle (Shopping & Shop Info) */
-function toggleTopMenu(e){
-  if(e)e.stopPropagation();
-  const d=gid('topMenuDrop');
-  if(d)d.classList.toggle('open');
-}
-function closeTopMenu(){
-  const d=gid('topMenuDrop');
-  if(d)d.classList.remove('open');
-}
-document.addEventListener('click',e=>{
-  const w=gid('menuWrap');
-  if(w&&!w.contains(e.target))closeTopMenu();
-});
+(function renderHours() {
 
-/* Floating Sticky Search Icon & Overlay Controls */
-function openFloatSearch(){
-  const ov=gid('floatSearchOverlay'),fi=gid('floatSearchInput'),si=gid('searchInput');
-  if(!ov||!fi)return;
-  fi.value=si?si.value:'';
-  ov.classList.add('open');
-  gid('floatSearchBtn').classList.remove('show');
-  setTimeout(()=>{try{fi.focus()}catch(e){}},120);
-}
-function closeFloatSearch(){
-  const ov=gid('floatSearchOverlay');
-  if(ov)ov.classList.remove('open');
-  if(searchBarHidden&&gid('searchWrap').style.display!=='none'){
-    gid('floatSearchBtn').classList.add('show');
-  }
-}
-function handleSearchInput(val){
-  const q=String(val||'').trim();
-  if(!q){
-    if(isDisc)renderProducts(getDiscountItems(),'productGrid');
-    else if(cCat)renderProducts(filteredItems(),'productGrid');
-    else switchTab('home');
-    return;
-  }
-  cCat=null;tF=null;isNew=false;isDisc=false;
-  if(gid('heroWrapBox'))gid('heroWrapBox').style.display='none';
-  if(gid('discFilterBar'))gid('discFilterBar').style.display='none';
-  ['homeView','cartModal','websiteOrderModal','historyModal'].forEach(k=>{const e=gid(k);if(e)e.style.display='none'});
-  gid('catalogView').style.display='block';
-  gid('categoryButtons').style.display='none';
-  setBottomActive('bnCat');
-  renderProducts(filteredItems(),'productGrid');
-}
+const today = new Date().getDay();
 
-/* Watch #searchWrap visibility on scroll */
-(function initSearchObserver(){
-  const wrap=gid('searchWrap'),root=gid('appScroll'),btn=gid('floatSearchBtn'),ov=gid('floatSearchOverlay');
-  if(!wrap||!root||!btn||'IntersectionObserver' in window===false)return;
-  const obs=new IntersectionObserver(entries=>{
-    const en=entries[0];
-    if(wrap.style.display==='none'){
-      searchBarHidden=false;
-      btn.classList.remove('show');
-      if(ov)ov.classList.remove('open');
-      return;
-    }
-    searchBarHidden=!en.isIntersecting;
-    if(searchBarHidden){
-      if(!ov||!ov.classList.contains('open'))btn.classList.add('show');
-    }else{
-      btn.classList.remove('show');
-      if(ov)ov.classList.remove('open');
-    }
-  },{root,threshold:0.05});
-  obs.observe(wrap);
+const el = document.getElementById('hoursList');
+
+if (!el) return;
+
+el.innerHTML = DAYS.map(d => {
+
+const isToday = d.key === today;
+
+return `<div class="hour-row${isToday ? ' today' : ''}">
+
+<span>${d.label}${isToday ? '<span class="open-badge">TODAY</span>' : ''}</span>
+
+<span>${d.time}</span>
+
+</div>`;
+
+}).join('');
+
 })();
 
-/* Discount Helpers — 50 Ks အနီးဆုံး ညှိပေးသည် */
-function getDiscPct(p){
-  if(!p)return 0;
-  const raw=String(p.discount||'').replace(/[^0-9.]/g,'');
-  const n=parseFloat(raw);
-  return (!isNaN(n)&&n>0&&n<100)?n:0;
-}
-function getPriceInfo(p){
-  const org=parseFloat(p&&p.price)||0;
-  const pct=getDiscPct(p);
-  if(pct>0){
-    const raw=org*(1-pct/100);
-    const fin=Math.max(0,Math.round(raw/50)*50);
-    return{org,pct,fin,hasDisc:fin<org};
-  }
-  return{org,pct:0,fin:org,hasDisc:false};
+
+
+function showToast(msg) {
+
+const t = document.getElementById('toast');
+
+if (!t) return;
+
+t.textContent = msg;
+
+t.classList.add('show');
+
+clearTimeout(t._tm);
+
+t._tm = setTimeout(() => t.classList.remove('show'), 1800);
+
 }
 
-function handlePosterClick(dir){
-  const d=String(dir||'').trim();
-  const dl=d.toLowerCase();
-  if(!d||dl==='category'){switchTab('category');return}
-  if(dl==='new'){switchTab('new');return}
-  if(dl==='discount'){switchTab('discount');return}
-  if(dl==='all'){openCategory('All');return}
-  if(dl==='cart'){switchTab('cart');return}
-  if(dl==='history'){switchTab('history');return}
-  if(/^https?:\/\//i.test(d)){window.open(d,'_blank');return}
-  openCategory(d);
+
+
+function copyNum(txt) {
+
+const done = () => showToast('✅ Copy ကူးပြီးပါပြီ: ' + txt);
+
+if (navigator.clipboard && window.isSecureContext) {
+
+navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+
+} else {
+
+fallbackCopy(txt, done);
+
 }
 
-async function fetchPosters(){
-  try{
-    const r=await fetch(P);
-    if(!r.ok)throw new Error();
-    const t=await r.text();
-    const rows=t.trim().split('\n').map(x=>x.split('\t'));
-    if(rows.length<2){buildHero();return}
-    const h=rows.shift().map(k=>k.trim().toLowerCase());
-    const idx=name=>h.findIndex(k=>k.includes(name));
-    const iT=idx('title'),iP=idx('photo'),iC=idx('caption'),iX=idx('text'),iD=idx('direction');
-    const loaded=rows.map(r=>({
-      title:(r[iT>-1?iT:0]||'').trim(),
-      photo:driveUrl(r[iP>-1?iP:1]||''),
-      caption:(r[iC>-1?iC:2]||'').trim(),
-      text:(r[iX>-1?iX:3]||'').trim(),
-      direction:(r[iD>-1?iD:4]||'').trim()
-    })).filter(x=>x.title||x.caption||x.photo);
-    if(loaded.length)POSTERS=loaded;
-  }catch(e){}
-  buildHero();
 }
 
-function buildHero(){
-  const sl=gid('heroSlider'),dt=gid('heroDots'),clss=['','s2','s3'];
-  sl.innerHTML=POSTERS.map((p,i)=>{
-    const cls=clss[i%clss.length];
-    const img=p.photo||ALL_IMG;
-    const cap=esc(p.caption||p.title||'Queen Of Dreamer').replace(/\n/g,'<br>');
-    const pill=esc(p.title||'PROMOTION');
-    const txt=esc(p.text||'');
-    const dir=esc(p.direction||'category');
-    return `<div class="hero-slide ${cls}"><div class="hero-txt"><span class="hero-pill">${pill}</span><h2 class="hero-title">${cap}</h2>${txt?`<p class="hero-desc">${txt}</p>`:''}<button type="button" class="hero-cta" onclick="handlePosterClick('${dir}')">View More →</button></div><img class="hero-img" src="${img}" alt="${pill}" loading="lazy"/></div>`;
-  }).join('');
-  dt.innerHTML=POSTERS.map((_,i)=>`<span class="hero-dot ${i===0?'active':''}" onclick="goHero(${i})"></span>`).join('');
-  sl.onscroll=()=>{const w=sl.clientWidth||1;const idx=Math.round(sl.scrollLeft/w);if(idx!==heroIdx){heroIdx=idx;updateDots()}};
-  clearInterval(heroTimer);
-  if(POSTERS.length>1)heroTimer=setInterval(()=>goHero((heroIdx+1)%POSTERS.length),4500);
-}
-function goHero(i){const sl=gid('heroSlider');if(!sl)return;heroIdx=i;sl.scrollTo({left:i*sl.clientWidth,behavior:'smooth'});updateDots()}
-function updateDots(){document.querySelectorAll('.hero-dot').forEach((d,i)=>d.classList.toggle('active',i===heroIdx))}
 
-function setBottomActive(id){document.querySelectorAll('.b-item').forEach(b=>b.classList.remove('active'));const el=gid(id);if(el)el.classList.add('active')}
-function goTop(){try{gid('appScroll').scrollTo({top:0,behavior:'smooth'})}catch(e){}}
 
-function renderDiscFilterBar(){
-  const bar=gid('discFilterBar');
-  if(!bar)return;
-  bar.innerHTML=DISC_FILTERS.map(v=>`<button type="button" class="disc-chip ${discFilter===v?'active':''}" onclick="setDiscFilter(${v})">${v===0?'All':v+'%'}</button>`).join('');
-}
-function setDiscFilter(v){
-  discFilter=v;
-  renderDiscFilterBar();
-  renderProducts(getDiscountItems(),'productGrid');
-}
-function getDiscountItems(){
-  return items.filter(p=>{
-    const pct=getDiscPct(p);
-    if(pct<=0)return false;
-    return discFilter===0?true:pct===discFilter;
-  });
+function fallbackCopy(txt, cb) {
+
+try {
+
+const ta = document.createElement('textarea');
+
+ta.value = txt;
+
+ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+
+document.body.appendChild(ta);
+
+ta.focus();
+
+ta.select();
+
+document.execCommand('copy');
+
+ta.remove();
+
+if (cb) cb();
+
+} catch (e) {}
+
 }
 
-function switchTab(tab){
-  ['homeView','catalogView','cartModal','websiteOrderModal','historyModal'].forEach(k=>{const e=gid(k);if(e)e.style.display='none'});
-  const showSearch=(tab==='home'||tab==='category'||tab==='new'||tab==='discount');
-  gid('searchWrap').style.display=showSearch?'flex':'none';
-  if(gid('heroWrapBox'))gid('heroWrapBox').style.display=(tab==='home')?'block':'none';
-  if(!showSearch){
-    gid('floatSearchBtn').classList.remove('show');
-    gid('floatSearchOverlay').classList.remove('open');
-  }
-  if(gid('discFilterBar'))gid('discFilterBar').style.display=(tab==='discount')?'flex':'none';
-  if(tab==='home'){
-    setBottomActive('bnHome');
-    isNew=false;isDisc=false;
-    gid('homeView').style.display='block';
-    gid('searchInput').value='';
-    if(gid('floatSearchInput'))gid('floatSearchInput').value='';
-    tF=null;
-    renderHomeNew();
-  }else if(tab==='category'){
-    setBottomActive('bnCat');
-    isNew=false;isDisc=false;cSort=null;cCat=null;tF=null;
-    clearSortButtons();
-    gid('tagFilters').style.display='none';
-    gid('categoryButtons').style.display='grid';
-    gid('catalogView').style.display='block';
-    gid('productGrid').innerHTML='<p style="grid-column:1/-1;text-align:center;color:#888;padding:18px 0;">Category ကို ရွေးချယ်ပါ</p>';
-  }else if(tab==='new'){
-    setBottomActive('bnHome');
-    isNew=true;isDisc=false;cSort='Date';tF=null;
-    clearSortButtons();
-    gid('categoryButtons').style.display='none';
-    gid('catalogView').style.display='block';
-    renderProducts(items.filter(p=>p.date&&p.date.trim()!==''),'productGrid');
-  }else if(tab==='discount'){
-    setBottomActive('bnDisc');
-    isNew=false;isDisc=true;cSort=null;cCat=null;tF=null;
-    clearSortButtons();
-    gid('tagFilters').style.display='none';
-    gid('categoryButtons').style.display='none';
-    gid('catalogView').style.display='block';
-    renderDiscFilterBar();
-    renderProducts(getDiscountItems(),'productGrid');
-  }else if(tab==='cart'){
-    setBottomActive('bnCart');
-    renderCart();
-    gid('cartModal').style.display='block';
-  }else if(tab==='order'){
-    setBottomActive('bnCart');
-    gid('websiteOrderModal').style.display='block';
-  }else if(tab==='history'){
-    setBottomActive('bnHist');
-    renderOrderHistory();
-    gid('historyModal').style.display='block';
-  }
-  goTop();
-}
+</script>
 
-function openCategory(cat){
-  cCat=cat;tF=null;isNew=false;isDisc=false;cSort=null;
-  gid('searchInput').value='';
-  if(gid('floatSearchInput'))gid('floatSearchInput').value='';
-  clearSortButtons();
-  ['homeView','cartModal','websiteOrderModal','historyModal'].forEach(k=>{const e=gid(k);if(e)e.style.display='none'});
-  if(gid('heroWrapBox'))gid('heroWrapBox').style.display='none';
-  if(gid('discFilterBar'))gid('discFilterBar').style.display='none';
-  gid('searchWrap').style.display='flex';
-  gid('catalogView').style.display='block';
-  gid('categoryButtons').style.display='none';
-  setBottomActive('bnCat');
-  renderProducts(filteredItems(),'productGrid');
-  goTop();
-}
+</body>
 
-function nPh(p){let s=String(p||'').replace(/[^0-9]/g,'');if(s.startsWith('959'))s=s.slice(2);if(s.startsWith('09'))s=s.slice(1);return s}
-async function fetchVipList(){try{const r=await fetch(V);if(!r.ok)return;const t=await r.text(),rows=t.trim().split('\n').map(x=>x.split('\t'));if(!rows.length)return;const h=rows.shift().map(k=>k.trim().toLowerCase()),pI=h.findIndex(k=>k.includes('phone')),cI=h.findIndex(k=>k.includes('code'));vipList=rows.map(r=>({phone:nPh(r[pI>-1?pI:1]),code:String(r[cI>-1?cI:4]||'').trim()})).filter(x=>x.phone)}catch(e){}}
-function parseVip(c){if(!c)return{valid:false,percent:0};const pm=c.match(/(10|8|5|3)\s*%/);if(!pm)return{valid:false,percent:0};const pct=parseInt(pm[1]),dm=c.match(/(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})/);if(!dm)return{valid:false,percent:0};let d=parseInt(dm[1]),m=parseInt(dm[2])-1,y=parseInt(dm[3]);if(y<100)y+=2000;const st=new Date(y,m,d);if(isNaN(st.getTime()))return{valid:false,percent:0};return{valid:new Date()<=new Date(y+1,m,d,23,59,59),percent:pct}}
-function getTier(a){return a>=1e6?10:a>=5e5?8:a>=3e5?5:a>=1e5?3:0}
-function checkVipPhone(v){const np=nPh(v),b=gid('wo_vipBadge'),inp=gid('wo_phone');currVip={valid:false,percent:0};if(np.length>=7){const f=vipList.find(x=>x.phone===np);if(f){const info=parseVip(f.code);if(info.valid){currVip={valid:true,percent:info.percent};if(b){b.style.cssText='display:block;margin-top:6px;padding:8px 10px;border-radius:10px;font-size:12px;font-weight:bold;background:#e8f5e9;color:#2e7d32;border:1.5px solid #4caf50;';b.innerHTML=`VIP Customer မှန်ကန်ပါသည် (${info.percent}%)`}if(inp)inp.style.borderColor='#4caf50';updateWoSummary();return}}}if(b)b.style.display='none';if(inp)inp.style.borderColor='#ead8df';updateWoSummary()}
-
-/* Option (ခ): Discount ပါပြီးသား ပစ္စည်းတွေကို VIP % ထပ်မလျှော့ပါ */
-function updateWoSummary(){
-  const box=gid('wo_orderSummary'),hint=gid('wo_newVipHint');if(!box)return;
-  let subAfterProd=0,nonDiscSub=0,html='<b>Order List:</b><br>';
-  cart.forEach(c=>{
-    const p=getProduct(c.barcode);if(!p)return;
-    const pi=getPriceInfo(p);
-    const s=pi.fin*c.qty;
-    subAfterProd+=s;
-    if(!pi.hasDisc)nonDiscSub+=s;
-    html+=pi.hasDisc
-      ?`• ${esc(p.name)} x${c.qty} <span class="org-price">${(pi.org*c.qty).toLocaleString()}</span> = <b>${s.toLocaleString()} MMK</b> <span class="disc-pill">-${pi.pct}%</span><br>`
-      :`• ${esc(p.name)} x${c.qty} = ${s.toLocaleString()} MMK<br>`;
-  });
-  const tPct=getTier(nonDiscSub),eff=Math.max(currVip.valid?currVip.percent:0,tPct);
-  if(hint)hint.style.display=(!currVip.valid&&tPct>0)?'block':'none';
-  if(eff>0&&nonDiscSub>0){
-    const disc=Math.round((nonDiscSub*(eff/100))/50)*50;
-    const tot=subAfterProd-disc;
-    html+=`<br><span style="color:#555;">မူလ (Discount ပြီး): ${subAfterProd.toLocaleString()}</span><br><span style="color:#2e7d32;font-weight:bold;">VIP Discount (${eff}% on regular items): -${disc.toLocaleString()}</span><br><b style="color:#e05688;font-size:15px;">Total: ${tot.toLocaleString()} MMK</b>`;
-  }else{
-    html+=`<br><b style="color:#e05688;font-size:14px;">Total: ${subAfterProd.toLocaleString()} MMK</b>`;
-  }
-  box.innerHTML=html;
-}
-
-function notify(m){try{alert(m)}catch(e){}}
-function renderOrderHistory(){
-  const el=gid('historyList'),h=safeGetArr('orderedHistory');
-  if(!h.length){el.innerHTML='<p style="text-align:center;color:#777;padding:20px 0;">မှာယူထားသော Order မှတ်တမ်း မရှိသေးပါ။</p>';return}
-  el.innerHTML=h.map(o=>{
-    const dt=o.timestamp?new Date(o.timestamp).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}):'';
-    const its=(o.items||[]).map(i=>{
-      const dTxt=i.discPct>0?` <span class="org-price">${Number(i.orgTotal||0).toLocaleString()}</span> <span class="disc-pill">-${i.discPct}%</span>`:'';
-      return`• ${esc(i.name)} (${esc(i.barcode)}) x${i.qty}${dTxt} = <b>${Number(i.total||0).toLocaleString()} MMK</b>`;
-    }).join('<br>');
-    const ci=o.customerInfo?`<div style="margin-top:6px;color:#555;font-size:11px;">${esc(o.customerInfo.name)} | ${esc(o.customerInfo.phone)}<br>${esc(o.customerInfo.address)}${o.customerInfo.note?`<br>${esc(o.customerInfo.note)}`:''}</div>`:'';
-    const sl=o.slipBase64?`<div style="margin-top:8px;text-align:center;"><img src="${o.slipBase64}" style="max-width:120px;border-radius:8px;border:1.5px solid #f0e4e9;"/></div>`:'';
-    return`<div class="oh-card"><div class="oh-head"><span class="oh-id">${esc(o.orderId||'Order')}</span>${o.source?`<span class="oh-src">${esc(o.source)}</span>`:''}</div><div style="font-size:11px;color:#777;margin-bottom:6px;">${dt}</div><div>${its||'-'}</div>${ci}<div style="margin-top:8px;font-weight:800;color:#e05688;font-size:13px;">Total: ${Number(o.totalPrice||0).toLocaleString()} MMK</div>${sl}<button type="button" class="oh-copy" onclick="copyText('${esc(o.orderId||'')}',this)">Order ID Copy</button></div>`;
-  }).join('');
-}
-
-function renderHomeNew(){
-  const pool=hideOut?items.filter(p=>(parseInt(p.stock)||0)>0):items;
-  const newItems=pool.filter(p=>p.date&&p.date.trim()!=='').sort((a,b)=>new Date(b.date||b.receiveddate||'2000-01-01')-new Date(a.date||a.receiveddate||'2000-01-01')).slice(0,8);
-  renderProducts(newItems,'homeNewGrid',true);
-}
-async function fetchProducts(){
-  try{
-    const res=await fetch(S);if(!res.ok)throw new Error();
-    const txt=await res.text(),rows=txt.trim().split('\n').map(r=>r.split('\t')),keys=rows.shift().map(k=>k.trim().toLowerCase());
-    items=rows.map(r=>{const o={};keys.forEach((k,i)=>o[k]=r[i]?r[i].trim():'');o.tag=o.tag||'';o.discount=o.discount||'';return o});
-    cats=items.map(p=>p.category).filter(Boolean);
-    generateCategoryButtons(ALL_IMG);
-    renderHomeNew();
-    renderCart();renderOrderedBar();
-  }catch(e){}
-}
-function renderOrderedBar(){const h=safeGetArr('orderedHistory');if(gid('orderedBarInfo'))gid('orderedBarInfo').textContent='Order History ('+h.length+')';if(gid('orderedBarCount'))gid('orderedBarCount').textContent=h.length;if(gid('headHistoryCount'))gid('headHistoryCount').textContent=h.length}
-function generateCategoryButtons(allImg){
-  const cb=gid('categoryButtons'),strip=gid('homeCatStrip');
-  cb.innerHTML='';strip.innerHTML='';
-  const uniq=['All',...[...new Set(cats)].sort().filter(c=>c.toLowerCase()!=='all')];
-  uniq.forEach(cat=>{
-    const f=items.find(p=>p.category===cat);
-    const img=cat==='All'?allImg:driveUrl((f&&f.categoryimage)||'https://via.placeholder.com/70');
-    const b=document.createElement('button');b.type='button';b.className='category-button'+(cCat===cat?' active':'');
-    b.innerHTML=`<img src="${img}" alt="${esc(cat)}" loading="lazy"><span>${esc(cat)}</span>`;
-    b.onclick=()=>openCategory(cat);cb.appendChild(b);
-    const sc=document.createElement('button');sc.type='button';sc.className='cat-chip'+(cat==='All'?' active':'');
-    sc.innerHTML=`<div class="cat-chip-img"><img src="${img}" alt="${esc(cat)}" loading="lazy"></div><span>${esc(cat)}</span>`;
-    sc.onclick=()=>openCategory(cat);strip.appendChild(sc);
-  });
-}
-function filteredItems(){const q=gid('searchInput').value.toLowerCase();let it=items;if(q)it=it.filter(p=>(p.name||'').toLowerCase().includes(q)||(p.barcode||'').toLowerCase().includes(q)||(p.tag||'').toLowerCase().includes(q));else if(cCat&&cCat!=='All')it=it.filter(p=>p.category===cCat);else if(tF&&!cCat)it=items;else if(cCat!=='All')return[];if(tF&&!q)it=it.filter(p=>p.tag===tF);return it}
-function filterByTag(t){
-  tF=tF===t?null:t;
-  isNew=false;isDisc=false;
-  gid('searchInput').value='';
-  if(gid('floatSearchInput'))gid('floatSearchInput').value='';
-  ['homeView','cartModal','websiteOrderModal','historyModal'].forEach(k=>{const e=gid(k);if(e)e.style.display='none'});
-  if(gid('heroWrapBox'))gid('heroWrapBox').style.display='none';
-  if(gid('discFilterBar'))gid('discFilterBar').style.display='none';
-  gid('searchWrap').style.display='flex';
-  gid('catalogView').style.display='block';
-  gid('categoryButtons').style.display='none';
-  setBottomActive('bnCat');
-  if(!cCat&&tF)cCat='All';
-  renderProducts(filteredItems(),'productGrid');
-  goTop();
-}
-function clearSortButtons(){document.querySelectorAll('.sort-sub-btn').forEach(b=>b.classList.remove('active'))}
-function sortBySub(t,i){
-  if(cSort===t){cSort=null;clearSortButtons()}
-  else{cSort=t;clearSortButtons();const sb=document.querySelectorAll('.sort-sub-btn');if(sb[i])sb[i].classList.add('active')}
-  const srcList=isDisc?getDiscountItems():(isNew?items.filter(p=>p.date&&p.date.trim()!==''):filteredItems());
-  renderProducts(srcList,'productGrid');
-}
-function toggleHideStock(){
-  hideOut=!hideOut;
-  const ic=gid('lockIcon');
-  ic.innerHTML=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="${hideOut?'M7 11V7a5 5 0 0 1 10 0v4':'M7 11V7a5 5 0 0 1 9.9-1'}"></path></svg>`;
-  if(gid('homeView').style.display!=='none')renderHomeNew();
-  if(gid('catalogView').style.display!=='none'){
-    const srcList=isDisc?getDiscountItems():(isNew?items.filter(p=>p.date&&p.date.trim()!==''):filteredItems());
-    renderProducts(srcList,'productGrid');
-  }
-}
-function sortItems(it){
-  const s=it.slice();
-  if(cSort==='Price')return s.sort((a,b)=>getPriceInfo(a).fin-getPriceInfo(b).fin);
-  if(cSort==='Stock')return s.sort((a,b)=>(parseInt(b.stock)||0)-(parseInt(a.stock)||0));
-  if(cSort==='Name')return s.sort((a,b)=>(a.name||'').localeCompare(b.name||''));
-  if(cSort==='Date')return s.sort((a,b)=>new Date(b.date||b.receiveddate||'2000-01-01')-new Date(a.date||a.receiveddate||'2000-01-01'));
-  return it;
-}
-function getValidImages(p){const imgs=[];for(let i=1;i<=7;i++){const k=i===1?'image':'image'+i;if(p[k]&&p[k].trim()!==''){imgs.push(driveUrl(p[k]))}}return imgs.length?imgs:['https://via.placeholder.com/300?text=No+Image']}
-
-function renderProducts(itemsList,targetId='productGrid',isHomeGrid=false){
-  if(hideOut)itemsList=itemsList.filter(p=>parseInt(p.stock)>0);
-  if(cSort==='Date'&&!isHomeGrid)itemsList=itemsList.filter(p=>p.date&&p.date.trim()!=='');
-  let sorted=isHomeGrid?itemsList.slice():(cSort?sortItems(itemsList):[...itemsList.filter(p=>p.image&&p.image.trim()!=='').sort((a,b)=>(parseInt(b.stock)||0)-(parseInt(a.stock)||0)),...itemsList.filter(p=>!p.image||p.image.trim()==='').sort((a,b)=>(parseInt(b.stock)||0)-(parseInt(a.stock)||0))]);
-  const grid=gid(targetId);if(!grid)return;
-  if(!sorted.length){grid.innerHTML='<p style="grid-column:1/-1;text-align:center;color:#888;padding:18px 0;">'+(isHomeGrid?'အသစ်ရောက်ပစ္စည်း မရှိသေးပါ။':(isDisc?'Discount ပစ္စည်း မရှိသေးပါ။':'Category ကို ရွေးချယ်ပါ'))+'</p>';return}
-  if(!isHomeGrid&&!isDisc){
-    const tc=gid('tagFilters'),tags=[...new Set(itemsList.map(p=>p.tag).filter(Boolean))];
-    if(tags.length&&!gid('searchInput').value.trim()){tc.style.display='flex';tc.innerHTML='<span>Tag:</span> '+tags.map(t=>`<button type="button" class="tag-pill ${tF===t?'active':''}" onclick="filterByTag('${esc(t)}')">${esc(t)}</button>`).join('')}else tc.style.display='none';
-  }
-  grid.innerHTML='';
-  sorted.forEach(p=>{
-    const st=parseInt(p.stock)||0,inC=(cart.find(c=>c.barcode===p.barcode)||{}).qty||0,q=inC>0?inC:1,card=document.createElement('div'),imgs=getValidImages(p);
-    const pi=getPriceInfo(p);
-    const priceHtml=pi.hasDisc
-      ?`<p class="card-price"><span class="org-price">${pi.org.toLocaleString()}</span>${pi.fin.toLocaleString()} MMK<span class="disc-pill">-${pi.pct}%</span></p>`
-      :`<p class="card-price">Price: ${pi.org.toLocaleString()} MMK</p>`;
-    const tagBtn=p.tag?`<button type="button" class="card-tag-btn" onclick="filterByTag('${esc(p.tag)}')">#${esc(p.tag)}</button>`:'';
-    card.className='card';
-    card.innerHTML=`<a href="#" onclick="openProductDetail('${esc(p.barcode)}');return false;"><div class="card-img-container">${(p.date&&p.date.trim()!=='')?'<span class="card-badge-new">NEW</span>':''}${pi.hasDisc?`<span class="card-badge-disc">-${pi.pct}%</span>`:''}<div class="card-img-slider">${imgs.map(img=>`<div class="card-img-slide"><img class="lazy-image" src="https://via.placeholder.com/300/ffffff/ffffff" data-src="${img}" alt="Img"/></div>`).join('')}</div>${imgs.length>1?'<div class="swipe-hint">Swipe ></div>':''}</div></a><div class="card-body"><h4 class="card-title">${esc(p.name)}</h4><p class="card-description">${esc(p.description)}</p>${priceHtml}<p class="card-stock ${st===0?'out':''}">Stock: ${st}</p><p class="card-barcode">Barcode: ${esc(p.barcode)} ${tagBtn}</p><div class="qty-control"><button type="button" class="qty-btn" onclick="uLQ('${esc(p.barcode)}',-1,this)">-</button><input type="number" class="qty-input" min="0" max="${st}" value="${q}" onchange="uLQ('${esc(p.barcode)}',0,this)" data-barcode="${esc(p.barcode)}"/><button type="button" class="qty-btn" onclick="uLQ('${esc(p.barcode)}',1,this)">+</button></div><span class="qty-hint">ဝယ်ယူလိုသည့်အရေအတွက်ဖြည့်ရန်</span><button type="button" class="order-btn" onclick="addToCart('${esc(p.barcode)}',this)" ${st===0?'disabled':''}>${CART_SVG}<span>Add to Cart</span></button></div>`;
-    grid.appendChild(card);
-  });
-  const o=new IntersectionObserver((e,obs)=>e.forEach(en=>{if(en.isIntersecting){const i=en.target;i.src=i.getAttribute('data-src');i.classList.remove('lazy-image');obs.unobserve(i)}}),{root:gid('appScroll')});
-  grid.querySelectorAll('.lazy-image').forEach(i=>o.observe(i));
-}
-function syncQtyInputs(){document.querySelectorAll('.qty-input[data-barcode]').forEach(i=>{const b=i.getAttribute('data-barcode'),inC=(cart.find(c=>c.barcode===b)||{}).qty||0;i.value=inC>0?inC:1})}
-function uLQ(b,d,el){const i=el.closest('.qty-control').querySelector('.qty-input'),m=getProductStock(b);if(m<=0){i.value=0;return}let v=(parseInt(i.value)||0)+d;i.value=Math.max(1,Math.min(v,m))}
-function addToCart(b,btn){
-  if(getProductStock(b)<=0)return;
-  const i=btn.closest('.card-body').querySelector(`.qty-input[data-barcode="${b}"]`);
-  if(!i)return;
-  const q=parseInt(i.value)||1;
-  updateCart(b,q);
-  if(btn){
-    btn.classList.add('added-unicorn');
-    btn.innerHTML='<span>Cart ထဲ ထည့်ပြီး ✨</span>';
-    clearTimeout(btn._ut);
-    btn._ut=setTimeout(()=>{
-      btn.classList.remove('added-unicorn');
-      btn.innerHTML=CART_SVG+'<span>Add to Cart</span>';
-    },1200);
-  }
-}
-function cQty(b,d){let v=((cart.find(c=>c.barcode===b)||{}).qty||0)+d;updateCart(b,Math.max(0,Math.min(v,getProductStock(b))))}
-function oQIC(b,i){let v=Math.max(0,Math.min(parseInt(i.value)||0,getProductStock(b)));i.value=v;updateCart(b,v)}
-function removeFromCart(b){cart=cart.filter(c=>c.barcode!==b);saveCart();renderCart();syncQtyInputs()}
-function updateCart(b,q){let f=cart.find(c=>c.barcode===b);if(q<=0)cart=cart.filter(c=>c.barcode!==b);else if(f)f.qty=q;else cart.push({barcode:b,qty:q});saveCart();renderCart();syncQtyInputs()}
-function saveCart(){try{localStorage.setItem('cart',JSON.stringify(cart))}catch(e){}}
-function getProduct(b){return items.find(p=>p.barcode===b)}
-function getProductStock(b){const p=getProduct(b);return p?(parseInt(p.stock)||0):0}
-function renderCart(){
-  cart=cart.filter(c=>{const p=getProduct(c.barcode);if(!p||parseInt(p.stock)<=0)return false;if(c.qty>parseInt(p.stock))c.qty=parseInt(p.stock);return true});
-  saveCart();
-  const mU=gid('cartItems'),tI=cart.reduce((s,i)=>s+i.qty,0),tP=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+(getPriceInfo(p).fin*c.qty)},0);
-  gid('summaryCartCount').textContent=tI;
-  if(gid('headCartCount'))gid('headCartCount').textContent=tI;
-  gid('summaryCartTotal').textContent=tP.toLocaleString();
-  mU.innerHTML=cart.length?'':'<li style="text-align:center;border:none;padding:15px;">စျေးခြင်းတောင်း အလွတ်ဖြစ်နေပါသည်။</li>';
-  cart.forEach(c=>{
-    const p=getProduct(c.barcode);if(!p)return;
-    const pi=getPriceInfo(p),lT=pi.fin*c.qty,li=document.createElement('li');
-    const pSpan=pi.hasDisc?`<span style="text-align:right"><span class="org-price">${(pi.org*c.qty).toLocaleString()}</span><br><b style="color:#e05688">${lT.toLocaleString()} Ks</b> <span class="disc-pill">-${pi.pct}%</span></span>`:`<span style="font-weight:bold;">${lT.toLocaleString()} Ks</span>`;
-    li.innerHTML=`<img src="${driveUrl(p.image)||'https://via.placeholder.com/40'}" style="width:40px;height:40px;object-fit:cover;border-radius:8px;flex-shrink:0;"/><span style="flex:1;min-width:110px;">${esc(p.name)} (${esc(p.barcode)})</span><div class="qty-control" style="margin:0;"><button type="button" class="qty-btn" onclick="cQty('${esc(c.barcode)}',-1)">-</button><input type="number" class="qty-input" min="0" max="${parseInt(p.stock)||0}" value="${c.qty}" onchange="oQIC('${esc(c.barcode)}',this)"/><button type="button" class="qty-btn" onclick="cQty('${esc(c.barcode)}',1)">+</button></div>${pSpan}<button type="button" class="remove-btn" onclick="removeFromCart('${esc(c.barcode)}')">×</button>`;
-    mU.appendChild(li);
-  });
-  gid('cartTotal').textContent=tP.toLocaleString();
-}
-function clearCart(){cart=[];saveCart();renderCart();syncQtyInputs()}
-function getMsg(){
-  if(!cart.length)return'';
-  let m='Order List:\n',t=0;
-  cart.forEach(c=>{
-    const p=getProduct(c.barcode);if(!p)return;
-    const pi=getPriceInfo(p),sub=pi.fin*c.qty;t+=sub;
-    m+=pi.hasDisc
-      ?`- ${p.name||''} (Barcode: ${p.barcode}) x${c.qty} [Org: ${pi.org} → Disc -${pi.pct}%: ${pi.fin}] = ${sub.toLocaleString()} MMK\n`
-      :`- ${p.name||''} (Barcode: ${p.barcode}) x${c.qty} = ${sub.toLocaleString()} MMK\n`;
-  });
-  return m+`Total: ${t.toLocaleString()} MMK\n\nကျေးဇူးပြု၍ Delivery ပို့ဆောင်ရန်အတွက် အမည် / ဖုန်း / လိပ်စာ ပေးပါရန်`;
-}
-function genOrderId(){const n=new Date(),p=v=>String(v).padStart(2,'0');return`QOD-${n.getFullYear()}${p(n.getMonth()+1)}${p(n.getDate())}-${p(n.getHours())}${p(n.getMinutes())}${p(n.getSeconds())}`}
-function saveCur(slip64,customerInfo,orderId,snap,overrideTotal,source){
-  const src=snap||cart;
-  const oI=src.map(c=>{
-    const p=getProduct(c.barcode),pi=getPriceInfo(p);
-    return{name:(p&&p.name)||'Product',barcode:c.barcode,qty:c.qty,orgTotal:pi.org*c.qty,discPct:pi.pct,total:pi.fin*c.qty};
-  });
-  const oT=overrideTotal!==undefined?overrideTotal:oI.reduce((s,it)=>s+it.total,0),id=orderId||genOrderId();
-  let h=safeGetArr('orderedHistory');
-  h.unshift({orderId:id,timestamp:new Date().toISOString(),items:oI,totalPrice:oT,slipBase64:slip64||'',customerInfo:customerInfo||null,source:source||''});
-  if(h.length>10)h.pop();
-  try{localStorage.setItem('orderedHistory',JSON.stringify(h))}catch(e){
-    if(h.length){h[0].slipBase64='';try{localStorage.setItem('orderedHistory',JSON.stringify(h))}catch(e2){}}
-  }
-  renderOrderedBar();return id;
-}
-function copyClip(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:-9999px';document.body.appendChild(a);a.focus();a.select();return new Promise((r,j)=>{try{document.execCommand('copy')?r():j()}catch(e){j()}a.remove()})}
-function copyText(t,btn){copyClip(t).finally(()=>{if(btn){const o=btn.textContent;btn.textContent='ကူးယူပြီးပါပြီ';setTimeout(()=>btn.textContent=o,1500)}})}
-function coTg(){const m=getMsg();if(!m)return;const t=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+(getPriceInfo(p).fin*c.qty)},0);saveCur('','','',null,t,'Telegram');window.open('https://t.me/QODAdminmdy?text='+encodeURIComponent(m),'_blank')}
-function coSms(){const m=getMsg();if(!m)return;const t=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+(getPriceInfo(p).fin*c.qty)},0);saveCur('','','',null,t,'SMS');window.open('sms:+959977140017?&body='+encodeURIComponent(m),'_blank')}
-function coMsg(){const m=getMsg();if(!m)return;const t=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+(getPriceInfo(p).fin*c.qty)},0);saveCur('','','',null,t,'Messenger');copyClip(m).finally(()=>{notify('Order list copied!');window.open('https://www.facebook.com/share/1GreqYcnft/?mibextid=wwXIfr','_blank')})}
-function coVb(){const m=getMsg();if(!m)return;const t=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+(getPriceInfo(p).fin*c.qty)},0);saveCur('','','',null,t,'Viber');copyClip(m).finally(()=>{notify('Order list copied!');window.open('viber://contact?number=982828585','_blank')})}
-function handleSlipChange(inp){const f=inp.files&&inp.files[0],prev=gid('wo_slipPreview');prev.innerHTML='';slip64='';if(!f)return;const reader=new FileReader();reader.onload=e=>{const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas');let w=img.width,h=img.height,max=600;if(w>h&&w>max){h*=max/w;w=max}else if(h>max){w*=max/h;h=max}canvas.width=w;canvas.height=h;canvas.getContext('2d').drawImage(img,0,0,w,h);slip64=canvas.toDataURL('image/jpeg',0.5);prev.innerHTML=`<img src="${slip64}" style="max-width:140px;border-radius:10px;border:2px solid #f0e4e9;"/>`};img.src=e.target.result};reader.readAsDataURL(f)}
-function openWebsiteOrderModal(){if(!cart.length){switchTab('cart');return}if(gid('wo_promoBox'))gid('wo_promoBox').style.display='none';checkVipPhone(gid('wo_phone').value||'');updateWoSummary();const s=gid('wo_status');s.innerHTML='';s.style.cssText='margin-top:10px;';gid('wo_formBody').style.display='block';const b=gid('wo_submitBtn');b.disabled=false;b.style.display='block';switchTab('order')}
-function showErr(msg){const s=gid('wo_status');s.style.cssText='background:#ffebee;color:#c62828;padding:12px;border-radius:12px;border:1px solid #ef5350;text-align:center;font-weight:bold;font-size:13px;margin-top:10px;';s.innerHTML=msg}
-function showOrderSuccessUI(oid){const s=gid('wo_status');s.style.cssText='background:#e8f5e9;padding:14px;border-radius:16px;border:2px solid #4caf50;color:#2e7d32;margin-top:12px;text-align:center;';s.innerHTML=`<div style="font-size:14px;font-weight:bold;margin-bottom:6px;">Order တင်ခြင်း အောင်မြင်ပါသည်။<br><span style="font-size:12px;font-weight:normal;color:#333;">Admin မှ စစ်ဆေးပြီး မကြာမီ ပြန်လည်ဆက်သွယ်ပါမည်။</span></div><div style="font-size:12px;color:#555;margin-top:8px;">သင်၏ Order ID (မှတ်သားထားရန်)</div><div id="wo_oidDisplay" style="font-size:14px;font-weight:bold;color:#e05688;background:#fff;padding:10px;border-radius:10px;border:1px dashed #f47ca5;margin:8px 0;user-select:all;">${oid}</div><button type="button" onclick="copyText(gid('wo_oidDisplay').textContent,this)" class="c-btn">Order ID Copy ကူးမည်</button><button type="button" onclick="switchTab('history')" class="c-btn" style="background:#2e9e5b">Order History ကြည့်မည်</button>`}
-async function submitWebsiteOrder(){
-  const name=(gid('wo_name').value||'').trim(),phone=(gid('wo_phone').value||'').trim(),address=(gid('wo_address').value||'').trim(),note=(gid('wo_note').value||'').trim(),btn=gid('wo_submitBtn');
-  if(!name)return showErr('အမည် ဖြည့်သွင်းပေးပါ။');
-  if(!phone||phone.length<6)return showErr('ဖုန်းနံပါတ် မှန်ကန်စွာ ဖြည့်ပါ။');
-  if(!address||address.length<3)return showErr('ပို့ရမည့်လိပ်စာ အပြည့်အစုံ ဖြည့်ပါ။');
-  if(!slip64)return showErr('ငွေလွှဲပြေစာ (Screenshot) ဓာတ်ပုံ ရွေးပေးပါ။');
-  checkVipPhone(phone);
-  let orderText='',subAfterProd=0,nonDiscSub=0;
-  const snap=cart.length?cart.slice():[];
-  snap.forEach(c=>{
-    const p=getProduct(c.barcode);if(!p)return;
-    const pi=getPriceInfo(p),sub=pi.fin*c.qty;
-    subAfterProd+=sub;
-    if(!pi.hasDisc)nonDiscSub+=sub;
-    orderText+=pi.hasDisc
-      ?`- ${p.name||''} (${p.barcode}) x${c.qty} [Org:${pi.org} -${pi.pct}%:${pi.fin}] = ${sub.toLocaleString()} MMK\n`
-      :`- ${p.name||''} (${p.barcode}) x${c.qty} = ${sub.toLocaleString()} MMK\n`;
-  });
-  let finalTotal=subAfterProd;
-  const eff=Math.max(currVip.valid?currVip.percent:0,getTier(nonDiscSub));
-  if(eff>0&&nonDiscSub>0){
-    const disc=Math.round((nonDiscSub*(eff/100))/50)*50;
-    finalTotal=subAfterProd-disc;
-    orderText+=`VIP Discount (${eff}% on regular items): -${disc.toLocaleString()} MMK\n`;
-  }
-  btn.disabled=true;btn.style.display='none';
-  const fId=genOrderId();
-  const b64=slip64;
-  showOrderSuccessUI(fId);
-  saveCur(b64,{name,phone,address,note},fId,snap,finalTotal,'Website');
-  ['wo_name','wo_phone','wo_address','wo_note','wo_slip'].forEach(k=>{if(gid(k))gid(k).value=''});
-  if(gid('wo_slipPreview'))gid('wo_slipPreview').innerHTML='';
-  if(gid('wo_vipBadge'))gid('wo_vipBadge').style.display='none';
-  if(gid('wo_newVipHint'))gid('wo_newVipHint').style.display='none';
-  slip64='';
-  try{
-    const res=await fetch(EP,{method:'POST',body:JSON.stringify({orderId:fId,name,phone,address,note,orderText,total:finalTotal.toLocaleString(),photoBase64:b64?b64.split(',')[1]:'',photoMime:'image/jpeg'}),headers:{'Content-Type':'text/plain;charset=utf-8'}});
-    const data=await res.json();
-    const rId=(data&&data.orderId)||fId;
-    if(rId!==fId){let h=safeGetArr('orderedHistory');if(h.length){h[0].orderId=rId;try{localStorage.setItem('orderedHistory',JSON.stringify(h))}catch(e){}}if(gid('wo_oidDisplay'))gid('wo_oidDisplay').textContent=rId}
-  }catch(err){}
-}
-function openProductDetail(b){
-  const p=getProduct(b);if(!p)return;
-  const nW=window.open('','_blank');if(!nW)return;
-  const st=parseInt(p.stock)||0,imgs=getValidImages(p),pi=getPriceInfo(p);
-  const prHtml=pi.hasDisc?`<p class="pr"><span style="font-size:15px;color:#a08790;text-decoration:line-through;margin-right:6px">${pi.org.toLocaleString()}</span>${pi.fin.toLocaleString()} MMK <span style="background:#ffe0eb;color:#d6336c;font-size:13px;padding:2px 8px;border-radius:10px">-${pi.pct}%</span></p>`:`<p class="pr">Price: ${pi.org.toLocaleString()} MMK</p>`;
-  nW.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(p.name||'Details')}</title><style>body{font-family:Arial;margin:15px;background:#ffffff}.box{max-width:550px;margin:auto;background:#fff;padding:18px;border-radius:20px;border:1.5px solid #f0e4e9;box-shadow:0 6px 20px rgba(0,0,0,.05)}.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;background:#fff}.sl img{flex:0 0 100%;width:100%;scroll-snap-align:start;border-radius:14px;background:#fff}h2{color:#e05688;margin:10px 0}.pr{font-size:22px;font-weight:bold;color:#e05688}.st{color:${st>0?'#2e9e5b':'#e04f5f'};font-weight:bold}.qc{display:flex;align-items:center;margin:12px 0}.qb{width:34px;height:34px;background:#ffe8f0;color:#e05688;border:none;border-radius:50%;font-size:16px;font-weight:bold}.qi{width:55px;text-align:center;margin:0 8px;padding:4px;font-size:16px;border:1px solid #e6d8de;border-radius:10px}.ob{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border:none;padding:10px 18px;font-size:15px;border-radius:20px;cursor:pointer;font-weight:bold}</style></head><body><div class="box"><div class="sl">${imgs.map(i=>`<img src="${i}"/>`).join('')}</div>${imgs.length>1?'<p style="text-align:center;font-size:12px;color:#e05688;">ပုံများကို ဘေးသို့ရွှေ့ကြည့်ပါ</p>':''}<h2>${esc(p.name)}</h2><p>${esc(p.description)}</p>${prHtml}<p class="st">Stock: ${st}</p><p>Barcode: ${esc(p.barcode)} ${p.tag?`#${esc(p.tag)}`:''}</p><div class="qc"><button class="qb" onclick="cQ(-1)">-</button><input id="qI" type="number" class="qi" min="1" max="${st}" value="1"><button class="qb" onclick="cQ(1)">+</button></div><button class="ob" onclick="aC()" ${st===0?'disabled':''}>Add to Cart</button><p><a href="javascript:window.close()" style="color:#e05688">ပြန်ထွက်မည်</a></p></div><script>function cQ(d){const i=document.getElementById('qI');i.value=Math.max(1,Math.min(parseInt(i.max),(parseInt(i.value||1)+d)));}function aC(){const q=parseInt(document.getElementById('qI').value)||1;if(window.opener&&window.opener.updateCart){window.opener.updateCart("${esc(p.barcode)}",q)}}<\/script></body></html>`);nW.document.close();
-}
-
-/* Sync Main Search Input & Floating Search Input */
-gid('searchInput').addEventListener('input',()=>{
-  const v=gid('searchInput').value;
-  if(gid('floatSearchInput'))gid('floatSearchInput').value=v;
-  handleSearchInput(v);
-});
-if(gid('floatSearchInput')){
-  gid('floatSearchInput').addEventListener('input',()=>{
-    const v=gid('floatSearchInput').value;
-    gid('searchInput').value=v;
-    handleSearchInput(v);
-  });
-}
-
-fetchPosters();
-fetchProducts();
-fetchVipList();
-</script></body></html>
+</html>
