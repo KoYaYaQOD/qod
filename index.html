@@ -15,10 +15,12 @@
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#ffffff;color:var(--txt)}
 #appWrap{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;background:#ffffff}
 #appScroll{width:100%;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding:0 0 calc(108px + env(safe-area-inset-bottom));background:#ffffff}
-.top-pink-zone{background:linear-gradient(180deg,#ffe4ef 0%,#fff2f6 65%,#ffffff 100%);padding:calc(14px + env(safe-area-inset-top)) 14px 4px}
-.top-pink-zone .container{max-width:1080px;margin:0 auto}
-.main-white-zone{background:#ffffff;padding:0 14px}
-.main-white-zone .container{max-width:1080px;margin:0 auto}
+
+/* Full-Width Zones */
+.top-pink-zone{width:100%;background:linear-gradient(180deg,#ffe4ef 0%,#fff2f6 65%,#ffffff 100%);padding:calc(14px + env(safe-area-inset-top)) 16px 4px}
+.top-pink-zone .container{width:100%;max-width:100%;margin:0 auto}
+.main-white-zone{width:100%;background:#ffffff;padding:0 16px}
+.main-white-zone .container{width:100%;max-width:100%;margin:0 auto}
 
 /* Top App Header */
 .app-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;position:relative}
@@ -179,12 +181,12 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 /* Circular Horizontal Categories on Home */
 .cat-strip{display:flex;gap:12px;overflow-x:auto;padding:10px 8px;scrollbar-width:none;background:#ffffff;border-radius:22px;border:1.5px solid #f0e8ec;box-shadow:0 4px 14px rgba(0,0,0,.04)}
 .cat-strip::-webkit-scrollbar{display:none}
-.cat-chip{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;cursor:pointer;flex:0 0 68px;padding:0;color:var(--txt)}
+.cat-chip{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;cursor:pointer;flex:0 0 84px;padding:0;color:var(--txt)}
 .cat-chip-img{width:58px;height:58px;border-radius:18px;padding:3px;border:1.5px solid #f0e4e9;background:#ffffff;box-shadow:0 3px 8px rgba(0,0,0,.05);transition:border-color .2s,transform .15s}
 .cat-chip:active .cat-chip-img{transform:scale(.94)}
 .cat-chip.active .cat-chip-img{border-color:var(--pri-d);background:#fff5f8}
 .cat-chip-img img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}
-.cat-chip span{font-size:10.5px;font-weight:700;color:var(--txt);text-align:center;line-height:1.15;max-width:68px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cat-chip span{font-size:10.5px;font-weight:700;color:var(--txt);text-align:center;line-height:1.2;max-width:84px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 /* Exclusive Offer Banner */
 .promo-banner{margin:18px 0 8px;background:linear-gradient(120deg,#ffe6ef,#ffd5e4);border:1.5px solid #ffdbe8;border-radius:22px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 6px 18px rgba(244,124,165,.14)}
@@ -222,10 +224,11 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .card-tag-btn{background:#f7f5f6;color:var(--pri-d);border:1px solid #eee0e5;padding:2px 7px;font-size:10px;font-weight:700;border-radius:8px;cursor:pointer;margin-left:4px;vertical-align:middle}
 .card-tag-btn:hover{background:#ffe8f0}
 
-/* Product Grid & Cards — Pure White for True Product Color */
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;padding:2px 0 10px}
+/* Product Grid & Cards — Full-Width & Pure White for True Product Color */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:2px 0 10px}
 @media(min-width:768px){.grid{grid-template-columns:repeat(3,1fr);gap:14px}}
 @media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr);gap:16px}}
+@media(min-width:1280px){.grid{grid-template-columns:repeat(5,1fr);gap:16px}}
 .card{background:#ffffff;border-radius:20px;box-shadow:0 4px 16px rgba(0,0,0,.055);border:1px solid #f0e8ec;display:flex;flex-direction:column;height:100%;overflow:hidden;position:relative;transition:transform .15s}
 .card-img-container{position:relative;width:100%;padding-top:100%;background:#ffffff;overflow:hidden;touch-action:pan-y;border-bottom:1px solid #f7f3f5}
 .card-img-slider{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scrollbar-width:none;background:#ffffff}
