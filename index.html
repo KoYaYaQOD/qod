@@ -21,7 +21,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .main-white-zone .container{max-width:1080px;margin:0 auto}
 
 /* Top App Header */
-.app-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.app-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;position:relative}
 .head-left{display:flex;align-items:center;gap:10px;min-width:0}
 .icon-circ{width:42px;height:42px;border-radius:50%;border:1.5px solid #ffdbe8;background:#ffffff;color:var(--pri-d);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;position:relative;box-shadow:0 4px 12px rgba(244,124,165,.14);flex-shrink:0;transition:transform .12s}
 .icon-circ:active{transform:scale(.93)}
@@ -32,6 +32,50 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .brand-name{font-size:20px;font-weight:900;color:var(--pri-d);margin:0;letter-spacing:-.3px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand-tag{font-size:10px;color:#b08c9b;margin:1px 0 0;font-weight:600}
 .head-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+
+/* Top Menu Dropdown (Shopping + Shop Info) */
+.menu-wrap{position:relative;flex-shrink:0}
+.menu-drop{
+  position:absolute;
+  top:50px;left:0;
+  min-width:210px;
+  background:rgba(255,255,255,.98);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1.5px solid #ffdbe8;
+  border-radius:20px;
+  padding:8px;
+  box-shadow:0 12px 30px rgba(244,124,165,.22),0 4px 10px rgba(0,0,0,.06);
+  z-index:10050;
+  opacity:0;
+  transform:translateY(-8px) scale(.94);
+  transform-origin:top left;
+  pointer-events:none;
+  transition:opacity .2s ease,transform .24s cubic-bezier(.34,1.56,.64,1);
+}
+.menu-drop.open{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  pointer-events:auto;
+}
+.menu-item{
+  width:100%;
+  display:flex;align-items:center;gap:10px;
+  padding:11px 13px;
+  border:none;border-radius:14px;
+  background:transparent;color:var(--txt);
+  font-size:13.5px;font-weight:800;
+  text-decoration:none;cursor:pointer;
+  transition:background .15s,color .15s;
+}
+.menu-item:hover,.menu-item:active{background:var(--pri-l);color:var(--pri-d)}
+.menu-item .m-ico{
+  width:28px;height:28px;border-radius:10px;
+  background:var(--pri-l);color:var(--pri-d);
+  display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;
+}
+.menu-item.active-item{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff}
+.menu-item.active-item .m-ico{background:rgba(255,255,255,.25);color:#fff}
+.menu-sep{height:1px;background:#f5e4ea;margin:4px 8px}
 
 /* Search Bar */
 .search-row{display:flex;align-items:center;gap:8px;margin-bottom:14px}
@@ -282,9 +326,22 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 <div class="top-pink-zone"><div class="container">
   <div class="app-head">
     <div class="head-left">
-      <button type="button" class="icon-circ" onclick="switchTab('category')" title="Categories">
-        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
+      <div class="menu-wrap" id="menuWrap">
+        <button type="button" class="icon-circ" id="menuToggleBtn" onclick="toggleTopMenu(event)" aria-label="Menu" title="Menu">
+          <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="menu-drop" id="topMenuDrop">
+          <button type="button" class="menu-item active-item" onclick="closeTopMenu();switchTab('home')">
+            <span class="m-ico">🛍️</span>
+            <span>Shopping</span>
+          </button>
+          <div class="menu-sep"></div>
+          <a href="./shop-info.html" class="menu-item" onclick="closeTopMenu()">
+            <span class="m-ico">ℹ️</span>
+            <span>Shop Info</span>
+          </a>
+        </div>
+      </div>
       <div class="brand-box">
         <p class="brand-sub">Hello, Handmade Lover!</p>
         <h1 class="brand-name">Queen Of Dreamer</h1>
@@ -470,6 +527,21 @@ let items=[],cats=[],cart=safeGetArr('cart'),cCat=null,cSort=null,tF=null,isNew=
 
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function driveUrl(u){u=String(u||'').trim();if(!u)return'';if(u.includes('drive.google.com/')){const m=u.match(/[-\w]{25,}/);if(m)return'https://lh3.googleusercontent.com/d/'+m[0]}return u}
+
+/* Top Menu Toggle (Shopping & Shop Info) */
+function toggleTopMenu(e){
+  if(e)e.stopPropagation();
+  const d=gid('topMenuDrop');
+  if(d)d.classList.toggle('open');
+}
+function closeTopMenu(){
+  const d=gid('topMenuDrop');
+  if(d)d.classList.remove('open');
+}
+document.addEventListener('click',e=>{
+  const w=gid('menuWrap');
+  if(w&&!w.contains(e.target))closeTopMenu();
+});
 
 /* Floating Sticky Search Icon & Overlay Controls */
 function openFloatSearch(){
