@@ -84,7 +84,7 @@
       z-index:9999;pointer-events:none;
     }
     .bnav{
-      pointer-events:auto;max-width:540px;margin:0 auto;
+      pointer-events:auto;max-width:560px;margin:0 auto;
       background:rgba(255,255,255,.95);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
       border:1.5px solid #ffe2ec;border-radius:30px;padding:6px 8px;
       display:flex;align-items:center;justify-content:space-around;gap:2px;
@@ -162,6 +162,7 @@
     <iframe id="fr-manager" class="hub-frame" title="Manager Portal"></iframe>
     <iframe id="fr-kanban" class="hub-frame" title="Admin Order Kanban"></iframe>
     <iframe id="fr-accounting" class="hub-frame" title="Accounting"></iframe>
+    <iframe id="fr-courses" class="hub-frame" title="Online Course Management"></iframe>
   </div>
 
   <!-- Floating Bottom Sticky Bar -->
@@ -196,7 +197,8 @@ const TABS=[
   {id:'stock',      ico:'📦', lbl:'Stock',   src:'./stock.html',      roles:['owner','admin','staff']},
   {id:'manager',    ico:'✨', lbl:'Manager', src:'./manager.html',    roles:['owner','admin']},
   {id:'kanban',     ico:'🧾', lbl:'Kanban',  src:'./kanban.html',     roles:['owner','admin']},
-  {id:'accounting', ico:'📊', lbl:'Account', src:'./accounting.html', roles:['owner','admin']}
+  {id:'accounting', ico:'📊', lbl:'Account', src:'./accounting.html', roles:['owner','admin']},
+  {id:'courses',    ico:'🎓', lbl:'Courses', src:'./courses.html',    roles:['owner','admin','staff']}
 ];
 let loadedFrames={},activeTab='',memToken='',memUser=null;
 
@@ -271,6 +273,7 @@ function allowedTabs(u){
     if(role==='owner')return true;
     if(t.id==='manager'&&rp.managerPortal!==undefined)return rp.managerPortal===true;
     if(t.id==='accounting'&&rp.accDash!==undefined)return rp.accDash===true;
+    if(t.id==='courses'&&rp.courseMgmt!==undefined)return rp.courseMgmt===true;
     return t.roles.includes(role);
   });
 }
