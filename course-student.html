@@ -25,7 +25,7 @@
     .c-fav{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.92);border:none;cursor:pointer;z-index:4}
     .c-img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#e8f4ff}.c-body{padding:10px}.c-name{font-size:13px;font-weight:800;margin-bottom:4px}.c-price{font-size:12.5px;font-weight:900;color:var(--pri-d)}
     .panel{display:none;background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:16px;margin-bottom:14px}.panel.active{display:block}.panel.plain{padding:0;background:transparent;border:none}
-    .btn{border:none;border-radius:16px;padding:10px 14px;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}.btn.pri{background:linear-gradient(135deg,#6db0ff,#3672e0);color:#fff;width:100%}.btn.soft{background:var(--pri-l);color:var(--pri-d)}
+    .btn{border:none;border-radius:16px;padding:10px 14px;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}.btn.pri{background:linear-gradient(135deg,#6db0ff,#3672e0);color:#fff;width:100%}.btn.soft{background:var(--pri-l);color:var(--pri-d)}.btn.ok{background:#e6f7ee;color:var(--ok)}
     .field{margin-bottom:10px}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:4px;color:var(--mut)}.field input,.field select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:13.5px;background:#fff}
     .slip-prev-img{display:block;max-width:160px;max-height:220px;margin:0 auto;border-radius:10px;border:1.5px solid #cfe3ff}
     .status-msg{margin-top:10px;font-size:12px;font-weight:700;text-align:center;line-height:1.55}
@@ -64,10 +64,15 @@
   <div id="view-courses" class="panel plain"><input class="search-in" id="searchInputAll" placeholder="သင်တန်း ရှာရန်..." oninput="syncSearch(this.value)" /><div class="grid" id="allGrid">Loading...</div></div>
 
   <div id="view-join" class="panel">
-    <h3 style="margin-bottom:8px">🎓 My Lessons</h3>
+    <h3 style="margin-bottom:8px">🎓 သင် ကြည့်ရှုနိုင်သော သင်တန်းများ</h3>
+    <div id="autoApprovedCourses" style="margin-bottom:14px"></div>
+    <div id="approvedLessonsBox" style="margin-bottom:18px"></div>
+
+    <hr style="border:none;border-top:1.5px dashed var(--line);margin:14px 0" />
+    <h4 style="margin-bottom:6px;color:var(--mut)">Confirmation Number ဖြင့် ဖွင့်ရန် (အရင်ကျောင်းသားများ)</h4>
     <div class="field"><label>သင်တန်း</label><select id="joinCourseSel"></select></div>
     <div class="field"><label>Confirmation Number</label><input id="joinConfInput" placeholder="ဥပမာ - 95005082.5.26" /></div>
-    <button class="btn pri" id="joinBtn" onclick="verifyAndJoin()">Lesson များ ဖွင့်ကြည့်မည်</button>
+    <button class="btn soft" style="width:100%" id="joinBtn" onclick="verifyAndJoin()">Confirmation ဖြင့် ဖွင့်ကြည့်မည်</button>
     <div class="status-msg" id="joinStatus"></div>
     <div id="lessonsResult" style="margin-top:10px"></div>
   </div>
@@ -152,7 +157,7 @@
 const COURSE_API='https://script.google.com/macros/s/AKfycbzsGSk8NvDajzCiH5CpliyyzylZLXpbyBf5OT0kC9i80CK4pnjA0PLQ2y4y_afXItgibA/exec';
 let pub={tabs:[],catalog:[],announcements:[]}, activeDetail=null, slip64='', accMode='login';
 let studentSession=safeJson('qod_student_session',null), favorites=safeJson('qod_saved_courses',[]);
-let notifications=[], chatMessages=[], pollTimer=null, isSyncing=false;
+let notifications=[], chatMessages=[], approvedCourses=[], pollTimer=null, isSyncing=false;
 
 function safeJson(k,fb){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(fb))}catch(e){return fb}}
 function normPhone(p){let d=String(p||'').replace(/[^0-9]/g,'');if(d.startsWith('959')&&d.length>9)d=d.slice(2);if(d.startsWith('09')&&d.length>=10)d=d.slice(1);return d;}
@@ -163,13 +168,14 @@ function formatPrice(v){const n=Number(String(v||'').replace(/[^0-9.]/g,''));ret
 function syncSearch(val){document.getElementById('searchInput').value=val;document.getElementById('searchInputAll').value=val;renderCatalog()}
 
 function cacheKey(){return 'qod_chat_cache_'+normPhone(studentSession&&studentSession.phone);}
-function saveChatCache(){if(!studentSession||!studentSession.phone)return;try{localStorage.setItem(cacheKey(),JSON.stringify({messages:chatMessages,notifications}));}catch(e){}}
-function loadChatCache(){if(!studentSession||!studentSession.phone)return;const c=safeJson(cacheKey(),null);if(c){chatMessages=c.messages||[];notifications=c.notifications||[];}}
+function saveChatCache(){if(!studentSession||!studentSession.phone)return;try{localStorage.setItem(cacheKey(),JSON.stringify({messages:chatMessages,notifications,approvedCourses}));}catch(e){}}
+function loadChatCache(){if(!studentSession||!studentSession.phone)return;const c=safeJson(cacheKey(),null);if(c){chatMessages=c.messages||[];notifications=c.notifications||[];approvedCourses=c.approvedCourses||[];}}
 
 function switchView(v){
   ['home','courses','join','chat','saved','account','detail','enroll'].forEach(k=>{const el=document.getElementById('view-'+k);if(el)el.classList.toggle('active',k===v)});
   ['home','courses','join','chat','saved'].forEach(k=>{const b=document.getElementById('nb-'+k);if(b)b.classList.toggle('active',k===v||((v==='detail'||v==='enroll')&&k==='courses'))});
   if(v==='saved')renderSaved();
+  if(v==='join'){loadChatCache();renderApprovedCourses();syncStudentPortal(false);}
   if(v==='chat'){loadChatCache();renderChatAndNotis();syncStudentPortal(false);startPolling();}else stopPolling();
   updateAccountUI();
 }
@@ -185,26 +191,34 @@ function setAccMode(m){accMode=m;document.getElementById('tabAccLogin').classLis
 async function submitStudentAuth(){
   const phone=document.getElementById('accPhone').value.trim(),pin=document.getElementById('accPin').value.trim(),name=document.getElementById('accName').value.trim(),st=document.getElementById('accStatus');
   if(!phone||pin.length<4){st.style.color='#e11d48';st.textContent='ဖုန်းနံပါတ် နှင့် PIN ဖြည့်ပါ';return;}
-  try{const res=await fetch(COURSE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:accMode==='register'?'registerStudent':'loginStudent',phone,pin,name})});const j=await res.json();if(!j.ok)throw new Error(j.error);studentSession=j.student;localStorage.setItem('qod_student_session',JSON.stringify(studentSession));updateAccountUI();loadChatCache();renderChatAndNotis();await syncStudentPortal(true);toast('✅ Logged in');}
+  try{const res=await fetch(COURSE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:accMode==='register'?'registerStudent':'loginStudent',phone,pin,name})});const j=await res.json();if(!j.ok)throw new Error(j.error);studentSession=j.student;localStorage.setItem('qod_student_session',JSON.stringify(studentSession));updateAccountUI();loadChatCache();renderChatAndNotis();renderApprovedCourses();await syncStudentPortal(true);toast('✅ Logged in');}
   catch(e){st.style.color='#e11d48';st.textContent='❌ '+e.message;}
 }
 async function changeStudentPin(){const newPin=document.getElementById('newPinInput').value.trim();const res=await fetch(COURSE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'changeStudentPin',phone:studentSession.phone,newPin})});const j=await res.json();if(!j.ok)return toast('❌ '+j.error);studentSession.mustChangePin=false;localStorage.setItem('qod_student_session',JSON.stringify(studentSession));updateAccountUI();toast('✅ PIN ချိန်းပြီးပါပြီ');}
-function logoutStudent(){stopPolling();studentSession=null;localStorage.removeItem('qod_student_session');notifications=[];chatMessages=[];renderChatAndNotis();updateAccountUI();}
+function logoutStudent(){stopPolling();studentSession=null;localStorage.removeItem('qod_student_session');notifications=[];chatMessages=[];approvedCourses=[];renderChatAndNotis();renderApprovedCourses();updateAccountUI();}
 
 async function syncStudentPortal(showToast){
-  if(!studentSession||!studentSession.phone||isSyncing){renderChatAndNotis();return;}
+  if(!studentSession||!studentSession.phone||isSyncing)return;
   isSyncing=true;
   try{
     const res=await fetch(COURSE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'getStudentPortalState',phone:studentSession.phone})});
     const j=await res.json();
     if(j&&j.ok){
-      notifications=j.notifications||[];
-      chatMessages=j.messages||[];
-      saveChatCache();
-      renderChatAndNotis();
+      notifications=j.notifications||[];chatMessages=j.messages||[];approvedCourses=j.approvedCourses||[];
+      saveChatCache();renderChatAndNotis();renderApprovedCourses();
       if(showToast)toast('Synced ✓');
     }
   }catch(e){}finally{isSyncing=false;}
+}
+function renderApprovedCourses(){
+  const box=document.getElementById('autoApprovedCourses'),lb=document.getElementById('approvedLessonsBox');
+  if(!studentSession||!studentSession.phone){box.innerHTML='<div class="noti-item">အကောင့်ဝင်လိုက်ပါက Approve ဖြစ်ထားပြီးသား သင်တန်းများ Auto ပေါ်ပါမည်။</div>';lb.innerHTML='';return;}
+  if(!approvedCourses.length){box.innerHTML='<div class="noti-item">Approve ဖြစ်ထားသော သင်တန်း မရှိသေးပါ။</div>';lb.innerHTML='';return;}
+  box.innerHTML=approvedCourses.map((c,i)=>`<button class="btn ok" style="width:100%;justify-content:space-between;margin-bottom:8px" onclick="openApprovedCourse(${i})"><span>✅ ${esc(c.courseTab)}</span><span>▶ ကြည့်ရန် (${(c.lessons||[]).length})</span></button>`).join('');
+}
+function openApprovedCourse(idx){
+  const c=approvedCourses[idx];if(!c)return;
+  document.getElementById('approvedLessonsBox').innerHTML=`<h4 style="margin-bottom:8px">${esc(c.courseTab)}</h4>`+(c.lessons||[]).map(l=>`<div class="lesson-card"><b>${esc(l.name)}</b><p style="font-size:12px;color:var(--mut);margin:4px 0 8px">${esc(l.text||'')}</p>${l.youtubeLink?`<button class="btn pri" onclick="playVideo('${esc(l.youtubeLink)}','${esc(l.name)}')">▶ Watch Video</button>`:''}</div>`).join('');
 }
 function renderChatAndNotis(){
   const unread=notifications.filter(n=>!n.isRead).length,badge=document.getElementById('chatBadge');
@@ -217,15 +231,9 @@ function renderChatAndNotis(){
 async function sendStudentChat(){
   if(!studentSession||!studentSession.phone)return switchView('account');
   const inp=document.getElementById('studentChatInput'),msg=inp.value.trim();if(!msg)return;
-  const nowStr=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-  const tempMsg={time:nowStr,sender:'student',message:msg,pending:true};
+  const tempMsg={time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),sender:'student',message:msg,pending:true};
   chatMessages.push(tempMsg);saveChatCache();renderChatAndNotis();inp.value='';
-  try{
-    const res=await fetch(COURSE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'sendMessage',phone:studentSession.phone,sender:'student',message:msg})});
-    const j=await res.json();
-    if(j&&j.ok){tempMsg.pending=false;saveChatCache();renderChatAndNotis();setTimeout(()=>syncStudentPortal(false),600);}
-    else{tempMsg.pending=false;tempMsg.message+=' (Retry)';renderChatAndNotis();}
-  }catch(e){toast('Network slow — cached');}
+  try{const res=await fetch(COURSE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'sendMessage',phone:studentSession.phone,sender:'student',message:msg})});const j=await res.json();if(j&&j.ok){tempMsg.pending=false;saveChatCache();renderChatAndNotis();setTimeout(()=>syncStudentPortal(false),600);}}catch(e){toast('Network slow — cached');}
 }
 async function markNotisRead(){if(!studentSession)return;notifications.forEach(n=>n.isRead=true);saveChatCache();renderChatAndNotis();await fetch(COURSE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'markNotificationsRead',phone:studentSession.phone})});}
 
@@ -234,7 +242,7 @@ async function loadPublic(){
   document.getElementById('heroSlider').innerHTML=(pub.announcements||[]).map(a=>`<div class="hero-slide"><div><h2>${esc(a.title)}</h2><p>${esc(a.subtitle)}</p><button class="h-btn" onclick="switchView('courses')">${esc(a.ctaText||'Explore')}</button></div><img class="h-img" src="${esc(driveUrl(a.image))}" onerror="this.style.display='none'"/></div>`).join('');
   document.getElementById('joinCourseSel').innerHTML=(pub.tabs||[]).map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');
   renderCatalog();renderSaved();updateAccountUI();
-  if(studentSession){loadChatCache();renderChatAndNotis();syncStudentPortal(false);}
+  if(studentSession){loadChatCache();renderChatAndNotis();renderApprovedCourses();syncStudentPortal(false);}
 }
 function cardHtml(c,idx){const img=driveUrl(c.image)||'https://via.placeholder.com/300',s=favorites.includes(c.name);return`<div class="c-card" onclick="openDetail(${idx})"><button class="c-fav" onclick="toggleFav('${esc(c.name)}',event)">${s?'♥':'♡'}</button><img class="c-img" src="${esc(img)}"/><div class="c-body"><div class="c-name">${esc(c.name)}</div><div class="c-price">${esc(formatPrice(c.price))}</div></div></div>`}
 function renderCatalog(){const q=(document.getElementById('searchInput').value||'').trim().toLowerCase(),list=(pub.catalog||[]).map((c,i)=>({c,i})).filter(({c})=>!q||String(c.name||'').toLowerCase().includes(q));document.getElementById('homeGrid').innerHTML=list.slice(0,6).map(({c,i})=>cardHtml(c,i)).join('');document.getElementById('allGrid').innerHTML=list.map(({c,i})=>cardHtml(c,i)).join('');}
