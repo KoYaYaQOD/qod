@@ -3,258 +3,681 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
-  <meta name="theme-color" content="#d9eefa" />
+  <meta name="theme-color" content="#f5f3ff" />
   <title>QOD Online Academy</title>
   <style>
-    :root{--bg:linear-gradient(180deg,#d8f0ff 0%,#ebf6ff 42%,#f5faff 100%);--card:rgba(255,255,255,0.94);--glass:rgba(255,255,255,0.78);--pri:#5a9eff;--pri-d:#3672e0;--pri-l:#e6f3ff;--txt:#1c2b4d;--mut:#687999;--line:rgba(205,227,255,0.75);--ok:#1f9d57;--err:#e11d48;--sh:0 8px 24px rgba(90,158,255,0.13)}
+    :root{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --pri:#7c5cff;
+      --pri-d:#5b3df5;
+      --pri-l:#f0ecff;
+      --pink:#f47ca5;
+      --txt:#1f2438;
+      --mut:#6f7790;
+      --line:#eceef5;
+      --ok:#16a34a;
+      --ok-l:#e8f8ef;
+      --err:#e11d48;
+      --err-l:#ffe8ee;
+      --sh:0 8px 24px rgba(31,36,56,0.06);
+    }
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;overflow-wrap:anywhere}
     body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;padding:calc(14px + env(safe-area-inset-top)) 14px calc(108px + env(safe-area-inset-bottom))}
-    .wrap{max-width:720px;margin:0 auto}
-    .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;background:var(--glass);backdrop-filter:blur(12px);padding:11px 15px;border-radius:24px;border:1.5px solid rgba(255,255,255,0.85);box-shadow:var(--sh)}
-    .brand{display:flex;align-items:center;gap:10px}.avt{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#8ec5ff,#4c8bf5);color:#fff;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
-    .b-sub{font-size:11px;color:var(--mut);font-weight:700}.b-title{font-size:16px;font-weight:900;color:var(--pri-d)}
-    .icon-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.9);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;text-decoration:none;color:var(--txt);position:relative}
-    .badge-dot{position:absolute;top:-3px;right:-3px;background:var(--err);color:#fff;font-size:10px;font-weight:900;min-width:17px;height:17px;border-radius:99px;display:none;align-items:center;justify-content:center;padding:0 4px}.badge-dot.show{display:flex}
-    .hero-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;border-radius:26px;margin-bottom:10px}.hero-slider::-webkit-scrollbar{display:none}
-    .hero-slide{flex:0 0 100%;scroll-snap-align:start;background:linear-gradient(135deg,#b8e0ff,#7bbcff);color:#10336d;border-radius:26px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:150px}
-    .h-btn{background:#fff;color:var(--pri-d);border:none;border-radius:16px;padding:7px 14px;font-size:12px;font-weight:800;cursor:pointer;margin-top:8px}.h-img{width:96px;height:96px;border-radius:22px;object-fit:cover;border:3px solid #fff}
-    .chip-row{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}.chip{flex:0 0 auto;background:var(--card);color:var(--pri-d);border:1.5px solid var(--line);border-radius:16px;padding:6px 12px;font-size:11.5px;font-weight:800;cursor:pointer}.chip.active{background:linear-gradient(135deg,#6db0ff,#3672e0);color:#fff;border-color:transparent}
-    .search-in{width:100%;padding:11px 15px;border:1.5px solid var(--line);border-radius:18px;background:var(--card);font-size:13.5px;margin-bottom:12px}
-    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
-    .c-card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;position:relative}
-    .c-fav{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.92);border:none;cursor:pointer;z-index:4}
-    .c-img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#e8f4ff}.c-body{padding:10px}.c-name{font-size:13px;font-weight:800;margin-bottom:4px}.c-price{font-size:12.5px;font-weight:900;color:var(--pri-d)}
-    .panel{display:none;background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:16px;margin-bottom:14px}.panel.active{display:block}.panel.plain{padding:0;background:transparent;border:none}
-    .btn{border:none;border-radius:16px;padding:10px 14px;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}.btn.pri{background:linear-gradient(135deg,#6db0ff,#3672e0);color:#fff;width:100%}.btn.soft{background:var(--pri-l);color:var(--pri-d)}.btn.ok{background:#e6f7ee;color:var(--ok)}
-    .field{margin-bottom:10px}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:4px;color:var(--mut)}.field input,.field select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:13.5px;background:#fff}
-    .slip-prev-img{display:block;max-width:160px;max-height:220px;margin:0 auto;border-radius:10px;border:1.5px solid #cfe3ff}
-    .status-msg{margin-top:10px;font-size:12px;font-weight:700;text-align:center;line-height:1.55}
-    .lesson-card{background:#f4f9ff;border:1.5px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
-    .noti-item{background:#eef7ff;border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin-bottom:8px;font-size:12px}
-    .chat-box{height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background:#eef6ff;border:1.5px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px}
-    .msg{max-width:78%;padding:9px 13px;border-radius:16px;font-size:12.5px;line-height:1.45}
-    .msg.student{align-self:flex-end;background:linear-gradient(135deg,#7c5cff,#5b3df5);color:#fff;border-bottom-right-radius:4px}
+    .wrap{max-width:640px;margin:0 auto}
+
+    /* Top Header */
+    .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;background:var(--card);padding:10px 14px;border-radius:22px;border:1px solid var(--line);box-shadow:var(--sh)}
+    .brand{display:flex;align-items:center;gap:10px;min-width:0}
+    .avt{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#9f87ff,#5b3df5);color:#fff;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .b-sub{font-size:11px;color:var(--mut);font-weight:600}
+    .b-title{font-size:15px;font-weight:900;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .top-actions{display:flex;gap:7px;flex-shrink:0}
+    .icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#f9faff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;color:var(--txt);position:relative;transition:.15s}
+    .icon-btn:active{transform:scale(.94)}
+    .badge-dot{position:absolute;top:-3px;right:-3px;background:var(--err);color:#fff;font-size:10px;font-weight:900;min-width:17px;height:17px;border-radius:99px;display:none;align-items:center;justify-content:center;padding:0 4px}
+    .badge-dot.show{display:flex}
+
+    /* Hero Banner */
+    .hero-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;border-radius:24px;margin-bottom:12px}
+    .hero-slider::-webkit-scrollbar{display:none}
+    .hero-slide{flex:0 0 100%;scroll-snap-align:start;background:linear-gradient(135deg,#7c5cff 0%,#a78bfa 100%);color:#fff;border-radius:24px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:142px;box-shadow:0 10px 24px rgba(124,92,255,.22)}
+    .h-txt h2{font-size:18px;font-weight:900;line-height:1.25;margin-bottom:4px}
+    .h-txt p{font-size:11.5px;opacity:.92;line-height:1.4;margin-bottom:10px}
+    .h-btn{background:#fff;color:var(--pri-d);border:none;border-radius:14px;padding:7px 14px;font-size:12px;font-weight:800;cursor:pointer}
+    .h-img{width:92px;height:92px;border-radius:20px;object-fit:cover;border:2.5px solid rgba(255,255,255,.85);flex-shrink:0;background:#fff}
+
+    /* Search & Sort Chips */
+    .search-in{width:100%;padding:11px 15px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);font-size:13.5px;outline:none;margin-bottom:10px;font-family:inherit}
+    .search-in:focus{border-color:var(--pri)}
+    .chip-row{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none;align-items:center}
+    .chip-row::-webkit-scrollbar{display:none}
+    .chip{flex:0 0 auto;background:var(--card);color:var(--txt);border:1.5px solid var(--line);border-radius:14px;padding:7px 13px;font-size:12px;font-weight:800;cursor:pointer;transition:.15s}
+    .chip.active{background:var(--pri);color:#fff;border-color:var(--pri)}
+    .sec-head{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 10px}
+    .sec-head h3{font-size:15.5px;font-weight:900}
+    .count-pill{background:var(--pri-l);color:var(--pri-d);font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px}
+
+    /* Horizontal Course Card (Home) */
+    .h-list{display:flex;flex-direction:column;gap:12px}
+    .h-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:10px}
+    .h-card-top{display:flex;gap:12px;align-items:flex-start}
+    .h-card-img{width:96px;height:96px;border-radius:16px;object-fit:cover;background:#f0ecff;flex-shrink:0;cursor:pointer}
+    .h-card-info{flex:1;min-width:0}
+    .h-card-title{font-size:14px;font-weight:900;line-height:1.3;margin-bottom:4px;cursor:pointer}
+    .h-card-desc{font-size:11.5px;color:var(--mut);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:6px}
+    .h-card-meta{display:flex;gap:6px;flex-wrap:wrap}
+    .mini-tag{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:8px;background:#f3f4fa;color:var(--mut)}
+    .mini-tag.lvl{background:var(--pri-l);color:var(--pri-d)}
+    .h-card-actions{display:flex;gap:7px;flex-wrap:wrap}
+
+    /* Buttons & Spinner */
+    .btn{border:none;border-radius:14px;padding:9px 13px;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:.15s}
+    .btn:active{transform:scale(.97)}
+    .btn:disabled{opacity:.65;cursor:not-allowed;transform:none}
+    .btn.pri{background:linear-gradient(135deg,#8b70ff,#5b3df5);color:#fff}
+    .btn.soft{background:var(--pri-l);color:var(--pri-d)}
+    .btn.ok{background:var(--ok-l);color:var(--ok)}
+    .btn.err{background:var(--err-l);color:var(--err)}
+    .btn.gray{background:#f3f4fa;color:var(--txt)}
+    .btn.full{width:100%}
+    .btn.sm{padding:7px 11px;font-size:11.5px;border-radius:12px}
+    .spinner{width:13px;height:13px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;display:inline-block;animation:spin .7s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* Panels */
+    .panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+    .panel.active{display:block}
+    .panel.plain{padding:0;background:transparent;border:none;box-shadow:none}
+
+    /* Course Detail */
+    .det-img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;background:#f0ecff;margin-bottom:12px}
+    .det-stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+    .stat-chip{background:#f5f6fb;border:1px solid var(--line);padding:6px 10px;border-radius:12px;font-size:11.5px;font-weight:800;color:var(--txt)}
+    .lesson-card{background:#f8f9fd;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:9px}
+    .lesson-card b{font-size:13px}
+    .lesson-card p{font-size:11.5px;color:var(--mut);margin-top:4px;line-height:1.45}
+
+    /* Forms & MMQR */
+    .field{margin-bottom:11px}
+    .field label{display:block;font-size:12px;font-weight:800;margin-bottom:4px;color:var(--mut)}
+    .field input,.field select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:13.5px;background:#fff;outline:none;font-family:inherit}
+    .field input:focus,.field select:focus{border-color:var(--pri)}
+    .pay-box{background:#f7f5ff;border:1.5px dashed var(--pri);border-radius:18px;padding:14px;text-align:center;margin-bottom:14px}
+    .pay-amt{font-size:20px;font-weight:900;color:var(--pri-d);margin:4px 0 8px}
+    .mmqr-img{max-width:190px;width:100%;border-radius:14px;border:2px solid #fff;box-shadow:var(--sh);margin:6px auto;display:block}
+    .slip-prev-img{display:block;max-width:170px;max-height:220px;margin:8px auto 0;border-radius:12px;border:1.5px solid var(--line)}
+    .status-msg{margin-top:10px;font-size:12.5px;font-weight:800;text-align:center;line-height:1.55;padding:10px 12px;border-radius:14px;display:none}
+    .status-msg.show{display:block}
+    .status-msg.ok{background:var(--ok-l);color:var(--ok)}
+    .status-msg.err{background:var(--err-l);color:var(--err)}
+
+    /* Chat */
+    .chat-box{height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background:#f5f6fb;border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px}
+    .msg{max-width:80%;padding:9px 13px;border-radius:16px;font-size:12.5px;line-height:1.45}
+    .msg.student{align-self:flex-end;background:linear-gradient(135deg,#8b70ff,#5b3df5);color:#fff;border-bottom-right-radius:4px}
     .msg.admin{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
-    .msg-meta{font-size:10px;opacity:.75;margin-top:2px;display:flex;justify-content:space-between;gap:8px}
+    .msg-meta{font-size:10px;opacity:.72;margin-top:3px;display:flex;justify-content:space-between;gap:8px}
+
+    /* Profile History */
+    .hist-item{background:#f8f9fd;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:12px}
+    .pill{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px}
+    .pill.ok{background:var(--ok-l);color:var(--ok)}
+    .pill.err{background:var(--err-l);color:var(--err)}
+    .pill.wait{background:#fff3e0;color:#b45309}
+
+    /* Bottom Floating Nav (No Saved Tab) */
     .bnav-wrap{position:fixed;bottom:0;left:0;right:0;padding:0 12px calc(12px + env(safe-area-inset-bottom));z-index:999;pointer-events:none}
-    .bnav{pointer-events:auto;max-width:540px;margin:0 auto;background:rgba(255,255,255,0.94);backdrop-filter:blur(18px);border-radius:28px;padding:7px 6px;display:flex;justify-content:space-around;box-shadow:0 10px 28px rgba(90,158,255,0.2)}
-    .b-btn{flex:1;background:none;border:none;color:#7188a8;padding:8px 2px;border-radius:20px;font-size:10px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}.b-btn.active{background:linear-gradient(135deg,#6db0ff,#3672e0);color:#fff}
-    .modal{display:none;position:fixed;inset:0;background:rgba(20,36,66,0.65);z-index:9999;align-items:center;justify-content:center;padding:14px}.modal.open{display:flex}
-    .modal-box{width:100%;max-width:540px;background:#fff;border-radius:22px;padding:14px}.modal-body{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000}.modal-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-    .toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#172d54;color:#fff;padding:9px 16px;border-radius:20px;font-size:12px;font-weight:700;display:none;z-index:10000}.toast.show{display:block}
+    .bnav{pointer-events:auto;max-width:480px;margin:0 auto;background:#1f2438;border-radius:26px;padding:7px 8px;display:flex;justify-content:space-around;gap:4px;box-shadow:0 12px 30px rgba(31,36,56,.28)}
+    .b-btn{flex:1;background:none;border:none;color:#a0a8c2;padding:8px 4px;border-radius:18px;font-size:10.5px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;transition:.15s}
+    .b-btn.active{background:var(--pri);color:#fff}
+
+    /* Modal */
+    .modal{display:none;position:fixed;inset:0;background:rgba(20,24,42,0.65);backdrop-filter:blur(4px);z-index:9999;align-items:center;justify-content:center;padding:14px}
+    .modal.open{display:flex}
+    .modal-box{width:100%;max-width:520px;max-height:88vh;overflow-y:auto;background:#fff;border-radius:22px;padding:16px}
+    .modal-body{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000}
+    .modal-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+    .toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#1f2438;color:#fff;padding:9px 16px;border-radius:20px;font-size:12px;font-weight:700;display:none;z-index:10000}
+    .toast.show{display:block}
   </style>
 </head>
 <body>
 <div class="wrap">
+  <!-- Top Bar -->
   <div class="top">
-    <div class="brand"><div class="avt">Q</div><div><div class="b-sub" id="studentSub">Guest • Account Login required</div><div class="b-title">QOD Online Academy</div></div></div>
-    <div style="display:flex;gap:6px"><button class="icon-btn" onclick="switchView('account')">👤</button><a class="icon-btn" href="./index.html">🛍️</a></div>
+    <div class="brand">
+      <div class="avt">Q</div>
+      <div style="min-width:0">
+        <div class="b-sub" id="studentSub">Guest • Account Login required</div>
+        <div class="b-title">QOD Online Academy</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" onclick="openNotiModal()" title="Notifications">
+        🔔<span class="badge-dot" id="notiBadge">0</span>
+      </button>
+      <button class="icon-btn" onclick="switchView('account')" title="Profile">👤</button>
+      <a class="icon-btn" href="./index.html" title="Shop">🛍️</a>
+    </div>
   </div>
 
+  <!-- 1. Home -->
   <div id="view-home" class="panel plain active">
     <div class="hero-slider" id="heroSlider"></div>
-    <div class="chip-row" id="levelChips">
-      <button class="chip active" data-lvl="all">All</button><button class="chip" data-lvl="beginner">Beginner</button>
-      <button class="chip" data-lvl="intermediate">Intermediate</button><button class="chip" data-lvl="mini">Mini Class</button><button class="chip" data-lvl="full">Full Course</button>
-    </div>
     <input class="search-in" id="searchInput" placeholder="သင်တန်း ရှာရန်..." oninput="syncSearch(this.value)" />
-    <div class="grid" id="homeGrid">Loading...</div>
+    <div class="chip-row" id="levelChips">
+      <button class="chip active" data-lvl="all" onclick="setLevelFilter('all')">All</button>
+      <button class="chip" data-lvl="beginner" onclick="setLevelFilter('beginner')">Beginner</button>
+      <button class="chip" data-lvl="advance" onclick="setLevelFilter('advance')">Advance</button>
+    </div>
+    <div class="sec-head">
+      <h3>Featured Courses</h3>
+      <span class="count-pill" id="homeCourseCount">0 Courses</span>
+    </div>
+    <div class="h-list" id="homeList">Loading...</div>
   </div>
 
-  <div id="view-courses" class="panel plain"><input class="search-in" id="searchInputAll" placeholder="သင်တန်း ရှာရန်..." oninput="syncSearch(this.value)" /><div class="grid" id="allGrid">Loading...</div></div>
+  <!-- 2. Courses -->
+  <div id="view-courses" class="panel plain">
+    <input class="search-in" id="searchInputAll" placeholder="သင်တန်း ရှာရန်..." oninput="syncSearch(this.value)" />
+    <div class="sec-head">
+      <h3>All Online Courses</h3>
+      <span class="count-pill" id="allCourseCount">0 Courses</span>
+    </div>
+    <div class="h-list" id="allList">Loading...</div>
+  </div>
 
+  <!-- 3. Course Detail -->
+  <div id="view-detail" class="panel">
+    <button class="btn gray sm" style="margin-bottom:10px" onclick="switchView('courses')">← Back</button>
+    <img id="detImg" class="det-img" alt="Course" />
+    <h2 id="detName" style="font-size:19px;font-weight:900"></h2>
+    <div id="detPrice" style="font-size:19px;font-weight:900;color:var(--pri-d);margin:4px 0"></div>
+    <div class="det-stats" id="detStats"></div>
+    <p id="detDesc" style="font-size:13px;color:var(--mut);line-height:1.55;margin-bottom:14px;white-space:pre-line"></p>
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+      <a class="btn soft sm" id="detTiktokBtn" target="_blank" rel="noopener" style="display:none">🎵 TikTok ကြော်ငြာကြည့်ရန်</a>
+      <button class="btn gray sm" onclick="shareCourse(activeDetail)">🔗 Share Link</button>
+    </div>
+    <h4 style="margin-bottom:8px;font-size:13.5px">📚 သင်ခန်းစာများ (Lessons Preview)</h4>
+    <div id="detLessonsPreview" style="margin-bottom:14px"></div>
+    <button class="btn pri full" onclick="openEnrollForm()">Enroll Now • ငွေလွှဲအပ်မည်</button>
+  </div>
+
+  <!-- 4. Enroll / Payment Form -->
+  <div id="view-enroll" class="panel">
+    <button class="btn gray sm" style="margin-bottom:10px" onclick="switchView('detail')">← Back</button>
+    <h3 style="margin-bottom:10px">Enroll & Payment</h3>
+    <div class="pay-box">
+      <div style="font-size:11.5px;color:var(--mut);font-weight:800">လွှဲရမည့် သင်တန်းကြေး (Amount)</div>
+      <div class="pay-amt" id="enPayAmount">0 MMK</div>
+      <img class="mmqr-img" src="https://img1.wsimg.com/isteam/ip/d3642a51-77b3-417d-ab7c-e3bbb3d57d25/IMG_1613.jpg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:984,h:1472" alt="MMQR" />
+      <div style="font-size:12.5px;font-weight:800;margin-top:6px">KBZPay / WavePay / AYAPay</div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px">
+        <b style="font-size:15px;color:var(--pri-d)">09977140017</b>
+        <button class="btn soft sm" type="button" onclick="copyPayPhone()">Copy</button>
+      </div>
+      <div style="font-size:11.5px;color:var(--mut);margin-top:2px">Kyaw Zay Ya</div>
+    </div>
+    <div class="field"><label>သင်တန်းအမည်</label><input id="enCourse" readonly style="background:#f5f6fb" /></div>
+    <div class="field"><label>အမည် *</label><input id="enName" placeholder="သင့်အမည်" /></div>
+    <div class="field"><label>ဖုန်းနံပါတ် *</label><input id="enPhone" type="tel" placeholder="09xxxxxxxxx" /></div>
+    <div class="field"><label>မှတ်ချက်</label><input id="enNote" placeholder="optional" /></div>
+    <div class="field">
+      <label>ငွေလွှဲပြေစာ (Slip Screenshot) *</label>
+      <input id="enSlip" type="file" accept="image/*" onchange="handleEnrollSlip(this)" />
+      <div id="enSlipPrev"></div>
+    </div>
+    <button class="btn pri full" id="enSubmitBtn" onclick="withLoading(this, submitEnroll)">Enroll Request ပို့မည်</button>
+    <div class="status-msg" id="enStatus"></div>
+  </div>
+
+  <!-- 5. My Lessons -->
   <div id="view-join" class="panel">
     <h3 style="margin-bottom:8px">🎓 သင် ကြည့်ရှုနိုင်သော သင်တန်းများ</h3>
     <div id="autoApprovedCourses" style="margin-bottom:14px"></div>
-    <div id="approvedLessonsBox" style="margin-bottom:18px"></div>
-
+    <div id="approvedLessonsBox" style="margin-bottom:16px"></div>
     <hr style="border:none;border-top:1.5px dashed var(--line);margin:14px 0" />
-    <h4 style="margin-bottom:6px;color:var(--mut)">Confirmation Number ဖြင့် ဖွင့်ရန် (အရင်ကျောင်းသားများ)</h4>
+    <h4 style="margin-bottom:6px;color:var(--mut);font-size:12.5px">Confirmation Number ဖြင့် ဖွင့်ရန် (အရင်ကျောင်းသားများ)</h4>
     <div class="field"><label>သင်တန်း</label><select id="joinCourseSel"></select></div>
     <div class="field"><label>Confirmation Number</label><input id="joinConfInput" placeholder="ဥပမာ - 95005082.5.26" /></div>
-    <button class="btn soft" style="width:100%" id="joinBtn" onclick="verifyAndJoin()">Confirmation ဖြင့် ဖွင့်ကြည့်မည်</button>
+    <button class="btn soft full" id="joinBtn" onclick="withLoading(this, verifyAndJoin)">Confirmation ဖြင့် ဖွင့်ကြည့်မည်</button>
     <div class="status-msg" id="joinStatus"></div>
     <div id="lessonsResult" style="margin-top:10px"></div>
   </div>
 
+  <!-- 6. Chat (Renamed to just Chat) -->
   <div id="view-chat" class="panel">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <h3>💬 Viber Chat & Notifications</h3>
-      <div style="display:flex;gap:6px"><button class="btn soft" style="padding:6px 10px;font-size:11px" onclick="syncStudentPortal(true)">🔄</button><button class="btn soft" style="padding:6px 10px;font-size:11px" onclick="markNotisRead()">Mark Read</button></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h3>Chat</h3>
+      <button class="btn soft sm" onclick="withLoading(this, ()=>syncStudentPortal(true))">🔄 Refresh</button>
     </div>
-    <div id="notiList" style="margin-bottom:10px"></div>
     <div class="chat-box" id="studentChatBox"></div>
     <div style="display:flex;gap:8px">
-      <input id="studentChatInput" class="search-in" style="flex:1;margin:0" placeholder="ဆရာမထံ စာပို့ရန်..." onkeydown="if(event.key==='Enter')sendStudentChat()" />
-      <button class="btn pri" style="width:auto;padding:10px 16px" onclick="sendStudentChat()">Send</button>
+      <input id="studentChatInput" class="search-in" style="flex:1;margin:0" placeholder="ဆရာမထံ စာပို့ရန်..." onkeydown="if(event.key==='Enter')sendStudentChat(document.getElementById('stuSendBtn'))" />
+      <button class="btn pri" id="stuSendBtn" onclick="sendStudentChat(this)">Send</button>
     </div>
   </div>
 
-  <div id="view-saved" class="panel plain"><div class="grid" id="savedGrid"></div></div>
-
+  <!-- 7. Profile / Account (Change PIN + Payment History) -->
   <div id="view-account" class="panel">
-    <h3 style="margin-bottom:8px">👤 Student Account</h3>
-    <div id="loggedInCard" style="display:none;background:#f4f9ff;border:1.5px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px">
-      <b id="accInfoText"></b>
-      <div id="forcePinBox" style="display:none;margin-top:10px">
-        <div style="font-size:12px;color:var(--err);font-weight:800;margin-bottom:6px">⚠️ Default PIN (000000) ဖြင့် ဝင်ထားပါသည်။ PIN အသစ် ချိန်းပါ။</div>
-        <div class="field"><input id="newPinInput" maxlength="4" inputmode="numeric" placeholder="New 4-digit PIN" /></div>
-        <button class="btn pri" onclick="changeStudentPin()">PIN အသစ် သိမ်းမည်</button>
+    <h3 style="margin-bottom:10px">👤 Profile & History</h3>
+    <div id="loggedInCard" style="display:none">
+      <div style="background:#f5f3ff;border:1px solid #dfd7ff;border-radius:16px;padding:12px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <b id="accInfoName" style="font-size:15px"></b>
+          <div id="accInfoPhone" style="font-size:12px;color:var(--mut)"></div>
+        </div>
+        <button class="btn err sm" onclick="logoutStudent()">Logout</button>
       </div>
-      <button class="btn soft" style="margin-top:10px" onclick="logoutStudent()">Logout</button>
+
+      <!-- Change Passcode / PIN -->
+      <div class="lesson-card" id="pinChangeCard">
+        <b id="pinCardTitle">🔐 Passcode (PIN) ပြောင်းရန်</b>
+        <div id="forcePinWarn" style="display:none;color:var(--err);font-size:11.5px;font-weight:800;margin-top:4px">⚠️ Default PIN (000000) ဖြင့် ဝင်ထားပါသည်။ PIN အသစ် ချိန်းပါ။</div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <input id="newPinInput" type="password" maxlength="6" inputmode="numeric" placeholder="New 4-digit PIN" style="flex:1;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px" />
+          <button class="btn pri sm" onclick="withLoading(this, changeStudentPin)">Save PIN</button>
+        </div>
+      </div>
+
+      <!-- Payment & Course History -->
+      <h4 style="margin:14px 0 8px;font-size:13.5px">🧾 အရင်တက်ခဲ့သော သင်တန်း & ငွေလွှဲမှတ်တမ်း</h4>
+      <div id="profileHistoryList"></div>
     </div>
+
     <div id="authForms">
-      <div class="chip-row"><button class="chip active" id="tabAccLogin" onclick="setAccMode('login')">Login</button><button class="chip" id="tabAccReg" onclick="setAccMode('register')">Register</button></div>
-      <div class="field" id="regNameField" style="display:none"><label>အမည် *</label><input id="accName" /></div>
-      <div class="field"><label>ဖုန်းနံပါတ် *</label><input id="accPhone" type="tel" /></div>
-      <div class="field"><label>4-digit PIN *</label><input id="accPin" type="password" maxlength="6" inputmode="numeric" /></div>
-      <button class="btn pri" id="accSubmitBtn" onclick="submitStudentAuth()">Login ဝင်မည်</button>
+      <div class="chip-row">
+        <button class="chip active" id="tabAccLogin" onclick="setAccMode('login')">Login</button>
+        <button class="chip" id="tabAccReg" onclick="setAccMode('register')">Register</button>
+      </div>
+      <div class="field" id="regNameField" style="display:none"><label>အမည် *</label><input id="accName" placeholder="သင့်အမည်" /></div>
+      <div class="field"><label>ဖုန်းနံပါတ် *</label><input id="accPhone" type="tel" placeholder="09xxxxxxxxx" /></div>
+      <div class="field"><label>4-digit PIN *</label><input id="accPin" type="password" maxlength="6" inputmode="numeric" placeholder="••••" /></div>
+      <button class="btn pri full" id="accSubmitBtn" onclick="withLoading(this, submitStudentAuth)">Login ဝင်မည်</button>
       <div class="status-msg" id="accStatus"></div>
     </div>
   </div>
-
-  <div id="view-detail" class="panel">
-    <button class="btn soft" style="margin-bottom:10px" onclick="switchView('courses')">← Back</button>
-    <img id="detImg" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;margin-bottom:10px" />
-    <h2 id="detName"></h2>
-    <div id="detPrice" style="font-size:17px;font-weight:900;color:var(--pri-d);margin:6px 0"></div>
-    <p id="detDesc" style="font-size:13px;color:var(--mut);margin-bottom:12px;white-space:pre-line"></p>
-    <button class="btn pri" onclick="openEnrollForm()">Enroll Now (MMQR / Slip တင်မည်)</button>
-  </div>
-
-  <div id="view-enroll" class="panel">
-    <button class="btn soft" style="margin-bottom:10px" onclick="switchView('detail')">← Back</button>
-    <h3 style="margin-bottom:8px">Enroll Request</h3>
-    <div class="field"><label>သင်တန်းအမည်</label><input id="enCourse" readonly /></div>
-    <div class="field"><label>အမည် *</label><input id="enName" /></div>
-    <div class="field"><label>ဖုန်းနံပါတ် *</label><input id="enPhone" type="tel" /></div>
-    <div class="field"><label>မှတ်ချက်</label><input id="enNote" /></div>
-    <div class="field"><label>ငွေလွှဲပြေစာ *</label><input id="enSlip" type="file" accept="image/*" onchange="handleEnrollSlip(this)" /><div id="enSlipPrev" style="margin-top:8px"></div></div>
-    <button class="btn pri" id="enSubmitBtn" onclick="submitEnroll()">Enroll Request ပို့မည်</button>
-    <div class="status-msg" id="enStatus"></div>
-  </div>
 </div>
 
+<!-- Bottom Nav (Home, Courses, Lessons, Chat) -->
 <div class="bnav-wrap">
   <div class="bnav">
     <button class="b-btn active" id="nb-home" onclick="switchView('home')"><span>🏠</span><span>Home</span></button>
     <button class="b-btn" id="nb-courses" onclick="switchView('courses')"><span>📚</span><span>Courses</span></button>
     <button class="b-btn" id="nb-join" onclick="switchView('join')"><span>🎓</span><span>Lessons</span></button>
-    <button class="b-btn" id="nb-chat" onclick="switchView('chat')"><span class="badge-dot" id="chatBadge">0</span><span>💬</span><span>Chat</span></button>
-    <button class="b-btn" id="nb-saved" onclick="switchView('saved')"><span>🔖</span><span>Saved</span></button>
+    <button class="b-btn" id="nb-chat" onclick="switchView('chat')"><span>💬</span><span>Chat</span></button>
   </div>
 </div>
 
+<!-- Notification Modal -->
+<div class="modal" id="notiModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <b>🔔 Notifications</b>
+      <div style="display:flex;gap:6px">
+        <button class="btn soft sm" onclick="withLoading(this, markNotisRead)">Mark Read</button>
+        <button class="icon-btn" style="width:32px;height:32px" onclick="document.getElementById('notiModal').classList.remove('open')">✕</button>
+      </div>
+    </div>
+    <div id="notiModalList"></div>
+  </div>
+</div>
+
+<!-- Video Modal -->
 <div class="modal" id="videoModal" onclick="if(event.target===this)closeVideoModal()">
   <div class="modal-box">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b id="modalTitle">Lesson Video</b><button class="icon-btn" style="width:32px;height:32px" onclick="closeVideoModal()">✕</button></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <b id="modalTitle">Lesson Video</b>
+      <button class="icon-btn" style="width:32px;height:32px" onclick="closeVideoModal()">✕</button>
+    </div>
     <div class="modal-body" id="modalBody"></div>
   </div>
 </div>
+
 <div class="toast" id="toast"></div>
 
 <script>
-const COURSE_API='https://script.google.com/macros/s/AKfycbzsGSk8NvDajzCiH5CpliyyzylZLXpbyBf5OT0kC9i80CK4pnjA0PLQ2y4y_afXItgibA/exec';
-let pub={tabs:[],catalog:[],announcements:[]}, activeDetail=null, slip64='', accMode='login';
-let studentSession=safeJson('qod_student_session',null), favorites=safeJson('qod_saved_courses',[]);
-let notifications=[], chatMessages=[], approvedCourses=[], pollTimer=null, isSyncing=false;
+const COURSE_API = 'https://script.google.com/macros/s/AKfycbzsGSk8NvDajzCiH5CpliyyzylZLXpbyBf5OT0kC9i80CK4pnjA0PLQ2y4y_afXItgibA/exec';
+const PAY_PHONE = '09977140017';
 
-function safeJson(k,fb){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(fb))}catch(e){return fb}}
-function normPhone(p){let d=String(p||'').replace(/[^0-9]/g,'');if(d.startsWith('959')&&d.length>9)d=d.slice(2);if(d.startsWith('09')&&d.length>=10)d=d.slice(1);return d;}
-function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-function driveUrl(u){u=String(u||'').trim();if(!u)return'';if(u.includes('drive.google.com/')){const m=u.match(/[-\w]{25,}/);if(m)return'https://lh3.googleusercontent.com/d/'+m[0]}return u}
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove('show'),2000)}
-function formatPrice(v){const n=Number(String(v||'').replace(/[^0-9.]/g,''));return(!isNaN(n)&&n>0)?n.toLocaleString()+' MMK':(v||'Contact')}
-function syncSearch(val){document.getElementById('searchInput').value=val;document.getElementById('searchInputAll').value=val;renderCatalog()}
+let pub = { tabs: [], catalog: [], announcements: [], lessonsByTab: {} };
+let allEnrollHistory = [];
+let activeDetail = null, activeLevel = 'all', slip64 = '', accMode = 'login';
+let studentSession = safeJson('qod_student_session', null);
+let notifications = [], chatMessages = [], approvedCourses = [], pollTimer = null, isSyncing = false;
 
-function cacheKey(){return 'qod_chat_cache_'+normPhone(studentSession&&studentSession.phone);}
-function saveChatCache(){if(!studentSession||!studentSession.phone)return;try{localStorage.setItem(cacheKey(),JSON.stringify({messages:chatMessages,notifications,approvedCourses}));}catch(e){}}
-function loadChatCache(){if(!studentSession||!studentSession.phone)return;const c=safeJson(cacheKey(),null);if(c){chatMessages=c.messages||[];notifications=c.notifications||[];approvedCourses=c.approvedCourses||[];}}
+function safeJson(k, fb){ try{ return JSON.parse(localStorage.getItem(k)||JSON.stringify(fb)); }catch(e){ return fb; } }
+function normPhone(p){ let d=String(p||'').replace(/[^0-9]/g,''); if(d.startsWith('959')&&d.length>9)d=d.slice(2); if(d.startsWith('09')&&d.length>=10)d=d.slice(1); return d; }
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function driveUrl(u){ u=String(u||'').trim(); if(!u)return''; if(u.includes('drive.google.com/')){const m=u.match(/[-\w]{25,}/);if(m)return'https://lh3.googleusercontent.com/d/'+m[0];} return u; }
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._tm); t._tm=setTimeout(()=>t.classList.remove('show'),2200); }
+function formatPrice(v){ const n=Number(String(v||'').replace(/[^0-9.]/g,'')); return (!isNaN(n)&&n>0)?n.toLocaleString()+' MMK':(v||'Contact'); }
+function setStatusBox(id, msg, type){ const el=document.getElementById(id); if(!el)return; el.textContent=msg||''; el.className='status-msg'+(msg?' show '+(type||''):''); }
+
+async function withLoading(btn, fn){
+  if(!btn) return fn();
+  if(btn.disabled) return;
+  const orig = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> ခဏစောင့်ပါ...';
+  try { return await fn(); }
+  catch(e){ toast('❌ '+(e.message||e)); }
+  finally { btn.disabled = false; btn.innerHTML = orig; }
+}
+
+function getCourseLevel(c){
+  const t = (String(c.name||'')+' '+String(c.description||'')).toLowerCase();
+  if(/advance|pro|intermediate|အဆင့်မြင့်/.test(t)) return 'advance';
+  return 'beginner';
+}
+function matchCourseTab(name){
+  const cn=String(name||'').toLowerCase(), tabs=pub.tabs||[];
+  const exact=tabs.find(t=>t.toLowerCase()===cn); if(exact) return exact;
+  const kws=cn.split(/[\s,()/-]+/).filter(w=>w.length>=3&&!/online|course|class|basic|advance/.test(w));
+  for(const t of tabs){ if(kws.some(kw=>t.toLowerCase().includes(kw))) return t; }
+  return '';
+}
+
+function cacheKey(){ return 'qod_chat_cache_'+normPhone(studentSession&&studentSession.phone); }
+function saveChatCache(){ if(!studentSession||!studentSession.phone)return; try{ localStorage.setItem(cacheKey(),JSON.stringify({messages:chatMessages,notifications,approvedCourses})); }catch(e){} }
+function loadChatCache(){ if(!studentSession||!studentSession.phone)return; const c=safeJson(cacheKey(),null); if(c){ chatMessages=c.messages||[]; notifications=c.notifications||[]; approvedCourses=c.approvedCourses||[]; } }
 
 function switchView(v){
-  ['home','courses','join','chat','saved','account','detail','enroll'].forEach(k=>{const el=document.getElementById('view-'+k);if(el)el.classList.toggle('active',k===v)});
-  ['home','courses','join','chat','saved'].forEach(k=>{const b=document.getElementById('nb-'+k);if(b)b.classList.toggle('active',k===v||((v==='detail'||v==='enroll')&&k==='courses'))});
-  if(v==='saved')renderSaved();
-  if(v==='join'){loadChatCache();renderApprovedCourses();syncStudentPortal(false);}
-  if(v==='chat'){loadChatCache();renderChatAndNotis();syncStudentPortal(false);startPolling();}else stopPolling();
-  updateAccountUI();
+  ['home','courses','join','chat','account','detail','enroll'].forEach(k=>{ const el=document.getElementById('view-'+k); if(el) el.classList.toggle('active',k===v); });
+  ['home','courses','join','chat'].forEach(k=>{ const b=document.getElementById('nb-'+k); if(b) b.classList.toggle('active',k===v||((v==='detail'||v==='enroll')&&k==='courses')); });
+  if(v==='join'){ loadChatCache(); renderApprovedCourses(); syncStudentPortal(false); }
+  if(v==='chat'){ loadChatCache(); renderChat(); syncStudentPortal(false); startPolling(); } else stopPolling();
+  if(v==='account'){ updateAccountUI(); renderProfileHistory(); }
+  window.scrollTo({top:0,behavior:'smooth'});
 }
-function startPolling(){stopPolling();pollTimer=setInterval(()=>syncStudentPortal(false),4000);}
-function stopPolling(){if(pollTimer){clearInterval(pollTimer);pollTimer=null;}}
+function startPolling(){ stopPolling(); pollTimer=setInterval(()=>syncStudentPortal(false),4000); }
+function stopPolling(){ if(pollTimer){ clearInterval(pollTimer); pollTimer=null; } }
+
+function setLevelFilter(lvl){
+  activeLevel=lvl;
+  document.querySelectorAll('#levelChips .chip').forEach(ch=>ch.classList.toggle('active',ch.getAttribute('data-lvl')===lvl));
+  renderCatalog();
+}
+function syncSearch(val){ document.getElementById('searchInput').value=val; document.getElementById('searchInputAll').value=val; renderCatalog(); }
 
 function updateAccountUI(){
-  const sub=document.getElementById('studentSub'),card=document.getElementById('loggedInCard'),forms=document.getElementById('authForms');
-  if(studentSession&&studentSession.phone){sub.textContent=`${studentSession.name||'Student'} • ${studentSession.phone}`;card.style.display='block';forms.style.display='none';document.getElementById('accInfoText').textContent=`✅ ${studentSession.name||'Student'} (${studentSession.phone})`;document.getElementById('forcePinBox').style.display=studentSession.mustChangePin?'block':'none';}
-  else{sub.textContent='Guest • Account Login required';card.style.display='none';forms.style.display='block';}
+  const sub=document.getElementById('studentSub'), card=document.getElementById('loggedInCard'), forms=document.getElementById('authForms');
+  if(studentSession&&studentSession.phone){
+    sub.textContent=`${studentSession.name||'Student'} • ${studentSession.phone}`;
+    card.style.display='block'; forms.style.display='none';
+    document.getElementById('accInfoName').textContent=studentSession.name||'Student';
+    document.getElementById('accInfoPhone').textContent=studentSession.phone;
+    document.getElementById('forcePinWarn').style.display=studentSession.mustChangePin?'block':'none';
+  } else {
+    sub.textContent='Guest • Account Login required';
+    card.style.display='none'; forms.style.display='block';
+  }
 }
-function setAccMode(m){accMode=m;document.getElementById('tabAccLogin').classList.toggle('active',m==='login');document.getElementById('tabAccReg').classList.toggle('active',m==='register');document.getElementById('regNameField').style.display=m==='register'?'block':'none';document.getElementById('accSubmitBtn').textContent=m==='register'?'Account ဖွင့်မည်':'Login ဝင်မည်'}
+function setAccMode(m){
+  accMode=m;
+  document.getElementById('tabAccLogin').classList.toggle('active',m==='login');
+  document.getElementById('tabAccReg').classList.toggle('active',m==='register');
+  document.getElementById('regNameField').style.display=m==='register'?'block':'none';
+  document.getElementById('accSubmitBtn').textContent=m==='register'?'Account ဖွင့်မည်':'Login ဝင်မည်';
+}
 async function submitStudentAuth(){
-  const phone=document.getElementById('accPhone').value.trim(),pin=document.getElementById('accPin').value.trim(),name=document.getElementById('accName').value.trim(),st=document.getElementById('accStatus');
-  if(!phone||pin.length<4){st.style.color='#e11d48';st.textContent='ဖုန်းနံပါတ် နှင့် PIN ဖြည့်ပါ';return;}
-  try{const res=await fetch(COURSE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:accMode==='register'?'registerStudent':'loginStudent',phone,pin,name})});const j=await res.json();if(!j.ok)throw new Error(j.error);studentSession=j.student;localStorage.setItem('qod_student_session',JSON.stringify(studentSession));updateAccountUI();loadChatCache();renderChatAndNotis();renderApprovedCourses();await syncStudentPortal(true);toast('✅ Logged in');}
-  catch(e){st.style.color='#e11d48';st.textContent='❌ '+e.message;}
+  const phone=document.getElementById('accPhone').value.trim(), pin=document.getElementById('accPin').value.trim(), name=document.getElementById('accName').value.trim();
+  if(!phone||pin.length<4){ setStatusBox('accStatus','ဖုန်းနံပါတ် နှင့် PIN ဖြည့်ပါ','err'); return; }
+  const res=await fetch(COURSE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:accMode==='register'?'registerStudent':'loginStudent',phone,pin,name})});
+  const j=await res.json();
+  if(!j.ok){ setStatusBox('accStatus','❌ '+(j.error||'Auth failed'),'err'); return; }
+  studentSession=j.student; localStorage.setItem('qod_student_session',JSON.stringify(studentSession));
+  setStatusBox('accStatus','',''); updateAccountUI(); loadChatCache(); renderChat(); renderApprovedCourses(); await syncStudentPortal(false); renderProfileHistory(); toast('✅ Logged in');
 }
-async function changeStudentPin(){const newPin=document.getElementById('newPinInput').value.trim();const res=await fetch(COURSE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'changeStudentPin',phone:studentSession.phone,newPin})});const j=await res.json();if(!j.ok)return toast('❌ '+j.error);studentSession.mustChangePin=false;localStorage.setItem('qod_student_session',JSON.stringify(studentSession));updateAccountUI();toast('✅ PIN ချိန်းပြီးပါပြီ');}
-function logoutStudent(){stopPolling();studentSession=null;localStorage.removeItem('qod_student_session');notifications=[];chatMessages=[];approvedCourses=[];renderChatAndNotis();renderApprovedCourses();updateAccountUI();}
+async function changeStudentPin(){
+  const newPin=document.getElementById('newPinInput').value.trim();
+  if(!/^\d{4,6}$/.test(newPin)||newPin==='000000'){ toast('000000 မဟုတ်သော 4-digit PIN ထည့်ပါ'); return; }
+  const res=await fetch(COURSE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'changeStudentPin',phone:studentSession.phone,newPin})});
+  const j=await res.json(); if(!j.ok) return toast('❌ '+j.error);
+  studentSession.mustChangePin=false; localStorage.setItem('qod_student_session',JSON.stringify(studentSession));
+  document.getElementById('newPinInput').value=''; updateAccountUI(); toast('✅ Passcode ပြောင်းပြီးပါပြီ');
+}
+function logoutStudent(){
+  stopPolling(); studentSession=null; localStorage.removeItem('qod_student_session');
+  notifications=[]; chatMessages=[]; approvedCourses=[]; renderNotiBadge(); renderChat(); renderApprovedCourses(); updateAccountUI();
+}
 
 async function syncStudentPortal(showToast){
-  if(!studentSession||!studentSession.phone||isSyncing)return;
+  if(!studentSession||!studentSession.phone||isSyncing) return;
   isSyncing=true;
   try{
     const res=await fetch(COURSE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'getStudentPortalState',phone:studentSession.phone})});
     const j=await res.json();
     if(j&&j.ok){
-      notifications=j.notifications||[];chatMessages=j.messages||[];approvedCourses=j.approvedCourses||[];
-      saveChatCache();renderChatAndNotis();renderApprovedCourses();
-      if(showToast)toast('Synced ✓');
+      notifications=j.notifications||[]; chatMessages=j.messages||[]; approvedCourses=j.approvedCourses||[];
+      saveChatCache(); renderNotiBadge(); renderChat(); renderApprovedCourses(); renderProfileHistory();
+      if(showToast) toast('Synced ✓');
     }
-  }catch(e){}finally{isSyncing=false;}
+  }catch(e){} finally { isSyncing=false; }
 }
-function renderApprovedCourses(){
-  const box=document.getElementById('autoApprovedCourses'),lb=document.getElementById('approvedLessonsBox');
-  if(!studentSession||!studentSession.phone){box.innerHTML='<div class="noti-item">အကောင့်ဝင်လိုက်ပါက Approve ဖြစ်ထားပြီးသား သင်တန်းများ Auto ပေါ်ပါမည်။</div>';lb.innerHTML='';return;}
-  if(!approvedCourses.length){box.innerHTML='<div class="noti-item">Approve ဖြစ်ထားသော သင်တန်း မရှိသေးပါ။</div>';lb.innerHTML='';return;}
-  box.innerHTML=approvedCourses.map((c,i)=>`<button class="btn ok" style="width:100%;justify-content:space-between;margin-bottom:8px" onclick="openApprovedCourse(${i})"><span>✅ ${esc(c.courseTab)}</span><span>▶ ကြည့်ရန် (${(c.lessons||[]).length})</span></button>`).join('');
+function renderNotiBadge(){
+  const unread=notifications.filter(n=>!n.isRead).length;
+  const b=document.getElementById('notiBadge');
+  b.textContent=unread; b.classList.toggle('show',unread>0);
 }
-function openApprovedCourse(idx){
-  const c=approvedCourses[idx];if(!c)return;
-  document.getElementById('approvedLessonsBox').innerHTML=`<h4 style="margin-bottom:8px">${esc(c.courseTab)}</h4>`+(c.lessons||[]).map(l=>`<div class="lesson-card"><b>${esc(l.name)}</b><p style="font-size:12px;color:var(--mut);margin:4px 0 8px">${esc(l.text||'')}</p>${l.youtubeLink?`<button class="btn pri" onclick="playVideo('${esc(l.youtubeLink)}','${esc(l.name)}')">▶ Watch Video</button>`:''}</div>`).join('');
+function openNotiModal(){
+  const box=document.getElementById('notiModalList');
+  box.innerHTML=notifications.length?notifications.map(n=>`<div class="hist-item"><b>${esc(n.title||'Notification')}</b><div style="color:var(--mut);margin-top:2px">${esc(n.body||'')}</div><div style="font-size:10.5px;color:var(--mut);margin-top:3px">${esc(n.time||'')}</div></div>`).join(''):'<p style="color:var(--mut);text-align:center;padding:16px 0;font-size:13px">Notification မရှိသေးပါ</p>';
+  document.getElementById('notiModal').classList.add('open');
 }
-function renderChatAndNotis(){
-  const unread=notifications.filter(n=>!n.isRead).length,badge=document.getElementById('chatBadge');
-  badge.textContent=unread;badge.classList.toggle('show',unread>0);
-  document.getElementById('notiList').innerHTML=notifications.slice(0,3).map(n=>`<div class="noti-item"><b>${esc(n.title)}</b>: ${esc(n.body)}</div>`).join('');
+async function markNotisRead(){
+  if(!studentSession) return;
+  notifications.forEach(n=>n.isRead=true); saveChatCache(); renderNotiBadge();
+  await fetch(COURSE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'markNotificationsRead',phone:studentSession.phone})});
+  toast('Marked as read ✓');
+}
+function renderChat(){
   const box=document.getElementById('studentChatBox');
-  box.innerHTML=chatMessages.length?chatMessages.map(m=>`<div class="msg ${m.sender==='admin'?'admin':'student'}"><div>${esc(m.message)}</div><div class="msg-meta"><span>${esc(m.time||'')}</span><span>${m.pending?'⏳':'✓'}</span></div></div>`).join(''):'<div style="text-align:center;color:var(--mut);font-size:12px">ဆရာမထံ စာပို့နိုင်ပါသည်</div>';
+  box.innerHTML=chatMessages.length?chatMessages.map(m=>`<div class="msg ${m.sender==='admin'?'admin':'student'}"><div>${esc(m.message)}</div><div class="msg-meta"><span>${esc(m.time||'')}</span><span>${m.pending?'⏳':'✓'}</span></div></div>`).join(''):'<div style="text-align:center;color:var(--mut);font-size:12.5px;margin:auto">ဆရာမထံ စာပို့နိုင်ပါသည်</div>';
   box.scrollTop=box.scrollHeight;
 }
-async function sendStudentChat(){
-  if(!studentSession||!studentSession.phone)return switchView('account');
-  const inp=document.getElementById('studentChatInput'),msg=inp.value.trim();if(!msg)return;
-  const tempMsg={time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),sender:'student',message:msg,pending:true};
-  chatMessages.push(tempMsg);saveChatCache();renderChatAndNotis();inp.value='';
-  try{const res=await fetch(COURSE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'sendMessage',phone:studentSession.phone,sender:'student',message:msg})});const j=await res.json();if(j&&j.ok){tempMsg.pending=false;saveChatCache();renderChatAndNotis();setTimeout(()=>syncStudentPortal(false),600);}}catch(e){toast('Network slow — cached');}
+async function sendStudentChat(btn){
+  if(!studentSession||!studentSession.phone) return switchView('account');
+  const inp=document.getElementById('studentChatInput'), msg=inp.value.trim(); if(!msg) return;
+  await withLoading(btn, async()=>{
+    const temp={time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),sender:'student',message:msg,pending:true};
+    chatMessages.push(temp); saveChatCache(); renderChat(); inp.value='';
+    const res=await fetch(COURSE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'sendMessage',phone:studentSession.phone,sender:'student',message:msg})});
+    const j=await res.json();
+    if(j&&j.ok){ temp.pending=false; saveChatCache(); renderChat(); setTimeout(()=>syncStudentPortal(false),600); }
+  });
 }
-async function markNotisRead(){if(!studentSession)return;notifications.forEach(n=>n.isRead=true);saveChatCache();renderChatAndNotis();await fetch(COURSE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'markNotificationsRead',phone:studentSession.phone})});}
+
+function renderApprovedCourses(){
+  const box=document.getElementById('autoApprovedCourses'), lb=document.getElementById('approvedLessonsBox');
+  if(!studentSession||!studentSession.phone){ box.innerHTML='<div class="hist-item">အကောင့်ဝင်လိုက်ပါက Approve ဖြစ်ထားပြီးသား သင်တန်းများ Auto ပေါ်ပါမည်။</div>'; lb.innerHTML=''; return; }
+  if(!approvedCourses.length){ box.innerHTML='<div class="hist-item">Approve ဖြစ်ထားသော သင်တန်း မရှိသေးပါ။</div>'; lb.innerHTML=''; return; }
+  box.innerHTML=approvedCourses.map((c,i)=>`<button class="btn ok full" style="justify-content:space-between;margin-bottom:8px" onclick="openApprovedCourse(${i})"><span>✅ ${esc(c.courseTab)}</span><span>▶ ကြည့်ရန် (${(c.lessons||[]).length})</span></button>`).join('');
+}
+function openApprovedCourse(idx){
+  const c=approvedCourses[idx]; if(!c) return;
+  document.getElementById('approvedLessonsBox').innerHTML=`<h4 style="margin-bottom:8px">${esc(c.courseTab)}</h4>`+(c.lessons||[]).map(l=>`<div class="lesson-card"><b>${esc(l.name)}</b><p>${esc(l.text||'')}</p>${l.youtubeLink?`<button class="btn pri sm" style="margin-top:8px" onclick="playVideo('${esc(l.youtubeLink)}','${esc(l.name)}')">▶ Watch Video</button>`:''}</div>`).join('');
+}
+
+function renderProfileHistory(){
+  const box=document.getElementById('profileHistoryList');
+  if(!studentSession||!studentSession.phone){ box.innerHTML=''; return; }
+  const p=normPhone(studentSession.phone);
+  const rows=(allEnrollHistory||[]).filter(e=>normPhone(e.phone)===p);
+  if(!rows.length){
+    box.innerHTML=approvedCourses.length?approvedCourses.map(c=>`<div class="hist-item"><div style="display:flex;justify-content:space-between"><b>${esc(c.courseName||c.courseTab)}</b><span class="pill ok">APPROVED</span></div><div style="color:var(--mut);margin-top:3px">${esc(c.approvedAt||'-')}</div></div>`).join(''):'<div class="hist-item" style="color:var(--mut)">ငွေလွှဲ / သင်တန်းမှတ်တမ်း မရှိသေးပါ</div>';
+    return;
+  }
+  box.innerHTML=rows.map(e=>{
+    const cls=e.status==='APPROVED'?'ok':(e.status==='REJECTED'?'err':'wait');
+    return `<div class="hist-item"><div style="display:flex;justify-content:space-between;gap:6px"><b>${esc(e.courseName)}</b><span class="pill ${cls}">${esc(e.status)}</span></div><div style="color:var(--mut);margin-top:3px">📅 ${esc(e.timestamp||'-')}${e.note?' • '+esc(e.note):''}</div></div>`;
+  }).join('');
+}
 
 async function loadPublic(){
-  try{const sep=COURSE_API.includes('?')?'&':'?';const res=await fetch(COURSE_API+sep+'mode=public&t='+Date.now(),{cache:'no-store'});pub=await res.json();}catch(e){}
-  document.getElementById('heroSlider').innerHTML=(pub.announcements||[]).map(a=>`<div class="hero-slide"><div><h2>${esc(a.title)}</h2><p>${esc(a.subtitle)}</p><button class="h-btn" onclick="switchView('courses')">${esc(a.ctaText||'Explore')}</button></div><img class="h-img" src="${esc(driveUrl(a.image))}" onerror="this.style.display='none'"/></div>`).join('');
+  try{
+    const sep=COURSE_API.includes('?')?'&':'?';
+    const res=await fetch(COURSE_API+sep+'mode=public&t='+Date.now(),{cache:'no-store'});
+    const j=await res.json();
+    if(j&&j.ok) pub=j;
+  }catch(e){}
+  try{
+    const sep=COURSE_API.includes('?')?'&':'?';
+    const r2=await fetch(COURSE_API+sep+'mode=badges&t='+Date.now(),{cache:'no-store'});
+    const b=await r2.json();
+    if(b&&b.ok&&Array.isArray(b.enrollRequests)) allEnrollHistory=b.enrollRequests;
+  }catch(e){}
+  const anns=(pub.announcements&&pub.announcements.length)?pub.announcements:[{title:'Learn Crafts Anytime!',subtitle:'Online handmade workshops by QOD',image:'',ctaText:'Explore Courses'}];
+  document.getElementById('heroSlider').innerHTML=anns.map(a=>`<div class="hero-slide"><div class="h-txt"><h2>${esc(a.title)}</h2><p>${esc(a.subtitle)}</p><button class="h-btn" onclick="switchView('courses')">${esc(a.ctaText||'Explore')}</button></div>${a.image?`<img class="h-img" src="${esc(driveUrl(a.image))}" onerror="this.style.display='none'"/>`:''}</div>`).join('');
   document.getElementById('joinCourseSel').innerHTML=(pub.tabs||[]).map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');
-  renderCatalog();renderSaved();updateAccountUI();
-  if(studentSession){loadChatCache();renderChatAndNotis();renderApprovedCourses();syncStudentPortal(false);}
+  renderCatalog(); updateAccountUI();
+  if(studentSession){ loadChatCache(); renderNotiBadge(); renderChat(); renderApprovedCourses(); renderProfileHistory(); syncStudentPortal(false); }
 }
-function cardHtml(c,idx){const img=driveUrl(c.image)||'https://via.placeholder.com/300',s=favorites.includes(c.name);return`<div class="c-card" onclick="openDetail(${idx})"><button class="c-fav" onclick="toggleFav('${esc(c.name)}',event)">${s?'♥':'♡'}</button><img class="c-img" src="${esc(img)}"/><div class="c-body"><div class="c-name">${esc(c.name)}</div><div class="c-price">${esc(formatPrice(c.price))}</div></div></div>`}
-function renderCatalog(){const q=(document.getElementById('searchInput').value||'').trim().toLowerCase(),list=(pub.catalog||[]).map((c,i)=>({c,i})).filter(({c})=>!q||String(c.name||'').toLowerCase().includes(q));document.getElementById('homeGrid').innerHTML=list.slice(0,6).map(({c,i})=>cardHtml(c,i)).join('');document.getElementById('allGrid').innerHTML=list.map(({c,i})=>cardHtml(c,i)).join('');}
-function renderSaved(){document.getElementById('savedGrid').innerHTML=(pub.catalog||[]).map((c,i)=>({c,i})).filter(({c})=>favorites.includes(c.name)).map(({c,i})=>cardHtml(c,i)).join('');}
-function toggleFav(name,e){if(e)e.stopPropagation();const i=favorites.indexOf(name);if(i>=0)favorites.splice(i,1);else favorites.push(name);localStorage.setItem('qod_saved_courses',JSON.stringify(favorites));renderCatalog();renderSaved();}
-function openDetail(i){activeDetail=(pub.catalog||[])[i];if(!activeDetail)return;document.getElementById('detImg').src=driveUrl(activeDetail.image);document.getElementById('detName').textContent=activeDetail.name;document.getElementById('detPrice').textContent=formatPrice(activeDetail.price);document.getElementById('detDesc').textContent=activeDetail.description||'';switchView('detail');}
-function openEnrollForm(){if(!studentSession||!studentSession.phone){switchView('account');return toast('အရင် အကောင့်ဝင်ပါ');}document.getElementById('enCourse').value=activeDetail.name;document.getElementById('enName').value=studentSession.name||'';document.getElementById('enPhone').value=studentSession.phone||'';slip64='';document.getElementById('enSlipPrev').innerHTML='';switchView('enroll');}
-function handleEnrollSlip(inp){const f=inp.files&&inp.files[0];slip64='';if(!f)return;const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');let w=img.width,h=img.height,max=640;if(w>h&&w>max){h=Math.round(h*max/w);w=max}else if(h>max){w=Math.round(w*max/h);h=max}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);const du=c.toDataURL('image/jpeg',0.6);slip64=du.split(',')[1]||'';document.getElementById('enSlipPrev').innerHTML=`<img class="slip-prev-img" src="${du}"/>`;};img.src=e.target.result;};r.readAsDataURL(f);}
-async function submitEnroll(){const name=document.getElementById('enName').value.trim(),phone=document.getElementById('enPhone').value.trim(),courseName=document.getElementById('enCourse').value.trim(),note=document.getElementById('enNote').value.trim(),st=document.getElementById('enStatus');if(!name||!phone||!slip64){st.style.color='#e11d48';st.textContent='အမည်၊ ဖုန်း နှင့် Slip ဖြည့်ပါ';return;}const res=await fetch(COURSE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'submitEnrollRequest',name,phone,courseName,note,slipBase64:slip64,slipMime:'image/jpeg'})});const j=await res.json();st.style.color=j.slipUploadOk===false?'#b45309':'#1f9d57';st.textContent=(j.slipUploadOk===false?'⚠️ ':'✅ ')+j.message;}
-async function verifyAndJoin(){if(!studentSession)return switchView('account');const courseTab=document.getElementById('joinCourseSel').value,confirmationNumber=document.getElementById('joinConfInput').value.trim();const res=await fetch(COURSE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'verifyAndJoinCourse',courseTab,confirmationNumber})});const j=await res.json();if(!j.ok)return toast('❌ '+j.error);document.getElementById('lessonsResult').innerHTML=(j.lessons||[]).map(l=>`<div class="lesson-card"><b>${esc(l.name)}</b><p>${esc(l.text||'')}</p>${l.youtubeLink?`<button class="btn pri" onclick="playVideo('${esc(l.youtubeLink)}','${esc(l.name)}')">▶ Watch</button>`:''}</div>`).join('');}
-function playVideo(url,name){const m1=url.match(/[?&]v=([^&#]+)/),m2=url.match(/youtu\.be\/([^&#?]+)/);let emb=url;if(m1)emb='https://www.youtube.com/embed/'+m1[1]+'?autoplay=1&rel=0';else if(m2)emb='https://www.youtube.com/embed/'+m2[1]+'?autoplay=1&rel=0';else if(url.includes('drive.google.com/')){const d=url.match(/[-\w]{25,}/);if(d)emb='https://drive.google.com/file/d/'+d[0]+'/preview'}document.getElementById('modalTitle').textContent=name;document.getElementById('modalBody').innerHTML=`<iframe src="${esc(emb)}" allow="autoplay" allowfullscreen></iframe>`;document.getElementById('videoModal').classList.add('open');}
-function closeVideoModal(){document.getElementById('videoModal').classList.remove('open');document.getElementById('modalBody').innerHTML=''}
+
+function hCardHtml(c, idx){
+  const img=driveUrl(c.image)||'https://via.placeholder.com/200?text=Course';
+  const lvl=getCourseLevel(c);
+  const lvlLabel=lvl==='advance'?'Advance':'Beginner';
+  const priceTxt=formatPrice(c.price);
+  return `<div class="h-card">
+    <div class="h-card-top">
+      <img class="h-card-img" src="${esc(img)}" onclick="openDetail(${idx})" alt=""/>
+      <div class="h-card-info">
+        <div class="h-card-title" onclick="openDetail(${idx})">${esc(c.name)}</div>
+        <div class="h-card-desc">${esc(c.description||'')}</div>
+        <div class="h-card-meta">
+          <span class="mini-tag lvl">${lvlLabel}</span>
+          <span class="mini-tag">🎥 Details</span>
+        </div>
+      </div>
+    </div>
+    <div class="h-card-actions">
+      ${c.tiktok?`<a class="btn soft sm" href="${esc(c.tiktok)}" target="_blank" rel="noopener">🎵 TikTok</a>`:''}
+      <button class="btn gray sm" onclick="shareCourseByIdx(${idx})">🔗 Share</button>
+      <button class="btn pri sm" style="margin-left:auto" onclick="openEnrollByIdx(${idx})">${esc(priceTxt)} • အပ်မည်</button>
+    </div>
+  </div>`;
+}
+
+function renderCatalog(){
+  const q=(document.getElementById('searchInput').value||'').trim().toLowerCase();
+  const catalog=pub.catalog||[];
+  const list=catalog.map((c,i)=>({c,i})).filter(({c})=>{
+    const okLvl = activeLevel==='all' || getCourseLevel(c)===activeLevel;
+    const okQ = !q || String(c.name||'').toLowerCase().includes(q) || String(c.description||'').toLowerCase().includes(q);
+    return okLvl && okQ;
+  });
+  document.getElementById('homeCourseCount').textContent = (pub.tabs||[]).length + ' Courses';
+  document.getElementById('allCourseCount').textContent = list.length + ' Courses';
+  document.getElementById('homeList').innerHTML = list.map(({c,i})=>hCardHtml(c,i)).join('') || '<p style="text-align:center;color:var(--mut);padding:20px 0">သင်တန်း မတွေ့ပါ</p>';
+  document.getElementById('allList').innerHTML = list.map(({c,i})=>hCardHtml(c,i)).join('') || '<p style="text-align:center;color:var(--mut);padding:20px 0">သင်တန်း မတွေ့ပါ</p>';
+}
+
+function shareCourseByIdx(idx){ shareCourse((pub.catalog||[])[idx]); }
+function shareCourse(c){
+  if(!c) return;
+  const url = `${location.origin}${location.pathname}?course=${encodeURIComponent(c.name||'')}`;
+  if(navigator.share){ navigator.share({title:c.name,text:c.name+' — '+formatPrice(c.price),url}).catch(()=>{}); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(()=>toast('🔗 Link Copied!')).catch(()=>toast('Copy failed')); }
+  else toast(url);
+}
+
+function openDetail(i){
+  activeDetail=(pub.catalog||[])[i]; if(!activeDetail) return;
+  document.getElementById('detImg').src=driveUrl(activeDetail.image)||'https://via.placeholder.com/400?text=Course';
+  document.getElementById('detName').textContent=activeDetail.name||'';
+  document.getElementById('detPrice').textContent=formatPrice(activeDetail.price);
+  document.getElementById('detDesc').textContent=activeDetail.description||'';
+  const tt=document.getElementById('detTiktokBtn');
+  if(activeDetail.tiktok){ tt.href=activeDetail.tiktok; tt.style.display='inline-flex'; } else tt.style.display='none';
+
+  // Lesson preview from approvedCourses or description
+  const tab=matchCourseTab(activeDetail.name);
+  const matchedApp=(approvedCourses||[]).find(a=>a.courseTab===tab);
+  const lessons=(matchedApp&&matchedApp.lessons)||[];
+  document.getElementById('detStats').innerHTML=`<span class="stat-chip">🎥 ${lessons.length?lessons.length+' Videos':'Video Lessons'}</span><span class="stat-chip">⭐ ${getCourseLevel(activeDetail)==='advance'?'Advance':'Beginner'}</span><span class="stat-chip">♾️ Lifetime Access</span>`;
+  document.getElementById('detLessonsPreview').innerHTML=lessons.length
+    ? lessons.map(l=>`<div class="lesson-card"><b>${esc(l.name||'Lesson')}</b><p>${esc(l.text||'')}</p></div>`).join('')
+    : '<div class="lesson-card"><p>သင်တန်းအပ်နှံပြီးပါက Lessons ဗီဒီယိုများကို ဤနေရာနှင့် Lessons tab တွင် တိုက်ရိုက် ကြည့်ရှုနိုင်ပါမည်။</p></div>';
+  switchView('detail');
+}
+
+function openEnrollByIdx(idx){ activeDetail=(pub.catalog||[])[idx]; if(activeDetail) openEnrollForm(); }
+function openEnrollForm(){
+  if(!studentSession||!studentSession.phone){ switchView('account'); toast('အရင် အကောင့်ဝင်ပါ'); return; }
+  document.getElementById('enPayAmount').textContent=formatPrice(activeDetail.price);
+  document.getElementById('enCourse').value=activeDetail.name||'';
+  document.getElementById('enName').value=studentSession.name||'';
+  document.getElementById('enPhone').value=studentSession.phone||'';
+  document.getElementById('enNote').value='';
+  slip64=''; document.getElementById('enSlip').value=''; document.getElementById('enSlipPrev').innerHTML='';
+  setStatusBox('enStatus','','');
+  switchView('enroll');
+}
+function copyPayPhone(){
+  if(navigator.clipboard) navigator.clipboard.writeText(PAY_PHONE).then(()=>toast('📋 '+PAY_PHONE+' Copied!'));
+  else toast(PAY_PHONE);
+}
+function handleEnrollSlip(inp){
+  const f=inp.files&&inp.files[0]; slip64=''; document.getElementById('enSlipPrev').innerHTML=''; if(!f) return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const c=document.createElement('canvas'); let w=img.width,h=img.height,max=640;
+      if(w>h&&w>max){h=Math.round(h*max/w);w=max}else if(h>max){w=Math.round(w*max/h);h=max}
+      c.width=w; c.height=h; c.getContext('2d').drawImage(img,0,0,w,h);
+      const du=c.toDataURL('image/jpeg',0.6); slip64=du.split(',')[1]||'';
+      document.getElementById('enSlipPrev').innerHTML=`<img class="slip-prev-img" src="${du}" alt="Slip"/>`;
+    };
+    img.src=e.target.result;
+  };
+  r.readAsDataURL(f);
+}
+async function submitEnroll(){
+  const name=document.getElementById('enName').value.trim(), phone=document.getElementById('enPhone').value.trim(),
+        courseName=document.getElementById('enCourse').value.trim(), note=document.getElementById('enNote').value.trim();
+  if(!name||!phone||!slip64){ setStatusBox('enStatus','❌ အမည်၊ ဖုန်းနံပါတ် နှင့် Slip ပုံ ပြည့်စုံစွာ ဖြည့်ပါ','err'); return; }
+  try{
+    const res=await fetch(COURSE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'submitEnrollRequest',name,phone,courseName,note,slipBase64:slip64,slipMime:'image/jpeg'})});
+    const j=await res.json();
+    if(j&&j.ok&&j.slipUploadOk!==false){
+      setStatusBox('enStatus','✅ Slip ပို့ခြင်း အောင်မြင်ပါသည်။ ဆရာမ စစ်ဆေးပြီး Approve ပေးပါမည်။','ok');
+      slip64=''; document.getElementById('enSlip').value=''; document.getElementById('enSlipPrev').innerHTML='';
+    } else {
+      setStatusBox('enStatus','⚠️ Slip ပို့ခြင်း မအောင်မြင်ပါ။ နောက်တစ်ကြိမ် ထပ်လုပ်ဆောင်ပါ။','err');
+    }
+  }catch(e){
+    setStatusBox('enStatus','❌ ချိတ်ဆက်မှု အခက်အခဲရှိနေပါသည်။ နောက်တစ်ကြိမ် ထပ်လုပ်ဆောင်ပါ။','err');
+  }
+}
+
+async function verifyAndJoin(){
+  if(!studentSession) return switchView('account');
+  const courseTab=document.getElementById('joinCourseSel').value, confirmationNumber=document.getElementById('joinConfInput').value.trim();
+  if(!confirmationNumber){ setStatusBox('joinStatus','Confirmation Number ထည့်ပါ','err'); return; }
+  const res=await fetch(COURSE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'verifyAndJoinCourse',courseTab,confirmationNumber})});
+  const j=await res.json();
+  if(!j.ok){ setStatusBox('joinStatus','❌ '+(j.error||'Denied'),'err'); return; }
+  setStatusBox('joinStatus','✅ Unlocked!','ok');
+  document.getElementById('lessonsResult').innerHTML=(j.lessons||[]).map(l=>`<div class="lesson-card"><b>${esc(l.name)}</b><p>${esc(l.text||'')}</p>${l.youtubeLink?`<button class="btn pri sm" style="margin-top:8px" onclick="playVideo('${esc(l.youtubeLink)}','${esc(l.name)}')">▶ Watch</button>`:''}</div>`).join('');
+}
+
+function playVideo(url,name){
+  const m1=url.match(/[?&]v=([^&#]+)/), m2=url.match(/youtu\.be\/([^&#?]+)/);
+  let emb=url;
+  if(m1) emb='https://www.youtube.com/embed/'+m1[1]+'?autoplay=1&rel=0';
+  else if(m2) emb='https://www.youtube.com/embed/'+m2[1]+'?autoplay=1&rel=0';
+  else if(url.includes('drive.google.com/')){ const d=url.match(/[-\w]{25,}/); if(d) emb='https://drive.google.com/file/d/'+d[0]+'/preview'; }
+  document.getElementById('modalTitle').textContent=name;
+  document.getElementById('modalBody').innerHTML=`<iframe src="${esc(emb)}" allow="autoplay" allowfullscreen></iframe>`;
+  document.getElementById('videoModal').classList.add('open');
+}
+function closeVideoModal(){ document.getElementById('videoModal').classList.remove('open'); document.getElementById('modalBody').innerHTML=''; }
+
 loadPublic();
 </script>
 </body>
