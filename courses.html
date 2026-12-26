@@ -7,11 +7,11 @@
   <style>
     :root{
       --pri:#f47ca5;--pri-d:#e05688;--pri-l:#ffe8f0;
-      --txt:#3d2b33;--mut:#8f727e;--line:#f2e4e9;--err:#d6336c;
+      --txt:#3d2b33;--mut:#8f727e;--line:#f2e4e9;--err:#d6336c;--ok:#1f9d57;
     }
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
     body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#fff8fb;color:var(--txt);padding:16px 14px 96px}
-    .wrap{max-width:1120px;margin:0 auto}
+    .wrap{max-width:1140px;margin:0 auto}
 
     /* Auth Gate */
     #authGate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at top right,#ffe2ec,#fff5f8 62%);z-index:99999}
@@ -30,21 +30,22 @@
     .sub{font-size:12px;color:var(--mut);font-weight:600}
     .err-banner{display:none;background:#ffe5ec;border:1.5px solid #ff9eb5;color:#9f1239;border-radius:16px;padding:12px 14px;margin-bottom:12px;font-size:12.5px;font-weight:800}
     .err-banner.show{display:block}
-    .btn{border:none;border-radius:14px;padding:8px 13px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+    .btn{border:none;border-radius:14px;padding:8px 13px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none}
     .btn.pri{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff}
     .btn.soft{background:var(--pri-l);color:var(--pri-d)}
+    .btn.ok{background:#e6f7ee;color:var(--ok)}
     .btn.err{background:#ffe5ec;color:var(--err)}
     .btn:disabled{opacity:.45;cursor:not-allowed}
 
-    .counts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
-    .count-card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;cursor:pointer;transition:transform .12s,border-color .15s}
+    .counts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+    .count-card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;cursor:pointer;transition:border-color .15s}
     .count-card.active{border-color:var(--pri-d);background:#fff3f7}
     .count-card .c-name{font-size:12px;font-weight:800;color:var(--txt);margin-bottom:4px}
-    .count-card .c-num{font-size:22px;font-weight:900;color:var(--pri-d)}
+    .count-card .c-num{font-size:21px;font-weight:900;color:var(--pri-d)}
     .count-card .c-meta{font-size:11px;color:var(--mut)}
 
     .main-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
-    .m-tab{border:1.5px solid var(--line);background:#fff;color:var(--txt);border-radius:16px;padding:9px 14px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+    .m-tab{border:1.5px solid var(--line);background:#fff;color:var(--txt);border-radius:16px;padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
     .m-tab.active{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border-color:transparent}
 
     .card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 4px 16px rgba(0,0,0,.04)}
@@ -54,9 +55,10 @@
     .c-add-btn{border:1.5px dashed var(--pri-d);background:#fff0f6;color:var(--pri-d);border-radius:14px;padding:7px 12px;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap}
     .c-add-btn:disabled{opacity:.45;cursor:not-allowed}
 
-    .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:14px}
+    .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:12px}
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:10px}
     .field label{display:block;font-size:12px;font-weight:800;color:var(--txt);margin-bottom:4px}
-    .field input,.field textarea{width:100%;padding:10px 12px;border:1.5px solid #ead8df;border-radius:12px;font-size:13.5px;outline:none;font-family:inherit}
+    .field input,.field textarea,.field select{width:100%;padding:9px 11px;border:1.5px solid #ead8df;border-radius:12px;font-size:13px;outline:none;font-family:inherit;background:#fff}
     .field input:focus,.field textarea:focus{border-color:var(--pri-d)}
     .link-row{display:flex;gap:6px;align-items:center}
     .link-row input{flex:1}
@@ -65,20 +67,23 @@
     .filter-pills{display:flex;gap:6px;flex-wrap:wrap}
     .f-pill{border:1px solid #ffd6e5;background:#fff;color:var(--pri-d);border-radius:12px;padding:6px 11px;font-size:11.5px;font-weight:800;cursor:pointer}
     .f-pill.active{background:var(--pri-d);color:#fff}
-    .search-in{padding:7px 12px;border:1.5px solid #ead8df;border-radius:12px;font-size:12.5px;min-width:220px;outline:none}
+    .search-in{padding:7px 12px;border:1.5px solid #ead8df;border-radius:12px;font-size:12.5px;min-width:210px;outline:none}
 
     .table-wrap{overflow-x:auto}
-    table{width:100%;border-collapse:collapse;font-size:12.5px}
-    th,td{padding:9px 8px;border-bottom:1px solid #f4e8ed;text-align:left;vertical-align:top}
+    table{width:100%;border-collapse:collapse;font-size:12px}
+    th,td{padding:9px 7px;border-bottom:1px solid #f4e8ed;text-align:left;vertical-align:top}
     th{color:var(--pri-d);font-weight:900;background:#fff8fb;position:sticky;top:0}
     .acts{display:flex;gap:5px;flex-wrap:wrap}
-    .pill{display:inline-block;background:var(--pri-l);color:var(--pri-d);font-size:11px;font-weight:800;padding:2px 8px;border-radius:10px;word-break:break-all}
+    .pill{display:inline-block;background:var(--pri-l);color:var(--pri-d);font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:10px;word-break:break-all}
     .pill.conf-only{background:#eef6ff;color:#1b5ea8}
+    .pill.ok{background:#e6f7ee;color:var(--ok)}
+    .pill.err{background:#ffe5ec;color:var(--err)}
+    .thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid #f0e4e9;background:#fff}
 
     .modal{display:none;position:fixed;inset:0;background:rgba(61,43,51,.4);z-index:999;align-items:center;justify-content:center;padding:16px}
     .modal.open{display:flex}
-    .modal-box{width:100%;max-width:440px;background:#fff;border-radius:22px;padding:18px;border:1.5px solid var(--line)}
-    .perm-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f5eef1;font-size:13px;font-weight:700}
+    .modal-box{width:100%;max-width:440px;max-height:90vh;overflow-y:auto;background:#fff;border-radius:22px;padding:18px;border:1.5px solid var(--line)}
+    .perm-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f5eef1;font-size:12.5px;font-weight:700}
     .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:#3d2b33;color:#fff;padding:10px 18px;border-radius:24px;font-size:12.5px;font-weight:800;opacity:0;transition:.25s;z-index:9999}
     .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
   </style>
@@ -88,7 +93,7 @@
 <div id="authGate">
   <div class="g-card">
     <div class="g-title">🔒 Course Management Login</div>
-    <div class="g-sub" id="gateSub">Username နဲ့ Passcode မှန်မှ ဝင်ရောက်နိုင်ပါမည်။</div>
+    <div class="g-sub">Username နဲ့ Passcode မှန်မှ ဝင်ရောက်နိုင်ပါမည်။</div>
     <input type="text" id="gateUser" class="g-in" placeholder="username" autocomplete="username" />
     <input type="password" id="gatePin" class="g-in g-pin" maxlength="6" inputmode="numeric" placeholder="••••••" autocomplete="current-password" />
     <button type="button" class="btn pri" id="gateLoginBtn" style="width:100%;justify-content:center;padding:12px" onclick="doGateLogin()">Login</button>
@@ -103,6 +108,7 @@
       <div class="sub" id="userBadge">Loading user... • Total Students: <b id="totalStudents">0</b></div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn soft" href="./course-student.html" target="_blank" rel="noopener">🎓 Student View ↗</a>
       <button class="btn soft" onclick="loadData()">🔄 Refresh</button>
       <button class="btn pri" id="openPermBtn" onclick="openPermModal()" style="display:none">⚙️ Role Settings</button>
     </div>
@@ -113,10 +119,14 @@
 
   <div class="main-tabs">
     <button class="m-tab active" id="mt-manage" onclick="switchMainTab('manage')">📚 Course Management</button>
+    <button class="m-tab" id="mt-catalog" onclick="switchMainTab('catalog')">🛍️ Course Catalog</button>
+    <button class="m-tab" id="mt-announce" onclick="switchMainTab('announce')">📣 Announcements</button>
+    <button class="m-tab" id="mt-enroll" onclick="switchMainTab('enroll')">🧾 Enroll Requests (<span id="enrollCnt">0</span>)</button>
     <button class="m-tab" id="mt-mgmtHist" onclick="switchMainTab('mgmtHist')">📝 Management History</button>
     <button class="m-tab" id="mt-joinHist" onclick="switchMainTab('joinHist')">🎓 Student Join History</button>
   </div>
 
+  <!-- 1. Course Management -->
   <div id="view-manage">
     <div class="card">
       <div class="course-tabs-row">
@@ -138,19 +148,10 @@
           <div style="font-weight:900;color:var(--pri-d);margin-bottom:8px" id="lessonFormTitle">🎬 သင်တန်း (Lesson) အသစ်တိုးရန်</div>
           <input type="hidden" id="editRowInput" />
           <div class="grid-2" style="gap:8px;margin-bottom:8px">
-            <div class="field">
-              <label>Confirmation Number (optional)</label>
-              <input id="lessonConfInput" placeholder="optional" />
-            </div>
-            <div class="field">
-              <label>Name (Title)</label>
-              <input id="lessonNameInput" placeholder="Lesson title" />
-            </div>
+            <div class="field"><label>Confirmation Number (optional)</label><input id="lessonConfInput" placeholder="optional" /></div>
+            <div class="field"><label>Name (Title)</label><input id="lessonNameInput" placeholder="Lesson title" /></div>
           </div>
-          <div class="field" style="margin-bottom:8px">
-            <label>Text (Description / Time)</label>
-            <input id="lessonTextInput" placeholder="ဥပမာ - 17:13 min" />
-          </div>
+          <div class="field" style="margin-bottom:8px"><label>Text (Description / Time)</label><input id="lessonTextInput" placeholder="ဥပမာ - 17:13 min" /></div>
           <div class="field">
             <label>Video Link (YouTube / Google Drive / OneDrive / Any Link)</label>
             <div class="link-row">
@@ -178,22 +179,86 @@
 
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>Row</th>
-              <th>Confirmation</th>
-              <th>Name</th>
-              <th>Text</th>
-              <th>Link</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Row</th><th>Confirmation</th><th>Name</th><th>Text</th><th>Link</th><th>Actions</th></tr></thead>
           <tbody id="lessonsBody"></tbody>
         </table>
       </div>
     </div>
   </div>
 
+  <!-- 2. Course Catalog (Online Course Direction) -->
+  <div id="view-catalog" style="display:none">
+    <div class="card">
+      <div style="font-weight:900;color:var(--pri-d);margin-bottom:10px" id="catFormTitle">🛍️ Course Catalog အသစ်ထည့်ရန် (Online Course Direction)</div>
+      <input type="hidden" id="catRowInput" />
+      <div class="grid-3">
+        <div class="field"><label>Name *</label><input id="catName" placeholder="Candle Online Course" /></div>
+        <div class="field"><label>Price</label><input id="catPrice" placeholder="50,000" /></div>
+        <div class="field"><label>TikTok Link</label><input id="catTiktok" placeholder="https://www.tiktok.com/..." /></div>
+      </div>
+      <div class="field" style="margin-bottom:8px"><label>Description</label><textarea id="catDesc" rows="2" placeholder="သင်တန်းအကြောင်း အသေးစိတ်..."></textarea></div>
+      <div class="grid-3">
+        <div class="field"><label>Image 1 URL</label><input id="catImg1" placeholder="https://..." /></div>
+        <div class="field"><label>Image 2 URL</label><input id="catImg2" placeholder="https://..." /></div>
+        <div class="field"><label>Image 3 URL</label><input id="catImg3" placeholder="https://..." /></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:14px">
+        <button class="btn pri" id="saveCatBtn" onclick="saveCatalog()">Catalog သိမ်းမည်</button>
+        <button class="btn soft" onclick="resetCatalogForm()">Clear</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Image</th><th>Name</th><th>Price</th><th>Description</th><th>TikTok</th><th>Actions</th></tr></thead>
+          <tbody id="catalogBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Announcements (Course_Announcements) -->
+  <div id="view-announce" style="display:none">
+    <div class="card">
+      <div style="font-weight:900;color:var(--pri-d);margin-bottom:10px" id="annFormTitle">📣 Student View Banner / ကြော်ငြာ အသစ်ထည့်ရန်</div>
+      <input type="hidden" id="annRowInput" />
+      <div class="grid-2">
+        <div class="field"><label>Title *</label><input id="annTitle" placeholder="Learn Anytime, Anywhere!" /></div>
+        <div class="field"><label>Subtitle</label><input id="annSub" placeholder="သင်တန်းကြော်ငြာ အတို..." /></div>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label>Image URL</label><input id="annImg" placeholder="https://..." /></div>
+        <div class="field"><label>Button Text</label><input id="annCtaText" placeholder="Explore Courses" /></div>
+        <div class="field"><label>Button Link (courses / join / URL)</label><input id="annCtaLink" placeholder="courses" /></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap">
+        <label style="font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px">
+          <input type="checkbox" id="annActive" checked /> Active (Student View မှာ ပြမည်)
+        </label>
+        <button class="btn pri" id="saveAnnBtn" onclick="saveAnnouncement()">Banner သိမ်းမည်</button>
+        <button class="btn soft" onclick="resetAnnForm()">Clear</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Image</th><th>Title</th><th>Subtitle</th><th>CTA</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="annBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Enroll Requests -->
+  <div id="view-enroll" style="display:none">
+    <div class="card">
+      <div style="font-weight:900;color:var(--pri-d);margin-bottom:10px">🧾 Student Enroll Requests (MMQR / Slip)</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Time</th><th>Name</th><th>Phone</th><th>Course</th><th>Note</th><th>Slip</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="enrollBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Management History -->
   <div id="view-mgmtHist" style="display:none">
     <div class="card">
       <div style="font-weight:900;color:var(--pri-d);margin-bottom:10px">📝 Management History (Myanmar Time 12-hr)</div>
@@ -206,6 +271,7 @@
     </div>
   </div>
 
+  <!-- 6. Student Join History -->
   <div id="view-joinHist" style="display:none">
     <div class="card">
       <div style="font-weight:900;color:var(--pri-d);margin-bottom:10px">🎓 Student Join History (Myanmar Time 12-hr)</div>
@@ -219,6 +285,7 @@
   </div>
 </div>
 
+<!-- Add Course Tab Modal -->
 <div class="modal" id="addTabModal">
   <div class="modal-box">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
@@ -233,6 +300,7 @@
   </div>
 </div>
 
+<!-- Role Settings Modal -->
 <div class="modal" id="permModal">
   <div class="modal-box">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
@@ -261,38 +329,32 @@ const PERM_LABELS = [
   ['editLesson', 'Title / Text / Link / Confirmation ပြင်ခွင့်'],
   ['deleteLesson', 'Row ဖျက်ခွင့်'],
   ['addStudent', 'Confirmation Number နဲ့ သင်တန်းသားတိုးခွင့်'],
+  ['editCatalog', 'Course Catalog (Online Course Direction) ပြင်ခွင့်'],
+  ['editAnnouncements', 'Student View Banner / ကြော်ငြာ ပြင်ခွင့်'],
   ['viewMgmtHistory', 'Management History ကြည့်ခွင့်'],
   ['viewJoinHistory', 'Student Join History ကြည့်ခွင့်'],
   ['manageSettings', 'Role Settings ပြင်ခွင့်']
 ];
 
 let state = {
-  tabs: [],
-  courses: {},
-  counts: {},
-  totalStudents: 0,
-  mgmtHistory: [],
-  joinHistory: [],
+  tabs: [], courses: {}, counts: {}, totalStudents: 0,
+  catalog: [], announcements: [], enrollRequests: [],
+  mgmtHistory: [], joinHistory: [],
   permissions: {
-    admin: { addCourseTab:false, uploadVideo:true, addLesson:true, editLesson:true, deleteLesson:false, addStudent:true, viewMgmtHistory:true, viewJoinHistory:true, manageSettings:false },
-    staff: { addCourseTab:false, uploadVideo:false, addLesson:false, editLesson:false, deleteLesson:false, addStudent:true, viewMgmtHistory:false, viewJoinHistory:false, manageSettings:false }
+    admin: { addCourseTab:false, uploadVideo:true, addLesson:true, editLesson:true, deleteLesson:false, addStudent:true, editCatalog:true, editAnnouncements:true, viewMgmtHistory:true, viewJoinHistory:true, manageSettings:false },
+    staff: { addCourseTab:false, uploadVideo:false, addLesson:false, editLesson:false, deleteLesson:false, addStudent:true, editCatalog:false, editAnnouncements:false, viewMgmtHistory:false, viewJoinHistory:false, manageSettings:false }
   }
 };
 
-let activeCourse = '';
-let rowFilter = 'all';
-let permRoleEdit = 'admin';
-let draftPerms = null;
-let currentUser = null;
-let currentToken = '';
+let activeCourse = '', rowFilter = 'all', permRoleEdit = 'admin', draftPerms = null;
+let currentUser = null, currentToken = '';
 
 function getStoredToken() {
   try { return String(sessionStorage.getItem('qod_token') || localStorage.getItem('qod_token') || '').trim(); }
   catch (e) { return ''; }
 }
 function saveStoredAuth(tk, u) {
-  currentToken = tk;
-  currentUser = u;
+  currentToken = tk; currentUser = u;
   try {
     sessionStorage.setItem('qod_token', tk); localStorage.setItem('qod_token', tk);
     sessionStorage.setItem('qod_user', JSON.stringify(u)); localStorage.setItem('qod_user', JSON.stringify(u));
@@ -300,15 +362,9 @@ function saveStoredAuth(tk, u) {
   } catch (e) {}
 }
 function clearStoredAuth() {
-  currentToken = '';
-  currentUser = null;
-  try {
-    ['qod_token', 'qod_user', 'qod_order_taking_auth'].forEach(k => {
-      sessionStorage.removeItem(k); localStorage.removeItem(k);
-    });
-  } catch (e) {}
+  currentToken = ''; currentUser = null;
+  try { ['qod_token','qod_user','qod_order_taking_auth'].forEach(k => { sessionStorage.removeItem(k); localStorage.removeItem(k); }); } catch (e) {}
 }
-
 function showGate(msg) {
   document.getElementById('courseApp').classList.remove('active');
   document.getElementById('authGate').style.display = 'flex';
@@ -325,115 +381,87 @@ async function doGateLogin() {
   const btn = document.getElementById('gateLoginBtn');
   const err = document.getElementById('gateErr');
   err.textContent = '';
-  if (!userName) { err.textContent = 'username ထည့်ပါ'; return; }
-  if (!pin) { err.textContent = 'passcode ထည့်ပါ'; return; }
+  if (!userName || !pin) { err.textContent = 'username နှင့် passcode ထည့်ပါ'; return; }
   btn.disabled = true; btn.textContent = '...';
   try {
-    const r = await fetch(AUTH_API, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'login', userName, pin }),
-      cache: 'no-store'
-    });
+    const r = await fetch(AUTH_API, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'login',userName,pin}), cache:'no-store' });
     const j = await r.json();
-    if (!j.ok || !j.user) {
-      err.textContent = '❌ ' + (j.error || 'username သို့မဟုတ် passcode မှားနေပါသည်');
-      return;
-    }
+    if (!j.ok || !j.user) { err.textContent = '❌ ' + (j.error || 'Login မအောင်မြင်ပါ'); return; }
     saveStoredAuth(j.token, j.user);
-    showApp();
-    await loadData();
-  } catch (e) {
-    err.textContent = '❌ Internet Error — ပြန်ကြိုးစားပါ';
-  } finally {
-    btn.disabled = false; btn.textContent = 'Login';
-  }
+    showApp(); await loadData();
+  } catch (e) { err.textContent = '❌ Internet Error'; }
+  finally { btn.disabled = false; btn.textContent = 'Login'; }
 }
 
 async function verifySession() {
   const tk = getStoredToken();
   if (!tk) { showGate('Login ဝင်ရန် လိုအပ်ပါသည်။'); return false; }
   try {
-    const r = await fetch(AUTH_API, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'getMe', token: tk }),
-      cache: 'no-store'
-    });
+    const r = await fetch(AUTH_API, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'getMe',token:tk}), cache:'no-store' });
     const j = await r.json();
-    if (!j.ok || !j.user) {
-      clearStoredAuth();
-      showGate('Session သက်တမ်းကုန်သွားပါပြီ။ ပြန်ဝင်ပါ။');
-      return false;
-    }
-    saveStoredAuth(tk, j.user);
-    showApp();
-    return true;
-  } catch (e) {
-    clearStoredAuth();
-    showGate('Auth စစ်ဆေးမှု မအောင်မြင်ပါ။');
-    return false;
-  }
+    if (!j.ok || !j.user) { clearStoredAuth(); showGate('Session သက်တမ်းကုန်သွားပါပြီ။ ပြန်ဝင်ပါ။'); return false; }
+    saveStoredAuth(tk, j.user); showApp(); return true;
+  } catch (e) { clearStoredAuth(); showGate('Auth စစ်ဆေးမှု မအောင်မြင်ပါ။'); return false; }
 }
 
 function roleLower() { return String((currentUser && currentUser.role) || 'staff').toLowerCase(); }
 function can(key) {
   const r = roleLower();
   if (r === 'owner') return true;
-  const rp = (state.permissions && state.permissions[r]) || {};
-  return rp[key] === true;
+  return !!((state.permissions && state.permissions[r]) && state.permissions[r][key]);
 }
-
 function setErr(msg) {
   const b = document.getElementById('errBanner');
   if (!msg) { b.textContent = ''; b.classList.remove('show'); return; }
-  b.textContent = '❌ ' + msg;
-  b.classList.add('show');
+  b.textContent = '❌ ' + msg; b.classList.add('show');
 }
 function toast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('show');
-  clearTimeout(t._tm);
-  t._tm = setTimeout(() => t.classList.remove('show'), 2200);
+  clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove('show'), 2200);
 }
-function esc(s) {
-  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function driveImg(u) {
+  u = String(u || '').trim();
+  if (!u) return '';
+  if (u.includes('drive.google.com/')) {
+    const m = u.match(/[-\w]{25,}/);
+    if (m) return 'https://lh3.googleusercontent.com/d/' + m[0];
+  }
+  return u;
 }
 
 async function loadData() {
   if (!currentUser) return;
-  const nm = currentUser.name || 'User';
   const rl = roleLower();
-  document.getElementById('userBadge').innerHTML =
-    `${esc(nm)} (<b>${esc(rl.toUpperCase())}</b>) • Total Students: <b id="totalStudents">${state.totalStudents}</b>`;
+  document.getElementById('userBadge').innerHTML = `${esc(currentUser.name || 'User')} (<b>${esc(rl.toUpperCase())}</b>) • Total Students: <b id="totalStudents">${state.totalStudents}</b>`;
   document.getElementById('openPermBtn').style.display = rl === 'owner' ? 'inline-flex' : 'none';
   document.getElementById('mt-mgmtHist').style.display = can('viewMgmtHistory') ? 'inline-flex' : 'none';
   document.getElementById('mt-joinHist').style.display = can('viewJoinHistory') ? 'inline-flex' : 'none';
 
   try {
     const sep = COURSE_API.includes('?') ? '&' : '?';
-    const res = await fetch(COURSE_API + sep + 't=' + Date.now(), { cache: 'no-store' });
-    const txt = await res.text();
-    let data = null;
-    try { data = JSON.parse(txt); } catch (e) { throw new Error('Invalid JSON from Apps Script'); }
-    if (!data || !data.ok) throw new Error((data && data.error) || 'Apps Script returned ok:false');
+    const res = await fetch(COURSE_API + sep + 't=' + Date.now(), { cache:'no-store' });
+    const data = JSON.parse(await res.text());
+    if (!data || !data.ok) throw new Error((data && data.error) || 'Load failed');
     setErr('');
     state = data;
     if (state.tabs && state.tabs.length && !state.tabs.includes(activeCourse)) activeCourse = state.tabs[0];
-  } catch (e) {
-    setErr(e.message || String(e));
-  }
+  } catch (e) { setErr(e.message || String(e)); }
   renderAll();
 }
 
 function renderAll() {
   document.getElementById('totalStudents').textContent = state.totalStudents || 0;
-  renderCounts(); renderCourseTabs(); renderLessonsTable(); renderHistories(); applyPermButtons();
+  document.getElementById('enrollCnt').textContent = (state.enrollRequests || []).filter(x => x.status === 'PENDING').length;
+  renderCounts(); renderCourseTabs(); renderLessonsTable();
+  renderCatalogTable(); renderAnnTable(); renderEnrollTable();
+  renderHistories(); applyPermButtons();
 }
+
 function renderCounts() {
-  const el = document.getElementById('countsGrid');
-  el.innerHTML = (state.tabs || []).map((tab, i) => {
-    const c = (state.counts && state.counts[tab]) || { studentCount: 0, lessonCount: 0, totalRows: 0 };
+  document.getElementById('countsGrid').innerHTML = (state.tabs || []).map((tab, i) => {
+    const c = (state.counts && state.counts[tab]) || { studentCount:0, lessonCount:0, totalRows:0 };
     const shortName = tab.replace(/^Online\s+/i, '').replace(/\s+Course$/i, '');
     return `<div class="count-card ${tab === activeCourse ? 'active' : ''}" onclick="selectCourseByIdx(${i})">
       <div class="c-name">${esc(shortName)}</div>
@@ -443,48 +471,39 @@ function renderCounts() {
   }).join('');
 }
 function renderCourseTabs() {
-  const el = document.getElementById('courseTabs');
-  el.innerHTML = (state.tabs || []).map((tab, i) =>
+  document.getElementById('courseTabs').innerHTML = (state.tabs || []).map((tab, i) =>
     `<button class="c-tab ${tab === activeCourse ? 'active' : ''}" onclick="selectCourseByIdx(${i})">${esc(tab)}</button>`
   ).join('');
 }
 function selectCourseByIdx(i) {
   if (!state.tabs || !state.tabs[i]) return;
-  activeCourse = state.tabs[i];
-  resetLessonForm(); renderAll();
+  activeCourse = state.tabs[i]; resetLessonForm(); renderAll();
 }
 function setRowFilter(f) {
   rowFilter = f;
-  ['all', 'conf', 'lesson'].forEach(k => document.getElementById('fp-' + k).classList.toggle('active', k === f));
+  ['all','conf','lesson'].forEach(k => document.getElementById('fp-' + k).classList.toggle('active', k === f));
   renderLessonsTable();
 }
+
 function renderLessonsTable() {
   const allRows = (state.courses && state.courses[activeCourse]) || [];
   const q = (document.getElementById('rowSearch').value || '').trim().toLowerCase();
-  const cntAll = allRows.length;
-  const cntConf = allRows.filter(r => r.confirmationNumber && !r.name && !r.text && !r.youtubeLink).length;
-  const cntLesson = allRows.filter(r => r.name || r.text || r.youtubeLink).length;
-  document.getElementById('cntAll').textContent = cntAll;
-  document.getElementById('cntConf').textContent = cntConf;
-  document.getElementById('cntLesson').textContent = cntLesson;
+  document.getElementById('cntAll').textContent = allRows.length;
+  document.getElementById('cntConf').textContent = allRows.filter(r => r.confirmationNumber && !r.name && !r.text && !r.youtubeLink).length;
+  document.getElementById('cntLesson').textContent = allRows.filter(r => r.name || r.text || r.youtubeLink).length;
 
   let rows = allRows;
   if (rowFilter === 'conf') rows = rows.filter(r => !!r.confirmationNumber);
   if (rowFilter === 'lesson') rows = rows.filter(r => r.name || r.text || r.youtubeLink);
-  if (q) {
-    rows = rows.filter(r =>
-      String(r.confirmationNumber || '').toLowerCase().includes(q) ||
-      String(r.name || '').toLowerCase().includes(q) ||
-      String(r.text || '').toLowerCase().includes(q)
-    );
-  }
+  if (q) rows = rows.filter(r => String(r.confirmationNumber||'').toLowerCase().includes(q) || String(r.name||'').toLowerCase().includes(q) || String(r.text||'').toLowerCase().includes(q));
+
   const tb = document.getElementById('lessonsBody');
   if (!rows.length) { tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#8f727e">Data မရှိသေးပါ</td></tr>'; return; }
   tb.innerHTML = rows.map(r => {
     const isConfOnly = r.confirmationNumber && !r.name && !r.text && !r.youtubeLink;
-    const confPill = r.confirmationNumber ? `<span class="pill ${isConfOnly ? 'conf-only' : ''}">${esc(r.confirmationNumber)}</span>` : '-';
     return `<tr>
-      <td>${r.row}</td><td>${confPill}</td>
+      <td>${r.row}</td>
+      <td>${r.confirmationNumber ? `<span class="pill ${isConfOnly ? 'conf-only' : ''}">${esc(r.confirmationNumber)}</span>` : '-'}</td>
       <td>${r.name ? `<b>${esc(r.name)}</b>` : (isConfOnly ? '<span class="sub">Confirmation Only</span>' : '-')}</td>
       <td>${esc(r.text || '-')}</td>
       <td>${r.youtubeLink ? `<a href="${esc(r.youtubeLink)}" target="_blank" rel="noopener">Open</a>` : '-'}</td>
@@ -495,6 +514,7 @@ function renderLessonsTable() {
     </tr>`;
   }).join('');
 }
+
 function startEditRow(btn) {
   const rowNum = Number(btn.getAttribute('data-row'));
   const r = ((state.courses && state.courses[activeCourse]) || []).find(x => Number(x.row) === rowNum);
@@ -509,25 +529,159 @@ function startEditRow(btn) {
 }
 function resetLessonForm() {
   document.getElementById('editRowInput').value = '';
-  document.getElementById('lessonConfInput').value = '';
-  document.getElementById('lessonNameInput').value = '';
-  document.getElementById('lessonTextInput').value = '';
-  document.getElementById('lessonYtInput').value = '';
+  ['lessonConfInput','lessonNameInput','lessonTextInput','lessonYtInput'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('uploadStatus').textContent = '';
   document.getElementById('lessonFormTitle').textContent = '🎬 သင်တန်း (Lesson) အသစ်တိုးရန်';
   applyPermButtons();
 }
+
+/* ---------- Catalog CRUD ---------- */
+function renderCatalogTable() {
+  const list = state.catalog || [];
+  const tb = document.getElementById('catalogBody');
+  if (!list.length) { tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#8f727e">Catalog မရှိသေးပါ</td></tr>'; return; }
+  tb.innerHTML = list.map(c => `<tr>
+    <td>${c.image ? `<img class="thumb" src="${esc(driveImg(c.image))}" />` : '-'}</td>
+    <td><b>${esc(c.name)}</b></td>
+    <td>${esc(c.price)}</td>
+    <td style="max-width:220px">${esc(c.description)}</td>
+    <td>${c.tiktok ? `<a href="${esc(c.tiktok)}" target="_blank" rel="noopener">TikTok</a>` : '-'}</td>
+    <td><div class="acts">
+      <button class="btn soft" ${can('editCatalog') ? '' : 'disabled'} data-row="${c.row}" onclick="editCatalog(this)">Edit</button>
+      <button class="btn err" ${can('editCatalog') ? '' : 'disabled'} onclick="deleteCatalog(${c.row})">Delete</button>
+    </div></td>
+  </tr>`).join('');
+}
+function editCatalog(btn) {
+  const row = Number(btn.getAttribute('data-row'));
+  const c = (state.catalog || []).find(x => Number(x.row) === row);
+  if (!c) return;
+  document.getElementById('catRowInput').value = c.row;
+  document.getElementById('catName').value = c.name || '';
+  document.getElementById('catPrice').value = c.price || '';
+  document.getElementById('catDesc').value = c.description || '';
+  document.getElementById('catTiktok').value = c.tiktok || '';
+  document.getElementById('catImg1').value = c.image || '';
+  document.getElementById('catImg2').value = c.image2 || '';
+  document.getElementById('catImg3').value = c.image3 || '';
+  document.getElementById('catFormTitle').textContent = `✏️ Edit Catalog Row ${c.row}`;
+}
+function resetCatalogForm() {
+  ['catRowInput','catName','catPrice','catDesc','catTiktok','catImg1','catImg2','catImg3'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('catFormTitle').textContent = '🛍️ Course Catalog အသစ်ထည့်ရန် (Online Course Direction)';
+}
+async function saveCatalog() {
+  const row = document.getElementById('catRowInput').value;
+  try {
+    await postCourse({
+      action: row ? 'updateCatalogCourse' : 'addCatalogCourse',
+      row: row ? Number(row) : undefined,
+      name: document.getElementById('catName').value.trim(),
+      price: document.getElementById('catPrice').value.trim(),
+      description: document.getElementById('catDesc').value.trim(),
+      tiktok: document.getElementById('catTiktok').value.trim(),
+      image: document.getElementById('catImg1').value.trim(),
+      image2: document.getElementById('catImg2').value.trim(),
+      image3: document.getElementById('catImg3').value.trim()
+    });
+    resetCatalogForm(); toast('✅ Catalog သိမ်းပြီးပါပြီ');
+  } catch (e) { setErr(e.message); }
+}
+async function deleteCatalog(row) {
+  if (!confirm(`Catalog Row ${row} ကို ဖျက်မှာ သေချာပါသလား?`)) return;
+  try { await postCourse({ action:'deleteCatalogCourse', row }); toast('🗑️ ဖျက်ပြီးပါပြီ'); } catch (e) { setErr(e.message); }
+}
+
+/* ---------- Announcements CRUD ---------- */
+function renderAnnTable() {
+  const list = state.announcements || [];
+  const tb = document.getElementById('annBody');
+  if (!list.length) { tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#8f727e">Banner မရှိသေးပါ</td></tr>'; return; }
+  tb.innerHTML = list.map(a => `<tr>
+    <td>${a.image ? `<img class="thumb" src="${esc(driveImg(a.image))}" />` : '-'}</td>
+    <td><b>${esc(a.title)}</b></td>
+    <td>${esc(a.subtitle)}</td>
+    <td>${esc(a.ctaText)} (${esc(a.ctaLink || 'courses')})</td>
+    <td><span class="pill ${a.active ? 'ok' : 'err'}">${a.active ? 'ACTIVE' : 'OFF'}</span></td>
+    <td><div class="acts">
+      <button class="btn soft" ${can('editAnnouncements') ? '' : 'disabled'} data-row="${a.row}" onclick="editAnn(this)">Edit</button>
+      <button class="btn err" ${can('editAnnouncements') ? '' : 'disabled'} onclick="deleteAnn(${a.row})">Delete</button>
+    </div></td>
+  </tr>`).join('');
+}
+function editAnn(btn) {
+  const row = Number(btn.getAttribute('data-row'));
+  const a = (state.announcements || []).find(x => Number(x.row) === row);
+  if (!a) return;
+  document.getElementById('annRowInput').value = a.row;
+  document.getElementById('annTitle').value = a.title || '';
+  document.getElementById('annSub').value = a.subtitle || '';
+  document.getElementById('annImg').value = a.image || '';
+  document.getElementById('annCtaText').value = a.ctaText || '';
+  document.getElementById('annCtaLink').value = a.ctaLink || '';
+  document.getElementById('annActive').checked = !!a.active;
+  document.getElementById('annFormTitle').textContent = `✏️ Edit Banner Row ${a.row}`;
+}
+function resetAnnForm() {
+  ['annRowInput','annTitle','annSub','annImg','annCtaText','annCtaLink'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('annActive').checked = true;
+  document.getElementById('annFormTitle').textContent = '📣 Student View Banner / ကြော်ငြာ အသစ်ထည့်ရန်';
+}
+async function saveAnnouncement() {
+  const row = document.getElementById('annRowInput').value;
+  try {
+    await postCourse({
+      action: row ? 'updateAnnouncement' : 'addAnnouncement',
+      row: row ? Number(row) : undefined,
+      title: document.getElementById('annTitle').value.trim(),
+      subtitle: document.getElementById('annSub').value.trim(),
+      image: document.getElementById('annImg').value.trim(),
+      ctaText: document.getElementById('annCtaText').value.trim() || 'Explore Courses',
+      ctaLink: document.getElementById('annCtaLink').value.trim() || 'courses',
+      active: document.getElementById('annActive').checked
+    });
+    resetAnnForm(); toast('✅ Banner သိမ်းပြီးပါပြီ');
+  } catch (e) { setErr(e.message); }
+}
+async function deleteAnn(row) {
+  if (!confirm(`Banner Row ${row} ကို ဖျက်မှာ သေချာပါသလား?`)) return;
+  try { await postCourse({ action:'deleteAnnouncement', row }); toast('🗑️ ဖျက်ပြီးပါပြီ'); } catch (e) { setErr(e.message); }
+}
+
+/* ---------- Enroll Requests ---------- */
+function renderEnrollTable() {
+  const list = state.enrollRequests || [];
+  const tb = document.getElementById('enrollBody');
+  if (!list.length) { tb.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#8f727e">Enroll Request မရှိသေးပါ</td></tr>'; return; }
+  tb.innerHTML = list.map(e => `<tr>
+    <td>${esc(e.timestamp)}</td><td><b>${esc(e.name)}</b></td><td>${esc(e.phone)}</td>
+    <td>${esc(e.courseName)}</td><td>${esc(e.note || '-')}</td>
+    <td>${e.slipUrl ? `<a href="${esc(e.slipUrl)}" target="_blank" rel="noopener">View Slip</a>` : '-'}</td>
+    <td><span class="pill ${e.status==='APPROVED'?'ok':(e.status==='REJECTED'?'err':'')}">${esc(e.status)}</span></td>
+    <td><div class="acts">
+      <button class="btn ok" ${can('addStudent') ? '' : 'disabled'} onclick="setEnrollStatus(${e.row},'APPROVED')">Approve</button>
+      <button class="btn err" ${can('addStudent') ? '' : 'disabled'} onclick="setEnrollStatus(${e.row},'REJECTED')">Reject</button>
+    </div></td>
+  </tr>`).join('');
+}
+async function setEnrollStatus(row, status) {
+  try { await postCourse({ action:'updateEnrollStatus', row, status }); toast('✅ Status updated: ' + status); }
+  catch (e) { setErr(e.message); }
+}
+
 function applyPermButtons() {
   document.getElementById('addTabBtn').disabled = !can('addCourseTab');
   document.getElementById('uploadVideoBtn').disabled = !can('uploadVideo');
   document.getElementById('addStudentBtn').disabled = !can('addStudent');
+  document.getElementById('saveCatBtn').disabled = !can('editCatalog');
+  document.getElementById('saveAnnBtn').disabled = !can('editAnnouncements');
   const isEdit = !!document.getElementById('editRowInput').value;
   document.getElementById('saveLessonBtn').disabled = isEdit ? !can('editLesson') : !can('addLesson');
 }
+
 async function postCourse(payload) {
   const res = await fetch(COURSE_API, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
     body: JSON.stringify(Object.assign({ actor: currentUser.name, role: roleLower(), token: currentToken }, payload))
   });
   const data = JSON.parse(await res.text());
@@ -537,13 +691,14 @@ async function postCourse(payload) {
   renderAll();
   return data;
 }
+
 function openAddTabModal() { if (!can('addCourseTab')) return toast('Permission မရှိပါ'); document.getElementById('newTabNameInput').value=''; document.getElementById('addTabModal').classList.add('open'); }
 function closeAddTabModal() { document.getElementById('addTabModal').classList.remove('open'); }
 async function submitNewCourseTab() {
   const tabName = document.getElementById('newTabNameInput').value.trim();
   if (!tabName) return toast('Tab နာမည် ထည့်ပါ');
-  try { await postCourse({ action: 'addCourseTab', courseTab: tabName }); activeCourse = tabName; closeAddTabModal(); renderAll(); toast(`✅ "${tabName}" Tab ဖွင့်ပြီးပါပြီ`); }
-  catch (e) { setErr(e.message); toast('❌ ' + e.message); }
+  try { await postCourse({ action:'addCourseTab', courseTab:tabName }); activeCourse = tabName; closeAddTabModal(); renderAll(); toast(`✅ "${tabName}" Tab ဖွင့်ပြီးပါပြီ`); }
+  catch (e) { setErr(e.message); }
 }
 function triggerVideoUpload() { if (!can('uploadVideo')) return toast('Permission မရှိပါ'); document.getElementById('videoFileInput').click(); }
 function handleVideoFile(inp) {
@@ -552,7 +707,7 @@ function handleVideoFile(inp) {
   const reader = new FileReader();
   reader.onload = async () => {
     try {
-      const out = await postCourse({ action: 'uploadVideo', courseTab: activeCourse, fileName: file.name, mimeType: file.type || 'video/mp4', base64: String(reader.result || '').split(',')[1] || '' });
+      const out = await postCourse({ action:'uploadVideo', courseTab:activeCourse, fileName:file.name, mimeType:file.type||'video/mp4', base64:String(reader.result||'').split(',')[1]||'' });
       if (out.url) document.getElementById('lessonYtInput').value = out.url;
       st.textContent = '✅ Drive ထဲ Save ပြီးပါပြီ'; toast('✅ Video Uploaded');
     } catch (e) { st.textContent = '❌ ' + e.message; setErr(e.message); }
@@ -563,7 +718,7 @@ function handleVideoFile(inp) {
 async function addStudent() {
   const conf = document.getElementById('stuConfInput').value.trim();
   if (!conf) return toast('Confirmation Number ထည့်ပါ');
-  try { await postCourse({ action: 'addStudent', courseTab: activeCourse, confirmationNumber: conf }); document.getElementById('stuConfInput').value=''; toast('✅ သင်တန်းသား တိုးပြီးပါပြီ'); }
+  try { await postCourse({ action:'addStudent', courseTab:activeCourse, confirmationNumber:conf }); document.getElementById('stuConfInput').value=''; toast('✅ သင်တန်းသား တိုးပြီးပါပြီ'); }
   catch (e) { setErr(e.message); }
 }
 async function saveLesson() {
@@ -581,9 +736,10 @@ async function saveLesson() {
 }
 async function deleteLesson(row) {
   if (!confirm(`Row ${row} ကို ဖျက်မှာ သေချာပါသလား?`)) return;
-  try { await postCourse({ action: 'deleteLesson', courseTab: activeCourse, row }); toast('🗑️ ဖျက်ပြီးပါပြီ'); }
+  try { await postCourse({ action:'deleteLesson', courseTab:activeCourse, row }); toast('🗑️ ဖျက်ပြီးပါပြီ'); }
   catch (e) { setErr(e.message); }
 }
+
 function renderHistories() {
   const mRows = state.mgmtHistory || [];
   document.getElementById('mgmtHistBody').innerHTML = mRows.length
@@ -594,18 +750,25 @@ function renderHistories() {
     ? jRows.map(r => `<tr><td>${esc(r.timestamp)}</td><td>${esc(r.confirmationNumber)}</td><td>${esc(r.courseTab)}</td><td>${esc(r.status)}</td><td>${esc(r.note)}</td></tr>`).join('')
     : '<tr><td colspan="5" style="text-align:center;color:#8f727e">Join မှတ်တမ်း မရှိသေးပါ</td></tr>';
 }
+
 function switchMainTab(tab) {
-  ['manage', 'mgmtHist', 'joinHist'].forEach(t => {
+  ['manage','catalog','announce','enroll','mgmtHist','joinHist'].forEach(t => {
     document.getElementById('view-' + t).style.display = t === tab ? 'block' : 'none';
     document.getElementById('mt-' + t).classList.toggle('active', t === tab);
   });
 }
+
 function openPermModal() {
   draftPerms = JSON.parse(JSON.stringify(state.permissions || {}));
   permRoleEdit = 'admin'; renderPermList(); document.getElementById('permModal').classList.add('open');
 }
 function closePermModal() { document.getElementById('permModal').classList.remove('open'); }
-function switchPermRole(r) { permRoleEdit = r; document.getElementById('pt-admin').classList.toggle('active', r==='admin'); document.getElementById('pt-staff').classList.toggle('active', r==='staff'); renderPermList(); }
+function switchPermRole(r) {
+  permRoleEdit = r;
+  document.getElementById('pt-admin').classList.toggle('active', r === 'admin');
+  document.getElementById('pt-staff').classList.toggle('active', r === 'staff');
+  renderPermList();
+}
 function renderPermList() {
   const rp = draftPerms[permRoleEdit] || {};
   document.getElementById('permList').innerHTML = PERM_LABELS.map(([k, lbl]) =>
@@ -613,7 +776,7 @@ function renderPermList() {
   ).join('');
 }
 async function savePermModal() {
-  try { await postCourse({ action: 'savePermissions', permissions: draftPerms }); closePermModal(); toast('✅ Permissions သိမ်းပြီးပါပြီ'); }
+  try { await postCourse({ action:'savePermissions', permissions:draftPerms }); closePermModal(); toast('✅ Permissions သိမ်းပြီးပါပြီ'); }
   catch (e) { setErr(e.message); }
 }
 
