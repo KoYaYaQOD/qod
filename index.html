@@ -35,12 +35,12 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .brand-tag{font-size:10px;color:#b08c9b;margin:1px 0 0;font-weight:600}
 .head-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
 
-/* Top Menu Dropdown (Text Only: Shopping, Shop Info, Services) */
+/* Top Menu Dropdown */
 .menu-wrap{position:relative;flex-shrink:0}
 .menu-drop{
   position:absolute;
   top:50px;left:0;
-  min-width:180px;
+  min-width:186px;
   background:rgba(255,255,255,.98);
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border:1.5px solid #ffdbe8;
@@ -114,7 +114,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .filter-btn{width:46px;height:46px;border-radius:18px;border:1.5px solid #ffdbe8;background:#ffffff;color:var(--pri-d);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 16px rgba(244,124,165,.1);flex-shrink:0}
 .filter-btn:active{transform:scale(.94)}
 
-/* Floating Sticky Search Icon & Overlay (No Lock Button) */
+/* Floating Sticky Search Icon & Overlay */
 .float-search-btn{
   position:fixed;
   top:calc(12px + env(safe-area-inset-top));
@@ -254,7 +254,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .card-tag-btn{background:#f7f5f6;color:var(--pri-d);border:1px solid #eee0e5;padding:2px 7px;font-size:10px;font-weight:700;border-radius:8px;cursor:pointer;margin-left:4px;vertical-align:middle}
 .card-tag-btn:hover{background:#ffe8f0}
 
-/* Product Grid & Cards — Full-Width & Pure White for True Product Color */
+/* Product Grid & Cards */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:2px 0 10px}
 @media(min-width:768px){.grid{grid-template-columns:repeat(3,1fr);gap:14px}}
 @media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr);gap:16px}}
@@ -386,13 +386,15 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
   <div class="menu-drop" id="floatMenuDrop">
     <button type="button" class="menu-item active-item" onclick="closeAllMenus();switchTab('home')">Shopping</button>
     <div class="menu-sep"></div>
+    <a href="./course-student.html" class="menu-item" onclick="closeAllMenus()">Online Course</a>
+    <div class="menu-sep"></div>
     <a href="./shop-info.html" class="menu-item" onclick="closeAllMenus()">Shop Info</a>
     <div class="menu-sep"></div>
     <a href="./service.html" class="menu-item" onclick="closeAllMenus()">Services</a>
   </div>
 </div>
 
-<!-- Floating Sticky Search Icon & Overlay Bar (Search Input + Close Button only) -->
+<!-- Floating Sticky Search Icon & Overlay Bar -->
 <button type="button" id="floatSearchBtn" class="float-search-btn" aria-label="Search" onclick="openFloatSearch()">
   <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
 </button>
@@ -406,7 +408,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 
 <div id="appScroll">
 
-<!-- TOP PINK GRADIENT ZONE (Header + Search + Hero Poster) -->
+<!-- TOP PINK GRADIENT ZONE -->
 <div class="top-pink-zone"><div class="container">
   <div class="app-head">
     <div class="head-left">
@@ -416,6 +418,8 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
         </button>
         <div class="menu-drop" id="topMenuDrop">
           <button type="button" class="menu-item active-item" onclick="closeAllMenus();switchTab('home')">Shopping</button>
+          <div class="menu-sep"></div>
+          <a href="./course-student.html" class="menu-item" onclick="closeAllMenus()">Online Course</a>
           <div class="menu-sep"></div>
           <a href="./shop-info.html" class="menu-item" onclick="closeAllMenus()">Shop Info</a>
           <div class="menu-sep"></div>
@@ -456,7 +460,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
   </div>
 </div></div>
 
-<!-- PURE WHITE CONTENT ZONE (Categories, Products, Cart, History) -->
+<!-- PURE WHITE CONTENT ZONE -->
 <div class="main-white-zone"><div class="container">
 
 <!-- HOME PAGE VIEW -->
@@ -656,7 +660,7 @@ function applySharedProductFromUrl(){
   },260);
 }
 
-/* Top & Floating Menu Toggles (Shopping, Shop Info, Services) */
+/* Top & Floating Menu Toggles */
 function toggleTopMenu(e){
   if(e)e.stopPropagation();
   const fd=gid('floatMenuDrop');if(fd)fd.classList.remove('open');
@@ -915,7 +919,6 @@ function parseVip(c){if(!c)return{valid:false,percent:0};const pm=c.match(/(10|8
 function getTier(a){return a>=1e6?10:a>=5e5?8:a>=3e5?5:a>=1e5?3:0}
 function checkVipPhone(v){const np=nPh(v),b=gid('wo_vipBadge'),inp=gid('wo_phone');currVip={valid:false,percent:0};if(np.length>=7){const f=vipList.find(x=>x.phone===np);if(f){const info=parseVip(f.code);if(info.valid){currVip={valid:true,percent:info.percent};if(b){b.style.cssText='display:block;margin-top:6px;padding:8px 10px;border-radius:10px;font-size:12px;font-weight:bold;background:#e8f5e9;color:#2e7d32;border:1.5px solid #4caf50;';b.innerHTML=`VIP Customer မှန်ကန်ပါသည် (${info.percent}%)`}if(inp)inp.style.borderColor='#4caf50';updateWoSummary();return}}}if(b)b.style.display='none';if(inp)inp.style.borderColor='#ead8df';updateWoSummary()}
 
-/* Option (ခ): Discount ပါပြီးသား ပစ္စည်းတွေကို VIP % ထပ်မလျှော့ပါ */
 function updateWoSummary(){
   const box=gid('wo_orderSummary'),hint=gid('wo_newVipHint');if(!box)return;
   let subAfterProd=0,nonDiscSub=0,html='<b>Order List:</b><br>';
