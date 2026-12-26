@@ -5,44 +5,95 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
   <title>Online Course Management — QOD</title>
   <style>
-    :root{--pri:#f47ca5;--pri-d:#e05688;--pri-l:#ffe8f0;--txt:#3d2b33;--mut:#8f727e;--line:#f2e4e9;--err:#d6336c;--ok:#1f9d57}
+    :root{
+      --pri:#f47ca5;--pri-d:#e05688;--pri-l:#ffe8f0;
+      --txt:#3d2b33;--mut:#8f727e;--line:#f2e4e9;
+      --err:#d6336c;--ok:#1f9d57;--bg:#fff8fb;
+    }
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#fff8fb;color:var(--txt);padding:16px 14px 96px}
-    .wrap{max-width:1180px;margin:0 auto}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);padding:16px 14px 96px}
+    .wrap{max-width:1200px;margin:0 auto}
+
     #authGate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at top right,#ffe2ec,#fff5f8 62%);z-index:99999}
-    .g-card{width:100%;max-width:360px;background:#fff;border:1.5px solid #ffd8e6;border-radius:24px;padding:24px 20px;text-align:center}
-    .g-in{width:100%;padding:12px;font-size:14px;text-align:center;border:1.5px solid #ffd8e6;border-radius:14px;background:#fff8fb;margin-bottom:8px;font-weight:700}
+    .g-card{width:100%;max-width:360px;background:#fff;border:1.5px solid #ffd8e6;border-radius:24px;padding:24px 20px;text-align:center;box-shadow:0 12px 30px rgba(244,124,165,.18)}
+    .g-in{width:100%;padding:12px 14px;font-size:14px;text-align:center;border:1.5px solid #ffd8e6;border-radius:14px;background:#fff8fb;margin-bottom:10px;font-weight:700;outline:none}
+    .g-in:focus{border-color:var(--pri-d);background:#fff}
+
     #courseApp{display:none}#courseApp.active{display:block}
-    .top-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:14px}
+    .top-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:14px 18px;margin-bottom:14px;box-shadow:0 6px 20px rgba(244,124,165,.08)}
     .title{font-size:18px;font-weight:900;color:var(--pri-d)}.sub{font-size:12px;color:var(--mut);font-weight:600}
     .err-banner{display:none;background:#ffe5ec;border:1.5px solid #ff9eb5;color:#9f1239;border-radius:16px;padding:12px 14px;margin-bottom:12px;font-size:12.5px;font-weight:800}.err-banner.show{display:block}
-    .btn{border:none;border-radius:14px;padding:8px 13px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
-    .btn.pri{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff}.btn.soft{background:var(--pri-l);color:var(--pri-d)}.btn.ok{background:#e6f7ee;color:var(--ok)}.btn.err{background:#ffe5ec;color:var(--err)}
+
+    .btn{border:none;border-radius:14px;padding:9px 14px;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:.15s}
+    .btn:active{transform:scale(.98)}
+    .btn.pri{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;box-shadow:0 4px 12px rgba(232,93,142,.25)}
+    .btn.soft{background:var(--pri-l);color:var(--pri-d)}
+    .btn.ok{background:#e6f7ee;color:var(--ok)}
+    .btn.err{background:#ffe5ec;color:var(--err)}
+
     .counts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
-    .count-card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;cursor:pointer}.count-card.active{border-color:var(--pri-d);background:#fff3f7}
+    .count-card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;cursor:pointer;transition:.15s}
+    .count-card:hover{border-color:#f9b5cd}
+    .count-card.active{border-color:var(--pri-d);background:#fff3f7}
+
     .main-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
-    .m-tab{border:1.5px solid var(--line);background:#fff;color:var(--txt);border-radius:16px;padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}.m-tab.active{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border-color:transparent}
+    .m-tab{border:1.5px solid var(--line);background:#fff;color:var(--txt);border-radius:16px;padding:9px 14px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+    .m-tab.active{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border-color:transparent}
     .live-badge{background:var(--err);color:#fff;border-radius:99px;padding:1px 7px;font-size:10.5px;font-weight:900}
-    .card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
-    .course-tabs-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
-    .c-tab{border:1px solid #ffd6e5;background:#fff8fb;color:var(--pri-d);border-radius:14px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}.c-tab.active{background:var(--pri-d);color:#fff}
-    .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:12px}
-    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:10px}
-    .field{margin-bottom:10px}.field label{display:block;font-size:11.5px;font-weight:800;color:var(--mut);margin-bottom:4px}
-    input[type="text"],input[type="tel"],input[type="password"],input:not([type]),textarea,select{width:100%;padding:9px 12px;border:1.5px solid #ead8df;border-radius:12px;font-size:13px;outline:none;font-family:inherit;background:#fff}
-    input:focus,textarea:focus,select:focus{border-color:var(--pri-d)}
-    .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px}
-    .filter-pills{display:flex;gap:6px;flex-wrap:wrap}.f-pill{border:1px solid #ffd6e5;background:#fff;color:var(--pri-d);border-radius:12px;padding:6px 11px;font-size:11.5px;font-weight:800;cursor:pointer}.f-pill.active{background:var(--pri-d);color:#fff}
-    .search-in{width:auto!important;min-width:210px;padding:7px 12px!important}
-    .table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px 7px;border-bottom:1px solid #f4e8ed;text-align:left;vertical-align:top}th{color:var(--pri-d);font-weight:900;background:#fff8fb}
-    .pill{display:inline-block;background:var(--pri-l);color:var(--pri-d);font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:10px}.pill.ok{background:#e6f7ee;color:var(--ok)}.pill.err{background:#ffe5ec;color:var(--err)}
+
+    .card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 4px 14px rgba(244,124,165,.06)}
+    .course-tabs-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:12px;align-items:center}
+    .c-tab{border:1.5px solid #ffd6e5;background:#fff8fb;color:var(--pri-d);border-radius:14px;padding:7px 13px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+    .c-tab.active{background:var(--pri-d);color:#fff;border-color:var(--pri-d)}
+
+    .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:14px}
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+
+    /* Clean Unified Fill Box Styling */
+    .field{margin-bottom:12px}
+    .field label{display:block;font-size:12px;font-weight:800;color:var(--mut);margin-bottom:5px}
+    .inp,
+    input[type="text"],
+    input[type="tel"],
+    input[type="password"],
+    input:not([type]),
+    textarea,
+    select{
+      width:100%;
+      padding:10px 13px;
+      border:1.5px solid #efd6df;
+      border-radius:12px;
+      font-size:13px;
+      line-height:1.4;
+      color:var(--txt);
+      background:#fff;
+      outline:none;
+      font-family:inherit;
+      transition:.15s;
+    }
+    input[type="checkbox"]{width:auto;padding:0;accent-color:var(--pri-d)}
+    input:focus,textarea:focus,select:focus{border-color:var(--pri-d);box-shadow:0 0 0 3px rgba(244,124,165,.14)}
+
+    .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .filter-pills{display:flex;gap:6px;flex-wrap:wrap}
+    .f-pill{border:1.5px solid #ffd6e5;background:#fff;color:var(--pri-d);border-radius:12px;padding:6px 12px;font-size:11.5px;font-weight:800;cursor:pointer}
+    .f-pill.active{background:var(--pri-d);color:#fff;border-color:var(--pri-d)}
+    .search-in{width:auto!important;min-width:220px;padding:8px 13px!important;border-radius:12px}
+
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:12px}
+    th,td{padding:10px 8px;border-bottom:1px solid #f4e8ed;text-align:left;vertical-align:top}
+    th{color:var(--pri-d);font-weight:900;background:#fff8fb;white-space:nowrap}
+    .pill{display:inline-block;background:var(--pri-l);color:var(--pri-d);font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:10px}
+    .pill.ok{background:#e6f7ee;color:var(--ok)}.pill.err{background:#ffe5ec;color:var(--err)}
     .slip-thumb{width:54px;height:54px;border-radius:10px;object-fit:cover;border:1.5px solid #ffd6e5;cursor:pointer;display:block}
-    .thumb{width:44px;height:44px;border-radius:10px;object-fit:cover}
+    .thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid #f2e4e9}
 
     .viber-wrap{display:grid;grid-template-columns:290px 1fr;gap:12px;min-height:460px}
     @media(max-width:760px){.viber-wrap{grid-template-columns:1fr}}
     .thread-list{border:1.5px solid var(--line);border-radius:18px;background:#fff8fb;overflow-y:auto;max-height:520px}
-    .thread-item{padding:11px 12px;border-bottom:1px solid #f2e4e9;cursor:pointer;display:flex;justify-content:space-between;gap:8px}.thread-item.active{background:#ffe8f0}
+    .thread-item{padding:11px 12px;border-bottom:1px solid #f2e4e9;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+    .thread-item.active{background:#ffe8f0}
     .chat-panel{border:1.5px solid var(--line);border-radius:18px;background:#fff;display:flex;flex-direction:column;height:520px;overflow:hidden}
     .chat-head{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#fff8fb;flex-shrink:0}
     .chat-msgs{flex:1;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#fdf6f9}
@@ -51,19 +102,21 @@
     .bubble.admin{align-self:flex-end;background:linear-gradient(135deg,#7c5cff,#5b3df5);color:#fff;border-bottom-right-radius:4px}
     .chat-foot{padding:10px 12px;border-top:1px solid var(--line);display:flex;gap:8px;background:#fff;flex-shrink:0}
 
-    .modal{display:none;position:fixed;inset:0;background:rgba(20,15,25,.65);z-index:9999;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}
-    .modal-box{width:100%;max-width:520px;max-height:90vh;overflow-y:auto;background:#fff;border-radius:22px;padding:16px}
-    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:#3d2b33;color:#fff;padding:10px 18px;border-radius:24px;font-size:12.5px;font-weight:800;opacity:0;transition:.25s;z-index:10000}.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+    .modal{display:none;position:fixed;inset:0;background:rgba(20,15,25,.6);z-index:9999;align-items:center;justify-content:center;padding:16px}
+    .modal.open{display:flex}
+    .modal-box{width:100%;max-width:460px;max-height:90vh;overflow-y:auto;background:#fff;border-radius:22px;padding:18px}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:#3d2b33;color:#fff;padding:10px 18px;border-radius:24px;font-size:12.5px;font-weight:800;opacity:0;transition:.25s;z-index:10000}
+    .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
   </style>
 </head>
 <body>
 
 <div id="authGate">
   <div class="g-card">
-    <h3 style="color:var(--pri-d);margin-bottom:8px">🔒 Course Management Login</h3>
+    <h3 style="color:var(--pri-d);margin-bottom:10px">🔒 Course Management Login</h3>
     <input type="text" id="gateUser" class="g-in" placeholder="username" />
     <input type="password" id="gatePin" class="g-in" maxlength="6" inputmode="numeric" placeholder="••••••" />
-    <button class="btn pri" style="width:100%;justify-content:center" onclick="doGateLogin()">Login</button>
+    <button class="btn pri" style="width:100%" onclick="doGateLogin()">Login</button>
     <div id="gateErr" style="color:var(--err);font-size:12px;margin-top:8px;font-weight:700"></div>
   </div>
 </div>
@@ -83,10 +136,10 @@
   <div class="err-banner" id="errBanner"></div>
   <div class="counts-grid" id="countsGrid"></div>
 
-  <!-- Enroll & Chat placed FIRST with live noti badges -->
   <div class="main-tabs">
     <button class="m-tab active" id="mt-enroll" onclick="switchMainTab('enroll')">🧾 Enroll Requests <span class="live-badge" id="enrollCnt">0</span></button>
     <button class="m-tab" id="mt-chat" onclick="switchMainTab('chat')">💬 Viber Chat & PIN <span class="live-badge" id="chatUnreadCnt">0</span></button>
+    <button class="m-tab" id="mt-students" onclick="switchMainTab('students')">👥 Students (<span id="allStuCnt">0</span>)</button>
     <button class="m-tab" id="mt-manage" onclick="switchMainTab('manage')">📚 Course Management</button>
     <button class="m-tab" id="mt-catalog" onclick="switchMainTab('catalog')">🛍️ Course Catalog</button>
     <button class="m-tab" id="mt-announce" onclick="switchMainTab('announce')">📣 Announcements</button>
@@ -94,19 +147,28 @@
     <button class="m-tab" id="mt-joinHist" onclick="switchMainTab('joinHist')">🎓 Student Join History</button>
   </div>
 
+  <!-- 1. Enroll Requests -->
   <div id="view-enroll">
     <div class="card">
       <div class="toolbar">
         <div class="filter-pills" id="enrollFilterPills">
-          <button class="f-pill active" data-st="ALL">ALL</button><button class="f-pill" data-st="PENDING">PENDING</button>
-          <button class="f-pill" data-st="APPROVED">APPROVED</button><button class="f-pill" data-st="REJECTED">REJECTED</button>
+          <button class="f-pill active" data-st="ALL">ALL</button>
+          <button class="f-pill" data-st="PENDING">PENDING</button>
+          <button class="f-pill" data-st="APPROVED">APPROVED</button>
+          <button class="f-pill" data-st="REJECTED">REJECTED</button>
         </div>
         <input class="search-in" id="enrollSearch" placeholder="Name / Phone / Course..." oninput="renderEnrollTable()" />
       </div>
-      <div class="table-wrap"><table><thead><tr><th>Time</th><th>Name</th><th>Phone</th><th>Course</th><th>Note</th><th>Slip</th><th>Status</th><th>Actions</th></tr></thead><tbody id="enrollBody"></tbody></table></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Time</th><th>Name</th><th>Phone</th><th>Course</th><th>Note</th><th>Slip</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="enrollBody"></tbody>
+        </table>
+      </div>
     </div>
   </div>
 
+  <!-- 2. Viber Chat & PIN -->
   <div id="view-chat" style="display:none">
     <div class="card">
       <div class="viber-wrap">
@@ -130,24 +192,45 @@
     </div>
   </div>
 
+  <!-- 3. All Students Directory (New Tab) -->
+  <div id="view-students" style="display:none">
+    <div class="card">
+      <div class="toolbar">
+        <b style="color:var(--pri-d);font-size:15px">👥 သင်တန်းသားအချက်အလက်များ စုစည်းချက်</b>
+        <input class="search-in" id="stuDirSearch" placeholder="အမည် / ဖုန်း / သင်တန်း ရှာရန်..." oninput="renderStudentsDirectory()" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Phone</th><th>Approved Courses</th><th>Pending</th><th>Last Active</th><th>Actions</th></tr></thead>
+          <tbody id="stuDirBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Course Management -->
   <div id="view-manage" style="display:none">
     <div class="card">
-      <div class="course-tabs-row"><div id="courseTabs" style="display:flex;gap:6px"></div><button class="btn soft" onclick="openAddTabModal()">+ Course Tab</button></div>
+      <div class="course-tabs-row">
+        <div id="courseTabs" style="display:flex;gap:6px"></div>
+        <button class="btn soft" onclick="openRenameTabModal()">✏️ Rename Course</button>
+        <button class="btn soft" onclick="openAddTabModal()">+ Course Tab</button>
+      </div>
       <div class="grid-2">
         <div class="card" style="margin:0;background:#fffafd">
-          <b style="color:var(--pri-d);display:block;margin-bottom:8px">➕ Confirmation Number ထည့်ရန် (Legacy)</b>
+          <b style="color:var(--pri-d);display:block;margin-bottom:10px">➕ Confirmation Number ထည့်ရန် (Legacy)</b>
           <div class="field"><label>Confirmation Number</label><input id="stuConfInput" placeholder="ဥပမာ - 95005082.5.26" /></div>
           <button class="btn pri" onclick="addStudent()">ထည့်မည်</button>
         </div>
         <div class="card" style="margin:0;background:#fffafd">
-          <b style="color:var(--pri-d);display:block;margin-bottom:8px">🎬 Lesson ထည့် / ပြင်ရန်</b>
+          <b style="color:var(--pri-d);display:block;margin-bottom:10px">🎬 Lesson ထည့် / ပြင်ရန်</b>
           <input type="hidden" id="editRowInput" />
-          <div class="grid-2" style="gap:8px;margin-bottom:8px">
-            <div class="field" style="margin:0"><label>Confirmation (optional)</label><input id="lessonConfInput" /></div>
-            <div class="field" style="margin:0"><label>Lesson Name</label><input id="lessonNameInput" /></div>
+          <div class="grid-2" style="gap:10px;margin-bottom:0">
+            <div class="field"><label>Confirmation (optional)</label><input id="lessonConfInput" placeholder="optional" /></div>
+            <div class="field"><label>Lesson Name</label><input id="lessonNameInput" placeholder="Lesson title" /></div>
           </div>
-          <div class="field"><label>Text / Duration</label><input id="lessonTextInput" /></div>
-          <div class="field"><label>Video Link (Drive/YouTube)</label><input id="lessonYtInput" /></div>
+          <div class="field"><label>Text / Duration</label><input id="lessonTextInput" placeholder="အကြောင်းအရာ သို့မဟုတ် အချိန်" /></div>
+          <div class="field"><label>Video Link (Drive / YouTube)</label><input id="lessonYtInput" placeholder="https://..." /></div>
           <div style="display:flex;gap:8px"><button class="btn pri" onclick="saveLesson()">သိမ်းမည်</button><button class="btn soft" onclick="resetLessonForm()">Clear</button></div>
         </div>
       </div>
@@ -164,13 +247,14 @@
     </div>
   </div>
 
+  <!-- 5. Course Catalog -->
   <div id="view-catalog" style="display:none">
     <div class="card">
       <input type="hidden" id="catRowInput" />
       <div class="grid-3">
-        <div class="field"><label>Course Name *</label><input id="catName" /></div>
-        <div class="field"><label>Price</label><input id="catPrice" /></div>
-        <div class="field"><label>Preview Link</label><input id="catTiktok" /></div>
+        <div class="field"><label>Course Name *</label><input id="catName" placeholder="Online WorryStone Course" /></div>
+        <div class="field"><label>Price</label><input id="catPrice" placeholder="35000" /></div>
+        <div class="field"><label>Preview Link</label><input id="catTiktok" placeholder="https://..." /></div>
       </div>
       <div class="field"><label>Description (Kit:BARCODE / Save:...)</label><textarea id="catDesc" rows="2"></textarea></div>
       <div class="grid-3">
@@ -183,12 +267,13 @@
     </div>
   </div>
 
+  <!-- 6. Announcements -->
   <div id="view-announce" style="display:none">
     <div class="card">
       <input type="hidden" id="annRowInput" />
       <div class="grid-2"><div class="field"><label>Title *</label><input id="annTitle" /></div><div class="field"><label>Subtitle</label><input id="annSub" /></div></div>
       <div class="grid-3"><div class="field"><label>Image URL</label><input id="annImg" /></div><div class="field"><label>CTA Text</label><input id="annCtaText" /></div><div class="field"><label>Link</label><input id="annCtaLink" /></div></div>
-      <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><label><input type="checkbox" id="annActive" checked /> Active</label><button class="btn pri" onclick="saveAnnouncement()">Save Banner</button></div>
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><label style="display:flex;align-items:center;gap:6px;font-weight:800;font-size:12.5px"><input type="checkbox" id="annActive" checked /> Active</label><button class="btn pri" onclick="saveAnnouncement()">Save Banner</button></div>
       <div class="table-wrap"><table><thead><tr><th>Img</th><th>Title</th><th>Status</th><th>Actions</th></tr></thead><tbody id="annBody"></tbody></table></div>
     </div>
   </div>
@@ -197,6 +282,7 @@
   <div id="view-joinHist" style="display:none"><div class="card"><div class="table-wrap"><table><thead><tr><th>Time</th><th>Conf</th><th>Course</th><th>Status</th><th>Note</th></tr></thead><tbody id="joinHistBody"></tbody></table></div></div></div>
 </div>
 
+<!-- Slip Modal -->
 <div class="modal" id="slipModal" onclick="if(event.target===this)this.classList.remove('open')">
   <div class="modal-box" style="text-align:center">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>ငွေလွှဲပြေစာ (Slip)</b><button class="btn soft" onclick="document.getElementById('slipModal').classList.remove('open')">✕</button></div>
@@ -205,7 +291,25 @@
   </div>
 </div>
 
-<div class="modal" id="addTabModal"><div class="modal-box"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>+ Course Tab</b><button class="btn soft" onclick="document.getElementById('addTabModal').classList.remove('open')">✕</button></div><input id="newTabNameInput" style="margin-bottom:10px" placeholder="Course tab name..." /><button class="btn pri" onclick="submitNewCourseTab()">Create</button></div></div>
+<!-- Add Course Tab Modal -->
+<div class="modal" id="addTabModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><b>+ Course Tab အသစ်ထည့်မည်</b><button class="btn soft" onclick="document.getElementById('addTabModal').classList.remove('open')">✕</button></div>
+    <div class="field"><label>Course Tab Name</label><input id="newTabNameInput" placeholder="Online WorryStone Course" /></div>
+    <button class="btn pri" style="width:100%" onclick="submitNewCourseTab()">Create</button>
+  </div>
+</div>
+
+<!-- Rename Course Tab Modal -->
+<div class="modal" id="renameTabModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><b>✏️ Course နာမည် ပြောင်းမည်</b><button class="btn soft" onclick="document.getElementById('renameTabModal').classList.remove('open')">✕</button></div>
+    <div class="field"><label>လက်ရှိ နာမည်</label><input id="renameOldInput" readonly style="background:#f9f1f4" /></div>
+    <div class="field"><label>နာမည်အသစ် (ဥပမာ - Online WorryStone Course)</label><input id="renameNewInput" placeholder="Online WorryStone Course" /></div>
+    <button class="btn pri" style="width:100%" onclick="submitRenameCourseTab()">နာမည်ပြောင်းသိမ်းမည်</button>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -249,7 +353,7 @@ function startBadgePolling(){
         document.getElementById('chatUnreadCnt').textContent=j.chatUnread||0;
         if(j.enrollRequests)state.enrollRequests=j.enrollRequests;
         if(j.chatThreads){state.chatThreads=j.chatThreads;renderThreads();}
-        renderEnrollTable();
+        renderEnrollTable();renderStudentsDirectory();
       }
     }catch(e){}
   },10000);
@@ -261,8 +365,37 @@ function renderAll(){
   document.getElementById('chatUnreadCnt').textContent=threads.reduce((s,t)=>s+(t.unread||0),0);
   document.getElementById('countsGrid').innerHTML=(state.tabs||[]).map((t,i)=>{const c=(state.counts&&state.counts[t])||{studentCount:0};return`<div class="count-card ${t===activeCourse?'active':''}" onclick="selectCourseByIdx(${i})"><div>${esc(t)}</div><b style="font-size:20px;color:var(--pri-d)">${c.studentCount}</b></div>`}).join('');
   document.getElementById('courseTabs').innerHTML=(state.tabs||[]).map((t,i)=>`<button class="c-tab ${t===activeCourse?'active':''}" onclick="selectCourseByIdx(${i})">${esc(t)}</button>`).join('');
-  renderCourseManageTable();renderCatalogTable();renderAnnTable();renderEnrollTable();renderThreads();renderHistories();
+  renderStudentsDirectory();renderCourseManageTable();renderCatalogTable();renderAnnTable();renderEnrollTable();renderThreads();renderHistories();
 }
+
+function renderStudentsDirectory(){
+  const map={};
+  (state.enrollRequests||[]).forEach(e=>{
+    const p=normPhone(e.phone); if(!p)return;
+    if(!map[p]) map[p]={phone:p,name:e.name||p,approved:[],pending:0,lastTime:e.timestamp||''};
+    if(e.name&&map[p].name===p) map[p].name=e.name;
+    if(e.status==='APPROVED'&&!map[p].approved.includes(e.courseName)) map[p].approved.push(e.courseName);
+    if(e.status==='PENDING') map[p].pending++;
+  });
+  (state.chatThreads||[]).forEach(t=>{
+    const p=normPhone(t.phone); if(!p)return;
+    if(!map[p]) map[p]={phone:p,name:t.name||p,approved:[],pending:0,lastTime:t.lastTime||''};
+  });
+  const list=Object.values(map);
+  document.getElementById('allStuCnt').textContent=list.length;
+  const q=(document.getElementById('stuDirSearch').value||'').trim().toLowerCase();
+  const filtered=q?list.filter(s=>s.name.toLowerCase().includes(q)||s.phone.includes(q)||s.approved.join(' ').toLowerCase().includes(q)):list;
+  document.getElementById('stuDirBody').innerHTML=filtered.map(s=>`<tr>
+    <td><b>${esc(s.name)}</b></td>
+    <td><a href="#chat" onclick="openChatForPhone('${esc(s.phone)}')">${esc(s.phone)}</a></td>
+    <td>${s.approved.length?s.approved.map(c=>`<span class="pill ok" style="margin:2px">${esc(c)}</span>`).join(''):'<span class="sub">-</span>'}</td>
+    <td>${s.pending?`<span class="pill err">${s.pending}</span>`:'0'}</td>
+    <td>${esc(s.lastTime||'-')}</td>
+    <td><button class="btn soft" onclick="openChatForPhone('${esc(s.phone)}')">Chat</button> <button class="btn err" onclick="resetPinDirect('${esc(s.phone)}')">Reset PIN</button></td>
+  </tr>`).join('')||'<tr><td colspan="6" style="text-align:center;color:var(--mut)">သင်တန်းသား မရှိသေးပါ</td></tr>';
+}
+async function resetPinDirect(phone){await postCourse({action:'resetStudentPin',phone,defaultPin:'000000'});toast('✅ PIN reset to 000000');}
+
 function selectCourseByIdx(i){if(state.tabs&&state.tabs[i]){activeCourse=state.tabs[i];resetLessonForm();renderAll();}}
 function setRowFilter(f){rowFilter=f;['approved','all','conf','lesson'].forEach(k=>document.getElementById('fp-'+k).classList.toggle('active',k===f));renderCourseManageTable();}
 
@@ -328,13 +461,32 @@ async function sendAdminChat(){const inp=document.getElementById('adminChatInput
 async function resetStudentPinToDefault(){if(!activeChatPhone)return;await postCourse({action:'resetStudentPin',phone:activeChatPhone,defaultPin:'000000'});toast('✅ PIN reset to 000000');}
 
 async function postCourse(payload){if(!currentUser)throw new Error('Not authenticated');const res=await fetch(COURSE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({actor:currentUser.name,role:roleLower(),token:currentToken},payload))});const d=JSON.parse(await res.text());if(!d.ok)throw new Error(d.error||'Error');setErr('');if(d.data)state=d.data;renderAll();return d;}
+
 function openAddTabModal(){document.getElementById('addTabModal').classList.add('open')}
-async function submitNewCourseTab(){const tabName=document.getElementById('newTabNameInput').value.trim();if(!tabName)return;await postCourse({action:'addCourseTab',courseTab:tabName});activeCourse=tabName;document.getElementById('addTabModal').classList.remove('open');renderAll()}
+async function submitNewCourseTab(){const tabName=document.getElementById('newTabNameInput').value.trim();if(!tabName)return;await postCourse({action:'addCourseTab',courseTab:tabName});activeCourse=tabName;document.getElementById('newTabNameInput').value='';document.getElementById('addTabModal').classList.remove('open');renderAll();toast('✅ Course tab created');}
+
+function openRenameTabModal(){
+  if(!activeCourse)return;
+  document.getElementById('renameOldInput').value=activeCourse;
+  document.getElementById('renameNewInput').value=activeCourse;
+  document.getElementById('renameTabModal').classList.add('open');
+}
+async function submitRenameCourseTab(){
+  const oldTab=document.getElementById('renameOldInput').value.trim();
+  const newTab=document.getElementById('renameNewInput').value.trim();
+  if(!oldTab||!newTab)return;
+  await postCourse({action:'renameCourseTab',oldTab,newTab});
+  activeCourse=newTab;
+  document.getElementById('renameTabModal').classList.remove('open');
+  renderAll();
+  toast('✅ Renamed to '+newTab);
+}
+
 async function addStudent(){const c=document.getElementById('stuConfInput').value.trim();if(!c)return;await postCourse({action:'addStudent',courseTab:activeCourse,confirmationNumber:c});document.getElementById('stuConfInput').value=''}
 async function saveLesson(){const row=document.getElementById('editRowInput').value;await postCourse({action:row?'updateLesson':'addLesson',row:row?Number(row):undefined,courseTab:activeCourse,confirmationNumber:document.getElementById('lessonConfInput').value.trim(),name:document.getElementById('lessonNameInput').value.trim(),text:document.getElementById('lessonTextInput').value.trim(),youtubeLink:document.getElementById('lessonYtInput').value.trim()});resetLessonForm()}
 async function deleteLesson(row){if(!confirm('Delete row '+row+'?'))return;await postCourse({action:'deleteLesson',courseTab:activeCourse,row})}
 function renderHistories(){document.getElementById('mgmtHistBody').innerHTML=(state.mgmtHistory||[]).map(r=>`<tr><td>${esc(r.timestamp)}</td><td>${esc(r.actor)}</td><td>${esc(r.role)}</td><td>${esc(r.action)}</td><td>${esc(r.courseTab)}</td><td>${esc(r.detail)}</td></tr>`).join('');document.getElementById('joinHistBody').innerHTML=(state.joinHistory||[]).map(r=>`<tr><td>${esc(r.timestamp)}</td><td>${esc(r.confirmationNumber)}</td><td>${esc(r.courseTab)}</td><td>${esc(r.status)}</td><td>${esc(r.note)}</td></tr>`).join('')}
-function switchMainTab(tab){['enroll','chat','manage','catalog','announce','mgmtHist','joinHist'].forEach(t=>{document.getElementById('view-'+t).style.display=t===tab?'block':'none';document.getElementById('mt-'+t).classList.toggle('active',t===tab)});if(tab==='chat'){if(!activeChatPhone&&state.chatThreads&&state.chatThreads[0])openChatForPhone(state.chatThreads[0].phone);else startAdminPolling();}else stopAdminPolling();}
+function switchMainTab(tab){['enroll','chat','students','manage','catalog','announce','mgmtHist','joinHist'].forEach(t=>{document.getElementById('view-'+t).style.display=t===tab?'block':'none';document.getElementById('mt-'+t).classList.toggle('active',t===tab)});if(tab==='chat'){if(!activeChatPhone&&state.chatThreads&&state.chatThreads[0])openChatForPhone(state.chatThreads[0].phone);else startAdminPolling();}else stopAdminPolling();}
 
 document.getElementById('gatePin').addEventListener('keydown',e=>{if(e.key==='Enter')doGateLogin()});
 (async function init(){if(await verifySession()){await loadData();startBadgePolling();}})();
