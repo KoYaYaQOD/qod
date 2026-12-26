@@ -182,7 +182,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .hero-wrap{position:relative;margin-bottom:14px}
 .hero-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:24px;gap:12px}
 .hero-slider::-webkit-scrollbar{display:none}
-.hero-slide{flex:0 0 100%;scroll-snap-align:start;position:relative;border-radius:24px;overflow:hidden;min-height:180px;background:linear-gradient(125deg,#ffe2ec 0%,#ffd0e1 55%,#fff0f5 100%);color:var(--txt);padding:20px;display:flex;align-items:center;justify-content:space-between;gap:14px;border:1.5px solid #ffdbe8;box-shadow:0 10px 26px rgba(244,124,165,.16)}
+.hero-slide{flex:0 0 100%;scroll-snap-align:start;position:relative;border-radius:24px;overflow:hidden;min-height:180px;background:linear-gradient(125deg,#ffe2ec 0%,#ffd0e1 55%,#fff0f5 100%);color:var(--txt);padding:20px;display:flex;align-items:center;justify-content:space-between;gap:14px;border:1.5px solid #ffdbe8;box-shadow:0 10px 26px rgba(244,124,165,.16);cursor:pointer}
 .hero-slide.s2{background:linear-gradient(125deg,#f6e6ff 0%,#ebd2fa 55%,#fdf4ff 100%);border-color:#ead5f7}
 .hero-slide.s3{background:linear-gradient(125deg,#ffe9df 0%,#ffd8c7 55%,#fff5f0 100%);border-color:#ffdfd1}
 .hero-txt{flex:1;min-width:0;z-index:2}
@@ -190,7 +190,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .hero-title{font-size:21px;font-weight:900;line-height:1.2;margin:0 0 6px;color:var(--pri-d)}
 .hero-desc{font-size:11.5px;color:#6b4f5a;margin:0 0 12px;line-height:1.4;font-weight:600}
 .hero-cta{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border:none;border-radius:20px;padding:8px 16px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 6px 14px rgba(232,93,142,.28)}
-.hero-img{width:118px;height:118px;border-radius:20px;object-fit:cover;border:3px solid #ffffff;box-shadow:0 8px 20px rgba(244,124,165,.22);flex-shrink:0;z-index:2;background:#fff}
+.hero-img{width:118px;height:118px;border-radius:20px;object-fit:cover;border:3px solid #ffffff;box-shadow:0 8px 20px rgba(244,124,165,.22);flex-shrink:0;z-index:2;background:#fff;cursor:pointer}
 @media(min-width:768px){
   .hero-slide{min-height:255px;padding:28px 36px;gap:28px}
   .hero-pill{font-size:11px;padding:4px 12px}
@@ -590,8 +590,8 @@ const CART_SVG='<svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle c
 const DISC_FILTERS=[0,3,5,10,20,30,50,70];
 
 const DEFAULT_POSTERS=[
+  {title:'discount',photo:ALL_IMG,caption:'YEAR END PROMOTION\nUP TO 10% OFF',text:'3% 5% 8% 10% အထိလျှော့ဈေး',direction:'discount'},
   {title:'promotion',photo:ALL_IMG,caption:'NEW ARRIVAL\nHANDMADE SET',text:'အသစ်ရောက်ပစ္စည်းများ စုံလင်စွာ ရောက်ရှိနေပါပြီ',direction:'new'},
-  {title:'vip',photo:ALL_IMG,caption:'UP TO 10% OFF\nALL ORDERS',text:'Website မှ ငွေလွှဲမှာယူပြီး VIP Discount ရယူပါ',direction:'discount'},
   {title:'best seller',photo:ALL_IMG,caption:'CRAFT & GIFT\nSUPPLIES',text:'လက်ဆောင်နှင့် Handmade ပစ္စည်းအစုံအလင်',direction:'all'}
 ];
 let POSTERS=DEFAULT_POSTERS.slice();
@@ -707,9 +707,9 @@ function getPriceInfo(p){
 function handlePosterClick(dir){
   const d=String(dir||'').trim();
   const dl=d.toLowerCase();
+  if(dl==='discount'||dl.includes('promo')||dl.includes('sale')||dl.includes('vip')){switchTab('discount');return}
   if(!d||dl==='category'){switchTab('category');return}
   if(dl==='new'){switchTab('new');return}
-  if(dl==='discount'){switchTab('discount');return}
   if(dl==='all'){openCategory('All');return}
   if(dl==='cart'){switchTab('cart');return}
   if(dl==='history'){switchTab('history');return}
@@ -747,8 +747,10 @@ function buildHero(){
     const cap=esc(p.caption||p.title||'Queen Of Dreamer').replace(/\n/g,'<br>');
     const pill=esc(p.title||'PROMOTION');
     const txt=esc(p.text||'');
-    const dir=esc(p.direction||'category');
-    return `<div class="hero-slide ${cls}"><div class="hero-txt"><span class="hero-pill">${pill}</span><h2 class="hero-title">${cap}</h2>${txt?`<p class="hero-desc">${txt}</p>`:''}<button type="button" class="hero-cta" onclick="handlePosterClick('${dir}')">View More →</button></div><img class="hero-img" src="${img}" alt="${pill}" loading="lazy"/></div>`;
+    const rawDir=(p.direction||'').trim();
+    const isDiscPoster=/discount|promo|sale|vip|off/i.test(pill+' '+cap+' '+rawDir);
+    const dir=esc(isDiscPoster?'discount':(rawDir||'discount'));
+    return `<div class="hero-slide ${cls}" onclick="handlePosterClick('${dir}')"><div class="hero-txt"><span class="hero-pill">${pill}</span><h2 class="hero-title">${cap}</h2>${txt?`<p class="hero-desc">${txt}</p>`:''}<button type="button" class="hero-cta" onclick="event.stopPropagation();handlePosterClick('${dir}')">View More →</button></div><img class="hero-img" src="${img}" alt="${pill}" loading="lazy" onclick="event.stopPropagation();handlePosterClick('${dir}')"/></div>`;
   }).join('');
   dt.innerHTML=POSTERS.map((_,i)=>`<span class="hero-dot ${i===0?'active':''}" onclick="goHero(${i})"></span>`).join('');
   sl.onscroll=()=>{const w=sl.clientWidth||1;const idx=Math.round(sl.scrollLeft/w);if(idx!==heroIdx){heroIdx=idx;updateDots()}};
