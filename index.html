@@ -74,6 +74,36 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .menu-item.active-item{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff}
 .menu-sep{height:1px;background:#f5e4ea;margin:4px 8px}
 
+/* Floating Sticky Menu Button (Top-Left) */
+.float-menu-wrap{
+  position:fixed;
+  top:calc(12px + env(safe-area-inset-top));
+  left:14px;
+  z-index:9991;
+  opacity:0;
+  transform:scale(.45) translateY(-16px) rotate(18deg);
+  pointer-events:none;
+  transition:opacity .28s ease,transform .42s cubic-bezier(.34,1.56,.64,1);
+}
+.float-menu-wrap.show{
+  opacity:1;
+  transform:scale(1) translateY(0) rotate(0deg);
+  pointer-events:auto;
+}
+.float-menu-btn{
+  width:46px;height:46px;
+  border-radius:50%;
+  border:1.5px solid #fff;
+  background:linear-gradient(135deg,#f990b4,#e85d8e);
+  color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 24px rgba(232,93,142,.38),0 2px 6px rgba(0,0,0,.08);
+  cursor:pointer;
+}
+.float-menu-btn:active{transform:scale(.9)}
+.float-menu-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.float-menu-wrap .menu-drop{top:54px;left:0}
+
 /* Search Bar */
 .search-row{display:flex;align-items:center;gap:8px;margin-bottom:14px}
 .search-box-wrap{flex:1;position:relative;display:flex;align-items:center}
@@ -343,6 +373,20 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .b-item.center-cart .b-badge{top:2px;right:2px;background:#fff;color:var(--pri-d);border-color:var(--pri-d)}
 </style></head><body><div id="appWrap">
 
+<!-- Floating Sticky Menu Button (Top-Left) -->
+<div class="float-menu-wrap" id="floatMenuWrap">
+  <button type="button" class="float-menu-btn" id="floatMenuBtn" onclick="toggleFloatMenu(event)" aria-label="Menu" title="Menu">
+    <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <div class="menu-drop" id="floatMenuDrop">
+    <button type="button" class="menu-item active-item" onclick="closeAllMenus();switchTab('home')">Shopping</button>
+    <div class="menu-sep"></div>
+    <a href="./shop-info.html" class="menu-item" onclick="closeAllMenus()">Shop Info</a>
+    <div class="menu-sep"></div>
+    <a href="./service.html" class="menu-item" onclick="closeAllMenus()">Services</a>
+  </div>
+</div>
+
 <!-- Floating Sticky Search Icon & Overlay Bar (Search Input + Close Button only) -->
 <button type="button" id="floatSearchBtn" class="float-search-btn" aria-label="Search" onclick="openFloatSearch()">
   <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -366,11 +410,11 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
           <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
         <div class="menu-drop" id="topMenuDrop">
-          <button type="button" class="menu-item active-item" onclick="closeTopMenu();switchTab('home')">Shopping</button>
+          <button type="button" class="menu-item active-item" onclick="closeAllMenus();switchTab('home')">Shopping</button>
           <div class="menu-sep"></div>
-          <a href="./shop-info.html" class="menu-item" onclick="closeTopMenu()">Shop Info</a>
+          <a href="./shop-info.html" class="menu-item" onclick="closeAllMenus()">Shop Info</a>
           <div class="menu-sep"></div>
-          <a href="./service.html" class="menu-item" onclick="closeTopMenu()">Services</a>
+          <a href="./service.html" class="menu-item" onclick="closeAllMenus()">Services</a>
         </div>
       </div>
       <div class="brand-box">
@@ -559,23 +603,29 @@ let items=[],cats=[],cart=safeGetArr('cart'),cCat=null,cSort=null,tF=null,isNew=
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function driveUrl(u){u=String(u||'').trim();if(!u)return'';if(u.includes('drive.google.com/')){const m=u.match(/[-\w]{25,}/);if(m)return'https://lh3.googleusercontent.com/d/'+m[0]}return u}
 
-/* Top Menu Toggle (Shopping, Shop Info, Services) */
+/* Top & Floating Menu Toggles (Shopping, Shop Info, Services) */
 function toggleTopMenu(e){
   if(e)e.stopPropagation();
-  const d=gid('topMenuDrop');
-  if(d)d.classList.toggle('open');
+  const fd=gid('floatMenuDrop');if(fd)fd.classList.remove('open');
+  const d=gid('topMenuDrop');if(d)d.classList.toggle('open');
 }
-function closeTopMenu(){
-  const d=gid('topMenuDrop');
-  if(d)d.classList.remove('open');
+function toggleFloatMenu(e){
+  if(e)e.stopPropagation();
+  const td=gid('topMenuDrop');if(td)td.classList.remove('open');
+  const d=gid('floatMenuDrop');if(d)d.classList.toggle('open');
+}
+function closeAllMenus(){
+  const td=gid('topMenuDrop');if(td)td.classList.remove('open');
+  const fd=gid('floatMenuDrop');if(fd)fd.classList.remove('open');
 }
 document.addEventListener('click',e=>{
-  const w=gid('menuWrap');
-  if(w&&!w.contains(e.target))closeTopMenu();
+  const w1=gid('menuWrap'),w2=gid('floatMenuWrap');
+  if((!w1||!w1.contains(e.target))&&(!w2||!w2.contains(e.target)))closeAllMenus();
 });
 
 /* Floating Sticky Search Icon & Overlay Controls */
 function openFloatSearch(){
+  closeAllMenus();
   const ov=gid('floatSearchOverlay'),fi=gid('floatSearchInput'),si=gid('searchInput');
   if(!ov||!fi)return;
   fi.value=si?si.value:'';
@@ -610,22 +660,27 @@ function handleSearchInput(val){
 
 /* Watch #searchWrap visibility on scroll */
 (function initSearchObserver(){
-  const wrap=gid('searchWrap'),root=gid('appScroll'),btn=gid('floatSearchBtn'),ov=gid('floatSearchOverlay');
+  const wrap=gid('searchWrap'),root=gid('appScroll'),btn=gid('floatSearchBtn'),mWrap=gid('floatMenuWrap'),ov=gid('floatSearchOverlay');
   if(!wrap||!root||!btn||'IntersectionObserver' in window===false)return;
   const obs=new IntersectionObserver(entries=>{
     const en=entries[0];
     if(wrap.style.display==='none'){
       searchBarHidden=false;
       btn.classList.remove('show');
+      if(mWrap)mWrap.classList.remove('show');
       if(ov)ov.classList.remove('open');
+      closeAllMenus();
       return;
     }
     searchBarHidden=!en.isIntersecting;
     if(searchBarHidden){
       if(!ov||!ov.classList.contains('open'))btn.classList.add('show');
+      if(mWrap)mWrap.classList.add('show');
     }else{
       btn.classList.remove('show');
+      if(mWrap)mWrap.classList.remove('show');
       if(ov)ov.classList.remove('open');
+      closeAllMenus();
     }
   },{root,threshold:0.05});
   obs.observe(wrap);
@@ -725,12 +780,14 @@ function getDiscountItems(){
 }
 
 function switchTab(tab){
+  closeAllMenus();
   ['homeView','catalogView','cartModal','websiteOrderModal','historyModal'].forEach(k=>{const e=gid(k);if(e)e.style.display='none'});
   const showSearch=(tab==='home'||tab==='category'||tab==='new'||tab==='discount');
   gid('searchWrap').style.display=showSearch?'flex':'none';
   if(gid('heroWrapBox'))gid('heroWrapBox').style.display=(tab==='home')?'block':'none';
   if(!showSearch){
     gid('floatSearchBtn').classList.remove('show');
+    if(gid('floatMenuWrap'))gid('floatMenuWrap').classList.remove('show');
     gid('floatSearchOverlay').classList.remove('open');
   }
   if(gid('discFilterBar'))gid('discFilterBar').style.display=(tab==='discount')?'flex':'none';
