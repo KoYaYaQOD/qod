@@ -52,13 +52,57 @@
       z-index:9998;pointer-events:none;
     }
     .tnav{
-      pointer-events:auto;max-width:560px;margin:0 auto;
+      pointer-events:auto;max-width:560px;margin:0 auto;position:relative;
       background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-      border:1.5px solid #ffe2ec;border-radius:28px;padding:6px 10px 6px 12px;
+      border:1.5px solid #ffe2ec;border-radius:28px;padding:6px 10px 6px 10px;
       display:flex;align-items:center;justify-content:space-between;gap:8px;
       box-shadow:0 8px 24px rgba(244,124,165,.2),0 2px 6px rgba(0,0,0,.04);
     }
-    .tn-left{display:flex;align-items:center;gap:8px;min-width:0}
+    .tn-left{display:flex;align-items:center;gap:7px;min-width:0}
+
+    /* Index-style Menu Button & Dropdown inside Top Sticky Bar */
+    .menu-wrap{position:relative;flex-shrink:0}
+    .tn-menu-btn{
+      width:32px;height:32px;border-radius:50%;
+      border:1.5px solid #ffdbe8;background:#fff8fb;color:var(--pri-d);
+      display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+      transition:transform .12s,background .15s;
+    }
+    .tn-menu-btn:active{transform:scale(.92)}
+    .tn-menu-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+    .menu-drop{
+      position:absolute;
+      top:42px;left:0;
+      min-width:176px;
+      background:rgba(255,255,255,.98);
+      backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+      border:1.5px solid #ffdbe8;
+      border-radius:18px;
+      padding:7px;
+      box-shadow:0 12px 30px rgba(244,124,165,.24),0 4px 10px rgba(0,0,0,.08);
+      z-index:10050;
+      opacity:0;
+      transform:translateY(-8px) scale(.94);
+      transform-origin:top left;
+      pointer-events:none;
+      transition:opacity .2s ease,transform .24s cubic-bezier(.34,1.56,.64,1);
+    }
+    .menu-drop.open{
+      opacity:1;
+      transform:translateY(0) scale(1);
+      pointer-events:auto;
+    }
+    .menu-item{
+      width:100%;display:block;text-align:left;
+      padding:10px 13px;border:none;border-radius:13px;
+      background:transparent;color:var(--txt);
+      font-size:13.5px;font-weight:800;text-decoration:none;cursor:pointer;
+      transition:background .15s,color .15s;
+    }
+    .menu-item:hover,.menu-item:active{background:var(--pri-l);color:var(--pri-d)}
+    .menu-item.active-item{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff}
+    .menu-sep{height:1px;background:#f5e4ea;margin:4px 8px}
+
     .tn-avt{
       width:30px;height:30px;border-radius:50%;
       background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;
@@ -143,6 +187,18 @@
   <div class="tnav-wrap">
     <div class="tnav">
       <div class="tn-left">
+        <div class="menu-wrap" id="svcMenuWrap">
+          <button type="button" class="tn-menu-btn" id="svcMenuBtn" aria-label="Menu" title="Menu">
+            <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="menu-drop" id="svcMenuDrop">
+            <a href="./index.html" class="menu-item" id="svcMenuShopping">Shopping</a>
+            <div class="menu-sep"></div>
+            <a href="./shop-info.html" class="menu-item" id="svcMenuShopInfo">Shop Info</a>
+            <div class="menu-sep"></div>
+            <button type="button" class="menu-item active-item" id="svcMenuServices">Services</button>
+          </div>
+        </div>
         <div class="tn-avt" id="htAvt">Q</div>
         <div class="tn-meta">
           <div class="tn-name"><span id="htName">User</span><span class="tn-role" id="htRole">ROLE</span></div>
@@ -201,6 +257,24 @@ const TABS=[
   {id:'courses',    ico:'🎓', lbl:'Courses', src:'./courses.html',    roles:['owner','admin','staff']}
 ];
 let loadedFrames={},activeTab='',memToken='',memUser=null;
+
+function closeSvcMenu(){
+  const d=gid('svcMenuDrop');
+  if(d)d.classList.remove('open');
+}
+function toggleSvcMenu(e){
+  if(e)e.stopPropagation();
+  const d=gid('svcMenuDrop');
+  if(d)d.classList.toggle('open');
+}
+gid('svcMenuBtn').addEventListener('click',toggleSvcMenu);
+gid('svcMenuShopping').addEventListener('click',closeSvcMenu);
+gid('svcMenuShopInfo').addEventListener('click',closeSvcMenu);
+gid('svcMenuServices').addEventListener('click',()=>{closeSvcMenu();if(activeTab)openTab(activeTab)});
+document.addEventListener('click',e=>{
+  const w=gid('svcMenuWrap');
+  if(w&&!w.contains(e.target))closeSvcMenu();
+});
 
 function getToken(){
   try{return String(sessionStorage.getItem('qod_token')||localStorage.getItem('qod_token')||memToken||'').trim()}
@@ -299,6 +373,7 @@ function enterHub(u){
 }
 
 function openTab(id){
+  closeSvcMenu();
   const meta=TABS.find(t=>t.id===id);
   if(!meta)return;
   activeTab=id;
@@ -316,6 +391,7 @@ function openTab(id){
 }
 
 async function hubLogout(){
+  closeSvcMenu();
   gid('setModal').classList.remove('open');
   const tk=getToken();
   try{
@@ -344,6 +420,7 @@ async function hubLogout(){
 }
 
 function reloadCurrentTab(){
+  closeSvcMenu();
   gid('setModal').classList.remove('open');
   const meta=TABS.find(t=>t.id===activeTab);
   const fr=gid('fr-'+activeTab);
@@ -353,7 +430,7 @@ function reloadCurrentTab(){
 gid('hubLoginBtn').addEventListener('click',doHubLogin);
 gid('hubUser').addEventListener('keydown',e=>{if(e.key==='Enter')gid('hubPin').focus()});
 gid('hubPin').addEventListener('keydown',e=>{if(e.key==='Enter')doHubLogin()});
-gid('openSetBtn').addEventListener('click',()=>gid('setModal').classList.add('open'));
+gid('openSetBtn').addEventListener('click',()=>{closeSvcMenu();gid('setModal').classList.add('open')});
 gid('closeSetBtn').addEventListener('click',()=>gid('setModal').classList.remove('open'));
 gid('setModal').addEventListener('click',e=>{if(e.target===gid('setModal'))gid('setModal').classList.remove('open')});
 gid('reloadTabBtn').addEventListener('click',reloadCurrentTab);
