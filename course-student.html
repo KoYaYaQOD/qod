@@ -13,7 +13,7 @@
       --txt:#1c2b4d;--mut:#687999;--line:rgba(205,227,255,0.75);
       --ok:#1f9d57;--err:#e11d48;--sh:0 8px 24px rgba(90,158,255,0.13);
     }
-    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;overflow-wrap:anywhere}
     body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;padding:calc(14px + env(safe-area-inset-top)) 14px calc(108px + env(safe-area-inset-bottom))}
     .wrap{max-width:720px;margin:0 auto}
 
@@ -24,7 +24,7 @@
     .b-title{font-size:16px;font-weight:900;color:var(--pri-d)}
     .icon-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.9);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;color:var(--txt);box-shadow:var(--sh)}
 
-    .err-box{display:none;background:#ffe5ec;border:1.5px solid #ff9eb5;color:#9f1239;border-radius:16px;padding:11px 14px;margin-bottom:12px;font-size:12.5px;font-weight:700}
+    .err-box{display:none;background:#ffe5ec;border:1.5px solid #ff9eb5;color:#9f1239;border-radius:16px;padding:11px 14px;margin-bottom:12px;font-size:12.5px;font-weight:700;line-height:1.5}
     .err-box.show{display:block}
 
     .continue-banner{display:none;background:linear-gradient(135deg,#fff,#eef7ff);border:1.5px solid var(--line);border-radius:20px;padding:12px 14px;margin-bottom:12px;box-shadow:var(--sh);align-items:center;justify-content:space-between;gap:10px}
@@ -81,6 +81,8 @@
     .field{margin-bottom:10px}
     .field label{display:block;font-size:12px;font-weight:800;margin-bottom:4px;color:var(--mut)}
     .field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:13.5px;outline:none;font-family:inherit;background:#fff}
+    .slip-prev-img{display:block;max-width:160px;max-height:220px;width:auto;height:auto;margin:0 auto;border-radius:10px;border:1.5px solid #cfe3ff;object-fit:contain}
+    .status-msg{margin-top:10px;font-size:12px;font-weight:700;text-align:center;line-height:1.55;padding:0 4px}
 
     .lesson-card{background:#f4f9ff;border:1.5px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
     .lesson-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
@@ -133,7 +135,6 @@
     <button class="btn soft" onclick="resumeLastCourse()">ဖွင့်မည်</button>
   </div>
 
-  <!-- 1. Home View -->
   <div id="view-home" class="panel plain active">
     <div class="hero-wrap">
       <div class="hero-slider" id="heroSlider"></div>
@@ -154,21 +155,19 @@
     <div class="grid" id="homeGrid">Loading...</div>
   </div>
 
-  <!-- 2. Courses View -->
   <div id="view-courses" class="panel plain">
     <input class="search-in" id="searchInputAll" placeholder="သင်တန်း ရှာရန်..." oninput="syncSearch(this.value)" />
     <div class="sec-head"><h3>All Online Courses</h3></div>
     <div class="grid" id="allGrid">Loading...</div>
   </div>
 
-  <!-- 3. My Lessons -->
   <div id="view-join" class="panel">
     <h3 style="margin-bottom:6px">🎓 My Lessons (Confirmation Unlock)</h3>
     <p style="font-size:12px;color:var(--mut);margin-bottom:10px">သင်တန်းရွေးပြီး Confirmation Number ထည့်ပါက သက်ဆိုင်ရာ Lesson များ ပွင့်လာပါမည်။</p>
     <div class="field"><label>သင်တန်း ရွေးချယ်ပါ</label><select id="joinCourseSel"></select></div>
     <div class="field"><label>Confirmation Number</label><input id="joinConfInput" placeholder="ဥပမာ - 95005082.5.26" /></div>
     <button class="btn pri" id="joinBtn" onclick="verifyAndJoin()">Lesson များ ဖွင့်ကြည့်မည်</button>
-    <div id="joinStatus" style="margin:10px 0 4px;font-size:12.5px;font-weight:700"></div>
+    <div class="status-msg" id="joinStatus"></div>
     <div class="prog-bar" id="progWrap" style="display:none"><div class="prog-fill" id="progFill"></div></div>
     <div id="certBox" style="display:none;margin-bottom:12px" class="lesson-card">
       <b>🏆 Congratulations! 100% ပြီးစီးပါပြီ</b>
@@ -178,13 +177,11 @@
     <div id="lessonsResult"></div>
   </div>
 
-  <!-- 4. Saved Tab -->
   <div id="view-saved" class="panel plain">
     <div class="sec-head"><h3>🔖 Saved Courses</h3></div>
     <div class="grid" id="savedGrid">သိမ်းဆည်းထားသော သင်တန်း မရှိသေးပါ</div>
   </div>
 
-  <!-- 5. Homework Showcase Gallery -->
   <div id="view-gallery" class="panel">
     <h3 style="margin-bottom:8px">🖼️ Student Homework Showcase</h3>
     <div class="field"><label>ကျောင်းသားအမည် *</label><input id="galName" placeholder="သင့်အမည်" /></div>
@@ -192,18 +189,17 @@
     <div class="field"><label>မှတ်ချက်</label><input id="galCaption" placeholder="လက်ရာအကြောင်း..." /></div>
     <div class="field"><label>လက်ရာပုံ *</label><input id="galPhoto" type="file" accept="image/*" onchange="handleGalPhoto(this)" /></div>
     <button class="btn pri" id="galBtn" onclick="submitHomework()">Showcase တင်မည်</button>
-    <div id="galStatus" style="margin-top:8px;font-size:12px;font-weight:700"></div>
+    <div class="status-msg" id="galStatus"></div>
     <div class="gallery-grid" id="galleryGrid"></div>
   </div>
 
-  <!-- Course Detail -->
   <div id="view-detail" class="panel">
     <button class="btn soft" style="margin-bottom:10px" onclick="switchView('courses')">← Back</button>
     <div class="det-slider" id="detSlider"></div>
     <div id="detComboBadge" class="combo-tag" style="display:none"></div>
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px">
       <h2 id="detName" style="font-size:19px"></h2>
-      <button class="icon-btn" id="detFavBtn" onclick="toggleFavDetail()" title="Save Course">♡</button>
+      <button class="icon-btn" id="detFavBtn" onclick="toggleFavDetail()">♡</button>
     </div>
     <div id="detPrice" style="font-size:18px;font-weight:900;color:var(--pri-d);margin-bottom:10px"></div>
     <p id="detDesc" style="font-size:13px;color:var(--mut);line-height:1.55;margin-bottom:12px;white-space:pre-line"></p>
@@ -216,7 +212,6 @@
     <button class="btn pri" onclick="openEnrollForm()">Enroll Now (MMQR / Slip တင်မည်)</button>
   </div>
 
-  <!-- Enroll Form -->
   <div id="view-enroll" class="panel">
     <button class="btn soft" style="margin-bottom:10px" onclick="switchView('detail')">← Back</button>
     <h3 style="margin-bottom:8px">Enroll Request</h3>
@@ -238,11 +233,10 @@
       <div id="enSlipPrev" style="margin-top:8px;text-align:center"></div>
     </div>
     <button class="btn pri" id="enSubmitBtn" onclick="submitEnroll()">Enroll Request ပို့မည်</button>
-    <div id="enStatus" style="margin-top:10px;font-size:12.5px;font-weight:700;text-align:center"></div>
+    <div class="status-msg" id="enStatus"></div>
   </div>
 </div>
 
-<!-- Bottom Nav -->
 <div class="bnav-wrap">
   <div class="bnav">
     <button class="b-btn active" id="nb-home" onclick="switchView('home')"><span>🏠</span><span>Home</span></button>
@@ -253,7 +247,6 @@
   </div>
 </div>
 
-<!-- In-Page Video Popup Modal -->
 <div class="modal" id="videoModal" onclick="if(event.target===this)closeVideoModal()">
   <div class="modal-box">
     <div class="modal-head">
@@ -472,16 +465,18 @@ function openEnrollForm(){
 }
 function handleEnrollSlip(inp){
   const f=inp.files&&inp.files[0], prev=document.getElementById('enSlipPrev'); slip64=''; prev.innerHTML=''; if(!f) return;
-  const r=new FileReader(); r.onload=e=>{ const img=new Image(); img.onload=()=>{ const c=document.createElement('canvas'); let w=img.width,h=img.height,max=640; if(w>h&&w>max){h=Math.round(h*max/w);w=max}else if(h>max){w=Math.round(w*max/h);h=max} c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h); const du=c.toDataURL('image/jpeg',0.6); slip64=du.split(',')[1]||''; prev.innerHTML=`<img src="${du}" style="max-width:140px;border-radius:10px"/>`; }; img.src=e.target.result; }; r.readAsDataURL(f);
+  const r=new FileReader(); r.onload=e=>{ const img=new Image(); img.onload=()=>{ const c=document.createElement('canvas'); let w=img.width,h=img.height,max=640; if(w>h&&w>max){h=Math.round(h*max/w);w=max}else if(h>max){w=Math.round(w*max/h);h=max} c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h); const du=c.toDataURL('image/jpeg',0.6); slip64=du.split(',')[1]||''; prev.innerHTML=`<img class="slip-prev-img" src="${du}" alt="slip"/>`; }; img.src=e.target.result; }; r.readAsDataURL(f);
 }
 async function submitEnroll(){
   const name=document.getElementById('enName').value.trim(), phone=document.getElementById('enPhone').value.trim(), courseName=document.getElementById('enCourse').value.trim(), note=document.getElementById('enNote').value.trim(), st=document.getElementById('enStatus');
   if(!name||!phone||!slip64){ st.style.color='#e11d48'; st.textContent='အမည်၊ ဖုန်း နှင့် Slip ပုံ ဖြည့်ပါ'; return; }
-  const btn=document.getElementById('enSubmitBtn'); btn.disabled=true; st.textContent='⏳ ပို့နေပါသည်...';
+  const btn=document.getElementById('enSubmitBtn'); btn.disabled=true; st.style.color='var(--mut)'; st.textContent='⏳ ပို့နေပါသည်...';
   try{
     const res=await fetch(COURSE_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'submitEnrollRequest',name,phone,courseName,note,slipBase64:slip64,slipMime:'image/jpeg'})});
     const j=JSON.parse(await res.text()); if(!j||!j.ok) throw new Error((j&&j.error)||'Failed');
-    st.style.color='#1f9d57'; st.textContent='✅ '+j.message; slip64=''; document.getElementById('enSlip').value=''; document.getElementById('enSlipPrev').innerHTML='';
+    st.style.color=j.slipUploadOk===false?'#b45309':'#1f9d57';
+    st.textContent=(j.slipUploadOk===false?'⚠️ ':'✅ ')+j.message;
+    slip64=''; document.getElementById('enSlip').value=''; document.getElementById('enSlipPrev').innerHTML='';
   }catch(e){ st.style.color='#e11d48'; st.textContent='❌ '+e.message; } finally{ btn.disabled=false; }
 }
 
