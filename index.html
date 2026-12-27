@@ -29,16 +29,20 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .icon-circ:active{transform:scale(.93)}
 .icon-circ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .h-badge{position:absolute;top:-3px;right:-3px;background:var(--pri-d);color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;padding:0 4px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;border:2px solid #fff}
+.h-badge.unread{background:#e53935;animation:pulseBadge 1.4s ease-in-out infinite}
+@keyframes pulseBadge{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
 .brand-box{min-width:0}
 .brand-sub{font-size:11px;color:var(--mut);margin:0;line-height:1.2}
 .brand-name{font-size:20px;font-weight:900;color:var(--pri-d);margin:0;letter-spacing:-.3px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand-tag{font-size:10px;color:#b08c9b;margin:1px 0 0;font-weight:600}
-.head-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.head-right{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.lang-pill{height:34px;padding:0 10px;border-radius:18px;border:1.5px solid #ffdbe8;background:#ffffff;color:var(--pri-d);font-size:11px;font-weight:900;cursor:pointer;box-shadow:0 4px 10px rgba(244,124,165,.14);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.lang-pill:active{transform:scale(.93)}
 
 /* Top Menu Dropdown */
 .menu-wrap{position:relative;flex-shrink:0}
 .menu-drop{
-  position:absolute;top:50px;left:0;min-width:186px;
+  position:absolute;top:50px;left:0;min-width:190px;
   background:rgba(255,255,255,.98);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border:1.5px solid #ffdbe8;border-radius:18px;padding:8px;
   box-shadow:0 12px 30px rgba(244,124,165,.22),0 4px 10px rgba(0,0,0,.06);
@@ -221,10 +225,13 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .app-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 .app-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:var(--pri-l);color:var(--pri-d);border:1.5px solid #ffd6e5;border-radius:16px;padding:10px 4px;cursor:pointer;font-size:10px;font-weight:800}
 .app-btn svg{width:22px;height:22px;fill:currentColor}
+.social-warn{text-align:center;font-size:11.5px;color:#6b4f5a;margin:12px 2px 2px;line-height:1.55;font-weight:600}
 
 /* V5.9 Order History & Timeline UI */
 #orderedList{list-style:none;padding:0;margin:0;width:100%}
-#orderedList li{border:1.5px solid #f0e4e9;border-radius:16px;padding:12px;margin-bottom:12px;background:#fff9fb;width:100%}
+#orderedList li{border:1.5px solid #f0e4e9;border-radius:16px;padding:12px;margin-bottom:12px;background:#fff9fb;width:100%;position:relative}
+#orderedList li.has-unread{border-color:#e53935;box-shadow:0 4px 14px rgba(229,57,53,.14)}
+.unread-pill{display:inline-block;background:#e53935;color:#fff;font-size:9px;font-weight:900;padding:2px 7px;border-radius:10px;margin-left:6px;vertical-align:middle}
 .order-summary{font-size:13px;font-weight:bold;color:#333}
 .order-id{font-size:12px;font-weight:normal;color:#555;display:block;margin-bottom:4px}
 .total-amount{font-weight:bold;color:#e05688}
@@ -283,6 +290,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .b-item.center-cart{flex:0 0 58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;margin-top:-24px;box-shadow:0 8px 20px rgba(232,93,142,.4);border:4px solid #ffffff}
 .b-item.center-cart svg{width:24px;height:24px}
 .b-badge{position:absolute;top:0;right:14%;background:var(--pri-d);color:#fff;font-size:9px;font-weight:800;min-width:16px;height:16px;padding:0 4px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #fff}
+.b-badge.unread{background:#e53935}
 .b-item.center-cart .b-badge{top:2px;right:2px;background:#fff;color:var(--pri-d);border-color:var(--pri-d)}
 </style></head><body><div id="appWrap">
 
@@ -292,13 +300,15 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
     <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
   </button>
   <div class="menu-drop" id="floatMenuDrop">
-    <button type="button" class="menu-item active-item" onclick="closeAllMenus();switchTab('home')">Shopping</button>
+    <button type="button" class="menu-item active-item" data-i18n="menuShopping" onclick="closeAllMenus();switchTab('home')">Shopping</button>
     <div class="menu-sep"></div>
-    <a href="./course-student.html" class="menu-item" onclick="closeAllMenus()">Online Course</a>
+    <a href="./course-student.html" class="menu-item" data-i18n="menuCourse" onclick="closeAllMenus()">Online Course</a>
     <div class="menu-sep"></div>
-    <a href="./shop-info.html" class="menu-item" onclick="closeAllMenus()">Shop Info</a>
+    <a href="./shop-info.html" class="menu-item" data-i18n="menuInfo" onclick="closeAllMenus()">Shop Info</a>
     <div class="menu-sep"></div>
-    <a href="./service.html" class="menu-item" onclick="closeAllMenus()">Services</a>
+    <a href="./service.html" class="menu-item" data-i18n="menuServices" onclick="closeAllMenus()">Services</a>
+    <div class="menu-sep"></div>
+    <button type="button" class="menu-item" id="floatMenuLangBtn" onclick="toggleLang();closeAllMenus()">🌐 Switch to English</button>
   </div>
 </div>
 
@@ -330,24 +340,27 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
           <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
         <div class="menu-drop" id="topMenuDrop">
-          <button type="button" class="menu-item active-item" onclick="closeAllMenus();switchTab('home')">Shopping</button>
+          <button type="button" class="menu-item active-item" data-i18n="menuShopping" onclick="closeAllMenus();switchTab('home')">Shopping</button>
           <div class="menu-sep"></div>
-          <a href="./course-student.html" class="menu-item" onclick="closeAllMenus()">Online Course</a>
+          <a href="./course-student.html" class="menu-item" data-i18n="menuCourse" onclick="closeAllMenus()">Online Course</a>
           <div class="menu-sep"></div>
-          <a href="./shop-info.html" class="menu-item" onclick="closeAllMenus()">Shop Info</a>
+          <a href="./shop-info.html" class="menu-item" data-i18n="menuInfo" onclick="closeAllMenus()">Shop Info</a>
           <div class="menu-sep"></div>
-          <a href="./service.html" class="menu-item" onclick="closeAllMenus()">Services</a>
+          <a href="./service.html" class="menu-item" data-i18n="menuServices" onclick="closeAllMenus()">Services</a>
+          <div class="menu-sep"></div>
+          <button type="button" class="menu-item" id="topMenuLangBtn" onclick="toggleLang();closeAllMenus()">🌐 Switch to English</button>
         </div>
       </div>
       <div class="brand-box">
-        <p class="brand-sub">Hello, Handmade Lover!</p>
+        <p class="brand-sub" data-i18n="brandSub">Hello, Handmade Lover!</p>
         <h1 class="brand-name">Queen Of Dreamer</h1>
-        <p class="brand-tag">Handmade & Craft Supplies</p>
+        <p class="brand-tag" data-i18n="brandTag">Handmade & Craft Supplies</p>
       </div>
     </div>
     <div class="head-right">
-      <button type="button" class="icon-circ" onclick="switchTab('history')" title="Order History">
-        <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg>
+      <button type="button" class="lang-pill" id="headerLangBtn" onclick="toggleLang()" title="Language">EN</button>
+      <button type="button" class="icon-circ" onclick="switchTab('history')" title="Order Updates">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         <span class="h-badge" id="headHistoryCount">0</span>
       </button>
       <button type="button" class="icon-circ" onclick="switchTab('cart')" title="Cart">
@@ -379,23 +392,23 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 <!-- HOME PAGE VIEW -->
 <div id="homeView">
   <div class="sec-head">
-    <h2 class="sec-title">Categories</h2>
-    <button type="button" class="sec-link" onclick="switchTab('category')">View All →</button>
+    <h2 class="sec-title" data-i18n="secCategories">Categories</h2>
+    <button type="button" class="sec-link" data-i18n="viewAll" onclick="switchTab('category')">View All →</button>
   </div>
   <div class="cat-strip" id="homeCatStrip"></div>
 
   <div class="sec-head">
-    <h2 class="sec-title">အသစ်ရောက်</h2>
-    <button type="button" class="sec-link" onclick="switchTab('new')">View All →</button>
+    <h2 class="sec-title" data-i18n="secNew">အသစ်ရောက်</h2>
+    <button type="button" class="sec-link" data-i18n="viewAll" onclick="switchTab('new')">View All →</button>
   </div>
   <div class="grid" id="homeNewGrid">Please Wait…</div>
 
   <div class="promo-banner">
     <div>
-      <p class="pb-tag">Website Order OFFER</p>
-      <p class="pb-title">Up to 10% OFF</p>
-      <p class="pb-sub">Website မှ မှာယူသည့် Order များအတွက်အထူး Discount များ</p>
-      <button type="button" class="pb-btn" onclick="switchTab('discount')">Discount ကြည့်မည် →</button>
+      <p class="pb-tag" data-i18n="promoTag">Website Order OFFER</p>
+      <p class="pb-title" data-i18n="promoTitle">Up to 10% OFF</p>
+      <p class="pb-sub" data-i18n="promoSub">Website မှ မှာယူသည့် Order များအတွက်အထူး Discount များ</p>
+      <button type="button" class="pb-btn" data-i18n="promoBtn" onclick="switchTab('discount')">Discount ကြည့်မည် →</button>
     </div>
     <div class="pb-badge"><b>10%</b><small>VIP OFF</small></div>
   </div>
@@ -406,9 +419,9 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
   <div id="discFilterBar" class="disc-filter-bar" style="display:none"></div>
   <div class="sort-buttons">
     <div id="subSortRow" class="sort-sub-row">
-      <button type="button" class="sort-sub-btn" onclick="sortBySub('Price',0)">Price</button>
-      <button type="button" class="sort-sub-btn" onclick="sortBySub('Stock',1)">Stock</button>
-      <button type="button" class="sort-sub-btn" onclick="sortBySub('Name',2)">Name</button>
+      <button type="button" class="sort-sub-btn" data-i18n="sortPrice" onclick="sortBySub('Price',0)">Price</button>
+      <button type="button" class="sort-sub-btn" data-i18n="sortStock" onclick="sortBySub('Stock',1)">Stock</button>
+      <button type="button" class="sort-sub-btn" data-i18n="sortName" onclick="sortBySub('Name',2)">Name</button>
     </div>
   </div>
   <div class="category-buttons" id="categoryButtons" style="display:grid;"></div>
@@ -418,51 +431,52 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 
 <!-- CART PANEL -->
 <div id="cartModal" class="page-panel">
-  <div class="panel-head"><h3>Your Cart</h3><button type="button" class="close-btn" onclick="switchTab('home')">ပြန်ကြည့်မည်</button></div>
+  <div class="panel-head"><h3 data-i18n="cartTitle">Your Cart</h3><button type="button" class="close-btn" data-i18n="backShop" onclick="switchTab('home')">ပြန်ကြည့်မည်</button></div>
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-    <p style="font-size:11px;color:#777;margin:0;flex:1;">(Screenshot ရိုက်၍လည်း Chatbox တွင် ပေးပို့ မှာယူနိုင်ပါသည်)</p>
-    <button type="button" class="clear-cart-btn" onclick="clearCart()">Clear Cart</button>
+    <p style="font-size:11px;color:#777;margin:0;flex:1;" data-i18n="cartScreenshotHint">(Screenshot ရိုက်၍လည်း Chatbox တွင် ပေးပို့ မှာယူနိုင်ပါသည်)</p>
+    <button type="button" class="clear-cart-btn" data-i18n="clearCart" onclick="clearCart()">Clear Cart</button>
   </div>
   <ul id="cartItems"></ul>
-  <p style="text-align:right;font-weight:800;font-size:15px;margin-top:10px;color:var(--pri-d)">Total: <span id="cartTotal">0</span> MMK</p>
-  <p style="text-align:center;font-size:11px;color:#888;margin:4px 0 8px;line-height:1.4;">( Website တွင် ငွေလွှဲမှာယူပါက သတ်မှတ်ထားသည့် VIP Discount များ ရရှိနိုင်သည်)</p>
-  <button type="button" class="c-btn" onclick="openWebsiteOrderModal()">Website တွင် ငွေလွှဲ မှာယူမည်</button>
+  <p style="text-align:right;font-weight:800;font-size:15px;margin-top:10px;color:var(--pri-d)"><span data-i18n="totalLbl">Total</span>: <span id="cartTotal">0</span> MMK</p>
+  <p style="text-align:center;font-size:11px;color:#888;margin:4px 0 8px;line-height:1.4;" data-i18n="cartVipHint">( Website တွင် ငွေလွှဲမှာယူပါက သတ်မှတ်ထားသည့် VIP Discount များ ရရှိနိုင်သည်)</p>
+  <button type="button" class="c-btn" data-i18n="orderWebBtn" onclick="openWebsiteOrderModal()">Website တွင် ငွေလွှဲ မှာယူမည်</button>
   <div class="app-row">
     <button type="button" class="app-btn" onclick="coTg()"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.1.17.24.18.34.02.07.02.21.01.33z"/></svg><span>Telegram</span></button>
     <button type="button" class="app-btn" onclick="coSms()"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg><span>SMS</span></button>
     <button type="button" class="app-btn" onclick="coMsg()"><svg viewBox="0 0 24 24"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.13.26.35.27.57l.05 1.78c.02.63.67 1.04 1.24.78l1.98-.87c.17-.08.36-.1.55-.06.88.24 1.81.37 2.77.37 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm5.89 7.64l-2.93 4.67c-.46.73-1.44.92-2.13.4l-2.34-1.75a.6.6 0 0 0-.72 0l-3.16 2.4c-.42.32-.97-.19-.68-.64l2.93-4.67c.46-.73 1.44-.92 2.13-.4l2.34 1.75a.6.6 0 0 0 .72 0l3.16-2.4c.42-.32.97.19.68.64z"/></svg><span>Messenger</span></button>
     <button type="button" class="app-btn" onclick="coVb()"><svg viewBox="0 0 24 24"><path d="M19.44 4.56C17.65 2.89 15.02 2 12 2 6.5 2 2 6.1 2 11.2c0 2.66 1.15 5.01 3.1 6.7v3.3c0 .45.54.67.85.35l2.76-2.76c1.05.28 2.15.41 3.29.41 5.5 0 10-4.1 10-9.2 0-2.85-1.15-5.38-2.56-6.64zm-2.3 10.61c-.41 1.13-1.66 1.84-2.75 1.49-2.84-.93-6.06-4.01-7.06-6.79-.4-1.08.35-2.32 1.48-2.73.41-.15.86.02 1.09.39l1.02 1.65c.2.32.14.73-.14.99l-.58.54c-.16.15-.2.39-.1.58.62 1.17 1.63 2.17 2.82 2.78.19.1.43.06.58-.1l.54-.58c.26-.28.67-.34.99-.14l1.65 1.02c.37.23.54.68.4 1.1z"/></svg><span>Viber</span></button>
   </div>
+  <p class="social-warn" data-i18n="socialWarn">Social Media တို့မှ မှာယူလိုပါက ⚠️ရံဖန်ရံခါ 2 ခါ နှိပ်ရန်လိုအပ်သည်⚠️ခလုပ်နှိပ်လိုက်ပါက Order List ကို Auto Copy လုပ်ပေးပါမည် Facebook Messenger / Viber တွင် Paste နှိပ်ပြီး Order တင်ပါ ⚠️</p>
 </div>
 
 <!-- WEBSITE ORDER MODAL -->
 <div id="websiteOrderModal" class="page-panel">
-  <div class="panel-head"><h3>Website Order Form</h3><button type="button" class="close-btn" onclick="switchTab('cart')">ပိတ်မည်</button></div>
+  <div class="panel-head"><h3 data-i18n="woTitle">Website Order Form</h3><button type="button" class="close-btn" data-i18n="closeBtn" onclick="switchTab('cart')">ပိတ်မည်</button></div>
   <div id="wo_formBody">
-    <label class="wo-label">အမည် <span style="color:red">*</span></label>
+    <label class="wo-label"><span data-i18n="woNameLbl">အမည်</span> <span style="color:red">*</span></label>
     <input id="wo_name" type="text" class="wo-input" placeholder="သင့်အမည်"/>
-    <label class="wo-label">ဖုန်းနံပါတ် <span style="color:red">*</span></label>
+    <label class="wo-label"><span data-i18n="woPhoneLbl">ဖုန်းနံပါတ်</span> <span style="color:red">*</span></label>
     <input id="wo_phone" type="tel" class="wo-input" placeholder="09xxxxxxxxx" oninput="checkVipPhone(this.value)"/>
     <div id="wo_vipBadge" style="display:none;margin-top:6px;padding:8px 10px;border-radius:10px;font-size:12px;font-weight:bold;"></div>
-    <div id="wo_newVipHint" style="display:none;margin-top:5px;font-size:11px;color:#e05688;font-weight:bold;">VIP Discount ရယူရန် နောက်တစ်ကြိမ်ဝယ်ယူပါက ယခု ဖုန်းနံပါတ်ကို မှတ်သားပြီး ဖြည့်သွင်းပါ</div>
-    <label class="wo-label">ပို့ရမည့်လိပ်စာ <span style="color:red">*</span></label>
+    <div id="wo_newVipHint" style="display:none;margin-top:5px;font-size:11px;color:#e05688;font-weight:bold;" data-i18n="woNewVipHint">VIP Discount ရယူရန် နောက်တစ်ကြိမ်ဝယ်ယူပါက ယခု ဖုန်းနံပါတ်ကို မှတ်သားပြီး ဖြည့်သွင်းပါ</div>
+    <label class="wo-label"><span data-i18n="woAddrLbl">ပို့ရမည့်လိပ်စာ</span> <span style="color:red">*</span></label>
     <textarea id="wo_address" rows="2" class="wo-input" placeholder="အမှတ်၊ လမ်း၊ မြို့နယ်"></textarea>
-    <label class="wo-label">မှတ်ချက် (optional)</label>
+    <label class="wo-label" data-i18n="woNoteLbl">မှတ်ချက် (optional)</label>
     <input id="wo_note" type="text" class="wo-input" placeholder="ဥပမာ - ညနေပို့ပါ"/>
     <div id="wo_orderSummary" style="background:var(--pri-l);padding:10px;border-radius:12px;margin-top:12px;font-size:12px;line-height:1.5;"></div>
-    <button type="button" onclick="const b=gid('wo_promoBox');b.style.display=b.style.display==='none'?'block':'none'" class="c-btn" style="background:#ffe8f0;color:var(--pri-d);box-shadow:none;margin-top:10px">Discount Promotion ရယူရန်</button>
-    <div id="wo_promoBox" style="display:none;background:#fff8fb;border:1.5px dashed var(--pri);border-radius:12px;padding:12px;margin-top:8px;font-size:12px;line-height:1.6;">
+    <button type="button" onclick="const b=gid('wo_promoBox');b.style.display=b.style.display==='none'?'block':'none'" class="c-btn" style="background:#ffe8f0;color:var(--pri-d);box-shadow:none;margin-top:10px" data-i18n="woPromoBtn">Discount Promotion ရယူရန်</button>
+    <div id="wo_promoBox" style="display:none;background:#fff8fb;border:1.5px dashed var(--pri);border-radius:12px;padding:12px;margin-top:8px;font-size:12px;line-height:1.6;" data-i18n-html="woPromoHtml">
       <b style="color:var(--pri-d)">VIP members ဖြစ်ရန်</b><br>• 1သိန်း နှင့် အထက် (3%)<br>• 3သိန်း နှင့်အထက် (5%)<br>• 5 သိန်းနှင့်အထက် (8%)<br>• 10 သိန်းနှင့်အထက်(10%)<br><span style="font-size:11px;color:#8f727e">* Discount ပါပြီးသား ပစ္စည်းများကို VIP % ထပ်မလျှော့ပါ။</span>
     </div>
     <div style="text-align:center;margin-top:12px;background:#fff8e1;padding:10px;border-radius:12px;border:1px dashed var(--pri);">
-      <p style="font-weight:bold;color:var(--pri-d);margin:0 0 8px;font-size:13px;">ငွေလွှဲရန် MMQR Scan</p>
+      <p style="font-weight:bold;color:var(--pri-d);margin:0 0 8px;font-size:13px;" data-i18n="woMmqrTitle">ငွေလွှဲရန် MMQR Scan</p>
       <img src="https://img1.wsimg.com/isteam/ip/d3642a51-77b3-417d-ab7c-e3bbb3d57d25/IMG_1613.jpg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:984,h:1472" alt="MMQR" style="max-width:180px;width:100%;border-radius:10px;"/>
       <p style="font-size:11px;color:#555;margin:8px 0 0;"><b>09977140017</b> Kyaw Zay Ya (KBZpay,AYAPay,WavePay,UABPay)</p>
     </div>
-    <label class="wo-label">ငွေလွှဲပြေစာ (Screenshot) <span style="color:red">*</span></label>
+    <label class="wo-label"><span data-i18n="woSlipLbl">ငွေလွှဲပြေစာ (Screenshot)</span> <span style="color:red">*</span></label>
     <input id="wo_slip" type="file" accept="image/*" onchange="handleSlipChange(this)" class="wo-input" style="padding:8px;font-size:12px;"/>
     <div id="wo_slipPreview" style="margin-top:8px;text-align:center;"></div>
-    <button id="wo_submitBtn" type="button" onclick="submitWebsiteOrder()" class="c-btn" style="margin-top:14px">Order တင်မည်</button>
+    <button id="wo_submitBtn" type="button" onclick="submitWebsiteOrder()" class="c-btn" style="margin-top:14px" data-i18n="woSubmitBtn">Order တင်မည်</button>
   </div>
   <div id="wo_status" style="margin-top:10px;"></div>
 </div>
@@ -471,11 +485,11 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 <div id="historyModal" class="page-panel">
   <div class="panel-head">
     <h3 id="orderedTitle">📋 Ordered History</h3>
-    <button type="button" class="close-btn" onclick="switchTab('home')">ပြန်ကြည့်မည်</button>
+    <button type="button" class="close-btn" data-i18n="backShop" onclick="switchTab('home')">ပြန်ကြည့်မည်</button>
   </div>
   <div id="histSearchBox" class="hist-search-wrap">
     <input id="histSearchInput" type="text" class="hist-search-input" placeholder="🔍 Order ID (သို့) ဖုန်းနံပါတ်..." autocomplete="off" onkeypress="if(event.key==='Enter')searchOrderHistory()"/>
-    <button type="button" class="hist-search-btn" onclick="searchOrderHistory()">🔍 ရှာမည်</button>
+    <button type="button" class="hist-search-btn" data-i18n="histSearchBtn" onclick="searchOrderHistory()">🔍 ရှာမည်</button>
   </div>
   <ul id="orderedList"></ul>
 </div>
@@ -486,11 +500,11 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 <div class="bnav-wrap"><div class="bnav">
   <button type="button" class="b-item active" id="bnHome" onclick="switchTab('home')">
     <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
-    <span class="lbl">Home</span>
+    <span class="lbl" data-i18n="navHome">Home</span>
   </button>
   <button type="button" class="b-item" id="bnCat" onclick="switchTab('category')">
     <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-    <span class="lbl">Category</span>
+    <span class="lbl" data-i18n="navCategory">Category</span>
   </button>
   <button type="button" class="b-item center-cart" id="bnCart" onclick="switchTab('cart')" aria-label="Cart">
     <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
@@ -499,12 +513,12 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
   </button>
   <button type="button" class="b-item" id="bnDisc" onclick="switchTab('discount')">
     <svg viewBox="0 0 24 24"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
-    <span class="lbl">Discount</span>
+    <span class="lbl" data-i18n="navDiscount">Discount</span>
   </button>
   <button type="button" class="b-item" id="bnHist" onclick="switchTab('history')">
     <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg>
     <span class="b-badge" id="orderedBarCount">0</span>
-    <span class="lbl">History</span>
+    <span class="lbl" data-i18n="navHistory">History</span>
     <span id="orderedBarInfo" style="display:none"></span>
   </button>
 </div></div></div>
@@ -519,6 +533,158 @@ const CART_SVG='<svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle c
 const SHARE_SVG='<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
 const DISC_FILTERS=[0,3,5,10,20,30,50,70];
 
+/* ================= I18N (MY / EN) ================= */
+let lang = localStorage.getItem('qodLang') === 'en' ? 'en' : 'my';
+const I18N = {
+  my: {
+    brandSub:'Hello, Handmade Lover!', brandTag:'Handmade & Craft Supplies',
+    menuShopping:'Shopping', menuCourse:'Online Course', menuInfo:'Shop Info', menuServices:'Services',
+    searchPlaceholder:'ရှာရန် ~ အမျိုးအစား / နာမည် / barcode',
+    secCategories:'Categories', secNew:'အသစ်ရောက်', viewAll:'View All →',
+    promoTag:'Website Order OFFER', promoTitle:'Up to 10% OFF',
+    promoSub:'Website မှ မှာယူသည့် Order များအတွက်အထူး Discount များ', promoBtn:'Discount ကြည့်မည် →',
+    sortPrice:'Price', sortStock:'Stock', sortName:'Name',
+    cartTitle:'Your Cart', backShop:'ပြန်ကြည့်မည်', closeBtn:'ပိတ်မည်',
+    cartScreenshotHint:'(Screenshot ရိုက်၍လည်း Chatbox တွင် ပေးပို့ မှာယူနိုင်ပါသည်)',
+    clearCart:'Clear Cart', totalLbl:'Total',
+    cartVipHint:'( Website တွင် ငွေလွှဲမှာယူပါက သတ်မှတ်ထားသည့် VIP Discount များ ရရှိနိုင်သည်)',
+    orderWebBtn:'Website တွင် ငွေလွှဲ မှာယူမည်',
+    socialWarn:'Social Media တို့မှ မှာယူလိုပါက ⚠️ရံဖန်ရံခါ 2 ခါ နှိပ်ရန်လိုအပ်သည်⚠️ခလုပ်နှိပ်လိုက်ပါက Order List ကို Auto Copy လုပ်ပေးပါမည် Facebook Messenger / Viber တွင် Paste နှိပ်ပြီး Order တင်ပါ ⚠️',
+    woTitle:'Website Order Form', woNameLbl:'အမည်', woNamePh:'သင့်အမည်',
+    woPhoneLbl:'ဖုန်းနံပါတ်', woPhonePh:'09xxxxxxxxx',
+    woAddrLbl:'ပို့ရမည့်လိပ်စာ', woAddrPh:'အမှတ်၊ လမ်း၊ မြို့နယ်',
+    woNoteLbl:'မှတ်ချက် (optional)', woNotePh:'ဥပမာ - ညနေပို့ပါ',
+    woSummaryTitle:'Order စာရင်း:', woSubtotalLbl:'မူလ (Discount ပြီး)', woVipDiscLbl:'VIP Discount (ပုံမှန်ပစ္စည်းများ)',
+    woNewVipHint:'VIP Discount ရယူရန် နောက်တစ်ကြိမ်ဝယ်ယူပါက ယခု ဖုန်းနံပါတ်ကို မှတ်သားပြီး ဖြည့်သွင်းပါ',
+    woPromoBtn:'Discount Promotion ရယူရန်',
+    woPromoHtml:'<b style="color:var(--pri-d)">VIP members ဖြစ်ရန်</b><br>• 1သိန်း နှင့် အထက် (3%)<br>• 3သိန်း နှင့်အထက် (5%)<br>• 5 သိန်းနှင့်အထက် (8%)<br>• 10 သိန်းနှင့်အထက်(10%)<br><span style="font-size:11px;color:#8f727e">* Discount ပါပြီးသား ပစ္စည်းများကို VIP % ထပ်မလျှော့ပါ။</span>',
+    woMmqrTitle:'ငွေလွှဲရန် MMQR Scan', woSlipLbl:'ငွေလွှဲပြေစာ (Screenshot)', woSubmitBtn:'Order တင်မည်',
+    priceLbl:'ဈေးနှုန်း', stockLbl:'လက်ကျန်', barcodeLbl:'Barcode', swipeShort:'ရွှေ့ >',
+    histTitle:'📋 Ordered History', histDetailTitle:'📋 Order Details',
+    histSearchPh:'🔍 Order ID (သို့) ဖုန်းနံပါတ်...', histSearchBtn:'🔍 ရှာမည်',
+    histEmpty:'မှာယူထားသော မှတ်တမ်း မရှိသေးပါ။ (Order ID သို့မဟုတ် ဖုန်းနံပါတ်ဖြင့် ရှာဖွေနိုင်ပါသည်)',
+    histNotFound:'ရှာဖွေထားသော Order မတွေ့ပါ။', histBackList:'🔄 မူလစာရင်းပြန်ကြည့်မည်',
+    histBackBtn:'🔙 History စာရင်းသို့ ပြန်သွားမည်', histDetailsBtn:'အသေးစိတ်ကြည့်ရန် ⌄',
+    histSocialBtn:'🛒 ပစ္စည်းအပြည့်အစုံ ကြည့်မည်', histSearchCount:'🔍 ရှာဖွေတွေ့ရှိမှု',
+    histCloseSearch:'✕ ပိတ်မည်', histItemsLbl:'📦 မှာထားသော ပစ္စည်းများ', histCopyBtn:'📋 ကူးယူမည်',
+    histCopied:'ကူးယူပြီးပါပြီ', histSlipLbl:'🧾 ငွေလွှဲပြေစာ', histNoSlip:'No slip',
+    histStatusLbl:'📊 Order Status', histSearching:'⏳ စနစ်ထဲမှ ရှာဖွေနေပါသည်...',
+    histLoading:'⏳ Status ဖတ်နေပါသည်...', histLoadingItems:'⏳ ပစ္စည်းစာရင်း ဖတ်နေပါသည်...',
+    histCancel:'❌ အော်ဒါ ပယ်ဖျက်ခံရပါသည်', histCheckProd:'ပစ္စည်းပုံ<br>စစ်ဆေးရန်',
+    histCheckPack:'Packing Box/Bag<br>ပုံစစ်ဆေးရန်', histCheckDeli:'Delivery ပြေစာ<br>စစ်ဆေးရန်',
+    histNewUpdate:'အသစ်',
+    cartEmpty:'စျေးခြင်းတောင်း အလွတ်ဖြစ်နေပါသည်။',
+    qtyHint:'ဝယ်ယူလိုသည့်အရေအတွက်ဖြည့်ရန်', addToCart:'Add to Cart', addedCart:'Cart ထဲ ထည့်ပြီး ✨',
+    outOfStock:'Out of Stock', selectCat:'Category ကို ရွေးချယ်ပါ',
+    noNew:'အသစ်ရောက်ပစ္စည်း မရှိသေးပါ။', noDisc:'Discount ပစ္စည်း မရှိသေးပါ။',
+    vmTitle:'အသစ်ရောက်ပစ္စည်းများ<br>အားလုံးကြည့်ရန်', vmSub:'View All New Arrivals →',
+    swipeHint:'ပုံများကို ဘေးသို့ရွှေ့ကြည့်ပါ',
+    navHome:'Home', navCategory:'Category', navDiscount:'Discount', navHistory:'History',
+    errCart:'စျေးခြင်းတောင်း အလွတ်ဖြစ်နေပါသည်။', errName:'အမည် ဖြည့်သွင်းပေးပါ။',
+    errPhone:'ဖုန်းနံပါတ် မှန်ကန်စွာ ဖြည့်ပါ။', errAddr:'ပို့ရမည့်လိပ်စာ အပြည့်အစုံ ဖြည့်ပါ။',
+    errSlip:'ငွေလွှဲပြေစာ (Screenshot) ဓာတ်ပုံ ရွေးပေးပါ။',
+    okTitle:'Order တင်ခြင်း အောင်မြင်ပါသည်။', okSub:'Admin မှ စစ်ဆေးပြီး မကြာမီ ပြန်လည်ဆက်သွယ်ပါမည်။',
+    okIdLbl:'သင်၏ Order ID (မှတ်သားထားရန်)', okCopyId:'Order ID Copy ကူးမည်', okViewHist:'Order History ကြည့်မည်',
+    vipValid:'VIP Customer မှန်ကန်ပါသည်'
+  },
+  en: {
+    brandSub:'Hello, Handmade Lover!', brandTag:'Handmade & Craft Supplies',
+    menuShopping:'Shopping', menuCourse:'Online Course', menuInfo:'Shop Info', menuServices:'Services',
+    searchPlaceholder:'Search ~ Category / Name / Barcode',
+    secCategories:'Categories', secNew:'New Arrivals', viewAll:'View All →',
+    promoTag:'Website Order OFFER', promoTitle:'Up to 10% OFF',
+    promoSub:'Special Discounts for Website Orders', promoBtn:'View Discounts →',
+    sortPrice:'Price', sortStock:'Stock', sortName:'Name',
+    cartTitle:'Your Cart', backShop:'Back to Shop', closeBtn:'Close',
+    cartScreenshotHint:'(You can also take a screenshot and send it in chat to order)',
+    clearCart:'Clear Cart', totalLbl:'Total',
+    cartVipHint:'(Pay & order on the website to unlock VIP Discounts)',
+    orderWebBtn:'Order & Pay on Website',
+    socialWarn:'When ordering via Social Media, ⚠️ you may occasionally need to tap twice ⚠️. Tapping a button will Auto Copy your Order List. Please Paste it into Facebook Messenger / Viber to place your order ⚠️',
+    woTitle:'Website Order Form', woNameLbl:'Name', woNamePh:'Your Name',
+    woPhoneLbl:'Phone Number', woPhonePh:'09xxxxxxxxx',
+    woAddrLbl:'Delivery Address', woAddrPh:'No., Street, Township',
+    woNoteLbl:'Note (optional)', woNotePh:'e.g., Deliver in the evening',
+    woSummaryTitle:'Order List:', woSubtotalLbl:'Subtotal (after item disc)', woVipDiscLbl:'VIP Discount (regular items)',
+    woNewVipHint:'Save this phone number to get VIP Discount on your next order!',
+    woPromoBtn:'View Discount Promotion',
+    woPromoHtml:'<b style="color:var(--pri-d)">How to become a VIP member</b><br>• 100,000 MMK & above (3%)<br>• 300,000 MMK & above (5%)<br>• 500,000 MMK & above (8%)<br>• 1,000,000 MMK & above (10%)<br><span style="font-size:11px;color:#8f727e">* Already discounted items do not get extra VIP %.</span>',
+    woMmqrTitle:'Scan MMQR to Pay', woSlipLbl:'Payment Slip (Screenshot)', woSubmitBtn:'Submit Order',
+    priceLbl:'Price', stockLbl:'Stock', barcodeLbl:'Barcode', swipeShort:'Swipe >',
+    histTitle:'📋 Ordered History', histDetailTitle:'📋 Order Details',
+    histSearchPh:'🔍 Order ID or Phone number...', histSearchBtn:'🔍 Search',
+    histEmpty:'No order history yet. (You can search by Order ID or Phone number)',
+    histNotFound:'No matching order found.', histBackList:'🔄 Back to History',
+    histBackBtn:'🔙 Back to Order History', histDetailsBtn:'View Details ⌄',
+    histSocialBtn:'🛒 View Order Items', histSearchCount:'🔍 Search results',
+    histCloseSearch:'✕ Close', histItemsLbl:'📦 Ordered Items', histCopyBtn:'📋 Copy',
+    histCopied:'Copied!', histSlipLbl:'🧾 Payment Slip', histNoSlip:'No slip',
+    histStatusLbl:'📊 Order Status', histSearching:'⏳ Searching system...',
+    histLoading:'⏳ Loading status...', histLoadingItems:'⏳ Loading items...',
+    histCancel:'❌ Order Cancelled', histCheckProd:'Product<br>Photo',
+    histCheckPack:'Packing Box/Bag<br>Photo', histCheckDeli:'Delivery<br>Receipt',
+    histNewUpdate:'NEW',
+    cartEmpty:'Your cart is empty.',
+    qtyHint:'Enter quantity to buy', addToCart:'Add to Cart', addedCart:'Added to Cart ✨',
+    outOfStock:'Out of Stock', selectCat:'Please select a Category',
+    noNew:'No new arrivals yet.', noDisc:'No discounted items yet.',
+    vmTitle:'View All<br>New Arrivals', vmSub:'See more →',
+    swipeHint:'Swipe sideways to view more photos',
+    navHome:'Home', navCategory:'Category', navDiscount:'Discount', navHistory:'History',
+    errCart:'Your cart is empty.', errName:'Please enter your name.',
+    errPhone:'Please enter a valid phone number.', errAddr:'Please enter your full address.',
+    errSlip:'Please upload your payment slip screenshot.',
+    okTitle:'Order submitted successfully!', okSub:'Admin will verify and contact you shortly.',
+    okIdLbl:'Your Order ID (keep for tracking)', okCopyId:'Copy Order ID', okViewHist:'View Order History',
+    vipValid:'Verified VIP Customer'
+  }
+};
+const t = k => (I18N[lang] && I18N[lang][k]) || I18N.my[k] || k;
+
+function applyLanguage(){
+  document.documentElement.lang = lang;
+  const hBtn = gid('headerLangBtn');
+  if(hBtn) hBtn.textContent = lang === 'my' ? 'EN' : 'မြန်မာ';
+  const m1 = gid('topMenuLangBtn'), m2 = gid('floatMenuLangBtn');
+  const mTxt = lang === 'my' ? '🌐 Switch to English' : '🌐 မြန်မာဘာသာသို့';
+  if(m1) m1.textContent = mTxt;
+  if(m2) m2.textContent = mTxt;
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if(k && I18N[lang][k] !== undefined) el.textContent = I18N[lang][k];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const k = el.getAttribute('data-i18n-html');
+    if(k && I18N[lang][k] !== undefined) el.innerHTML = I18N[lang][k];
+  });
+  if(gid('searchInput')) gid('searchInput').placeholder = t('searchPlaceholder');
+  if(gid('floatSearchInput')) gid('floatSearchInput').placeholder = t('searchPlaceholder');
+  if(gid('wo_name')) gid('wo_name').placeholder = t('woNamePh');
+  if(gid('wo_phone')) gid('wo_phone').placeholder = t('woPhonePh');
+  if(gid('wo_address')) gid('wo_address').placeholder = t('woAddrPh');
+  if(gid('wo_note')) gid('wo_note').placeholder = t('woNotePh');
+  if(gid('histSearchInput')) gid('histSearchInput').placeholder = t('histSearchPh');
+  if(gid('orderedTitle')) gid('orderedTitle').textContent = t('histTitle');
+
+  if(items.length){
+    renderHomeNew();
+    if(gid('catalogView').style.display !== 'none'){
+      const srcList = isDisc ? getDiscountItems() : (isNew ? items.filter(p=>p.date&&p.date.trim()!=='') : filteredItems());
+      if(cCat || isDisc || isNew || gid('searchInput').value.trim()) renderProducts(srcList,'productGrid');
+      else gid('productGrid').innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#888;padding:18px 0;">${t('selectCat')}</p>`;
+    }
+    if(gid('cartModal').style.display !== 'none') renderCart();
+    if(gid('websiteOrderModal').style.display !== 'none') updateWoSummary();
+    if(gid('historyModal').style.display !== 'none') renderOrderedHistory(dHist, !!(gid('histSearchInput')&&gid('histSearchInput').value.trim()));
+  }
+}
+function toggleLang(){
+  lang = lang === 'my' ? 'en' : 'my';
+  try{ localStorage.setItem('qodLang', lang); }catch(e){}
+  applyLanguage();
+}
+
 const DEFAULT_POSTERS=[
   {title:'discount',photo:ALL_IMG,caption:'YEAR END PROMOTION\nUP TO 10% OFF',text:'3% 5% 8% 10% အထိလျှော့ဈေး',direction:'discount'},
   {title:'promotion',photo:ALL_IMG,caption:'NEW ARRIVAL\nHANDMADE SET',text:'အသစ်ရောက်ပစ္စည်းများ စုံလင်စွာ ရောက်ရှိနေပါပြီ',direction:'new'},
@@ -530,6 +696,8 @@ const gid=id=>document.getElementById(id);
 function safeGetArr(k){try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
 let items=[],cats=[],cart=safeGetArr('cart'),dHist=null,cCat=null,cSort=null,tF=null,isNew=false,isDisc=false,discFilter=0,hideOut=true,slip64='',vipList=[],currVip={valid:false,percent:0},heroIdx=0,heroTimer=null,searchBarHidden=false,sharedApplied=false;
 const _histCheckedIds=new Set();
+window._lastCopyOrderId='';
+window._lastCopyOrderText='';
 
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function driveUrl(u){u=String(u||'').trim();if(!u)return'';if(u.includes('drive.google.com/')){const m=u.match(/[-\w]{25,}/);if(m)return'https://lh3.googleusercontent.com/d/'+m[0]}return u}
@@ -704,8 +872,8 @@ async function fetchPosters(){
   try{
     const r=await fetch(P);
     if(!r.ok)throw new Error();
-    const t=await r.text();
-    const rows=t.trim().split('\n').map(x=>x.split('\t'));
+    const tTxt=await r.text();
+    const rows=tTxt.trim().split('\n').map(x=>x.split('\t'));
     if(rows.length<2){buildHero();return}
     const h=rows.shift().map(k=>k.trim().toLowerCase());
     const idx=name=>h.findIndex(k=>k.includes(name));
@@ -793,7 +961,7 @@ function switchTab(tab){
     gid('tagFilters').style.display='none';
     gid('categoryButtons').style.display='grid';
     gid('catalogView').style.display='block';
-    gid('productGrid').innerHTML='<p style="grid-column:1/-1;text-align:center;color:#888;padding:18px 0;">Category ကို ရွေးချယ်ပါ</p>';
+    gid('productGrid').innerHTML=`<p style="grid-column:1/-1;text-align:center;color:#888;padding:18px 0;">${t('selectCat')}</p>`;
   }else if(tab==='new'){
     setBottomActive('bnHome');
     isNew=true;isDisc=false;cSort='Date';tF=null;
@@ -822,6 +990,7 @@ function switchTab(tab){
     _histCheckedIds.clear();
     renderOrderedHistory();
     gid('historyModal').style.display='block';
+    markAllUpdatesRead();
   }
   goTop();
 }
@@ -843,14 +1012,14 @@ function openCategory(cat){
 }
 
 function nPh(p){let s=String(p||'').replace(/[^0-9]/g,'');if(s.startsWith('959'))s=s.slice(2);if(s.startsWith('09'))s=s.slice(1);return s}
-async function fetchVipList(){try{const r=await fetch(V);if(!r.ok)return;const t=await r.text(),rows=t.trim().split('\n').map(x=>x.split('\t'));if(!rows.length)return;const h=rows.shift().map(k=>k.trim().toLowerCase()),pI=h.findIndex(k=>k.includes('phone')),cI=h.findIndex(k=>k.includes('code'));vipList=rows.map(r=>({phone:nPh(r[pI>-1?pI:1]),code:String(r[cI>-1?cI:4]||'').trim()})).filter(x=>x.phone)}catch(e){}}
+async function fetchVipList(){try{const r=await fetch(V);if(!r.ok)return;const tTxt=await r.text(),rows=tTxt.trim().split('\n').map(x=>x.split('\t'));if(!rows.length)return;const h=rows.shift().map(k=>k.trim().toLowerCase()),pI=h.findIndex(k=>k.includes('phone')),cI=h.findIndex(k=>k.includes('code'));vipList=rows.map(r=>({phone:nPh(r[pI>-1?pI:1]),code:String(r[cI>-1?cI:4]||'').trim()})).filter(x=>x.phone)}catch(e){}}
 function parseVip(c){if(!c)return{valid:false,percent:0};const pm=c.match(/(10|8|5|3)\s*%/);if(!pm)return{valid:false,percent:0};const pct=parseInt(pm[1]),dm=c.match(/(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})/);if(!dm)return{valid:false,percent:0};let d=parseInt(dm[1]),m=parseInt(dm[2])-1,y=parseInt(dm[3]);if(y<100)y+=2000;const st=new Date(y,m,d);if(isNaN(st.getTime()))return{valid:false,percent:0};return{valid:new Date()<=new Date(y+1,m,d,23,59,59),percent:pct}}
 function getTier(a){return a>=1e6?10:a>=5e5?8:a>=3e5?5:a>=1e5?3:0}
-function checkVipPhone(v){const np=nPh(v),b=gid('wo_vipBadge'),inp=gid('wo_phone');currVip={valid:false,percent:0};if(np.length>=7){const f=vipList.find(x=>x.phone===np);if(f){const info=parseVip(f.code);if(info.valid){currVip={valid:true,percent:info.percent};if(b){b.style.cssText='display:block;margin-top:6px;padding:8px 10px;border-radius:10px;font-size:12px;font-weight:bold;background:#e8f5e9;color:#2e7d32;border:1.5px solid #4caf50;';b.innerHTML=`VIP Customer မှန်ကန်ပါသည် (${info.percent}%)`}if(inp)inp.style.borderColor='#4caf50';updateWoSummary();return}}}if(b)b.style.display='none';if(inp)inp.style.borderColor='#ead8df';updateWoSummary()}
+function checkVipPhone(v){const np=nPh(v),b=gid('wo_vipBadge'),inp=gid('wo_phone');currVip={valid:false,percent:0};if(np.length>=7){const f=vipList.find(x=>x.phone===np);if(f){const info=parseVip(f.code);if(info.valid){currVip={valid:true,percent:info.percent};if(b){b.style.cssText='display:block;margin-top:6px;padding:8px 10px;border-radius:10px;font-size:12px;font-weight:bold;background:#e8f5e9;color:#2e7d32;border:1.5px solid #4caf50;';b.innerHTML=`${t('vipValid')} (${info.percent}%)`}if(inp)inp.style.borderColor='#4caf50';updateWoSummary();return}}}if(b)b.style.display='none';if(inp)inp.style.borderColor='#ead8df';updateWoSummary()}
 
 function updateWoSummary(){
   const box=gid('wo_orderSummary'),hint=gid('wo_newVipHint');if(!box)return;
-  let subAfterProd=0,nonDiscSub=0,html='<b>Order List:</b><br>';
+  let subAfterProd=0,nonDiscSub=0,html=`<b>${t('woSummaryTitle')}</b><br>`;
   cart.forEach(c=>{
     const p=getProduct(c.barcode);if(!p)return;
     const pi=getPriceInfo(p);
@@ -866,23 +1035,23 @@ function updateWoSummary(){
   if(eff>0&&nonDiscSub>0){
     const disc=Math.round((nonDiscSub*(eff/100))/50)*50;
     const tot=subAfterProd-disc;
-    html+=`<br><span style="color:#555;">မူလ (Discount ပြီး): ${subAfterProd.toLocaleString()}</span><br><span style="color:#2e7d32;font-weight:bold;">VIP Discount (${eff}% on regular items): -${disc.toLocaleString()}</span><br><b style="color:#e05688;font-size:15px;">Total: ${tot.toLocaleString()} MMK</b>`;
+    html+=`<br><span style="color:#555;">${t('woSubtotalLbl')}: ${subAfterProd.toLocaleString()}</span><br><span style="color:#2e7d32;font-weight:bold;">${t('woVipDiscLbl')} (${eff}%): -${disc.toLocaleString()}</span><br><b style="color:#e05688;font-size:15px;">${t('totalLbl')}: ${tot.toLocaleString()} MMK</b>`;
   }else{
-    html+=`<br><b style="color:#e05688;font-size:14px;">Total: ${subAfterProd.toLocaleString()} MMK</b>`;
+    html+=`<br><b style="color:#e05688;font-size:14px;">${t('totalLbl')}: ${subAfterProd.toLocaleString()} MMK</b>`;
   }
   box.innerHTML=html;
 }
 
 function notify(m){try{alert(m)}catch(e){}}
 
-/* ================= V5.9 ORDER HISTORY & TIMELINE ================= */
+/* ================= V5.9 ORDER HISTORY & TIMELINE + UNREAD BADGE ================= */
 const TIMELINE_STEPS = [
-  { icon: '🛒', short: 'မှာယူ', full: 'အော်ဒါစစ်ဆေး' },
-  { icon: '🔍', short: 'စစ်ဆေး', full: 'ငွေလွှဲဝင်ပါသည်' },
-  { icon: '📦', short: 'ပစ္စည်းထည့်', full: 'ပစ္စည်းများရွေးချယ်ပေးနေပါသည်' },
-  { icon: '🎁', short: 'ပါဆယ်ထုပ်', full: 'အော်ဒါထုတ်ပိုးနေပါသည်' },
-  { icon: '🚚', short: 'Delivery အပ်', full: 'ပို့ဆောင်ရန် စောင့်ဆိုင်း' },
-  { icon: '✅', short: 'Final', full: 'Delivery အပ်နှံပြီးပါပြီ' }
+  { icon: '🛒', shortMy: 'မှာယူ', shortEn: 'Order', fullMy: 'အော်ဒါစစ်ဆေး', fullEn: 'Order Placed' },
+  { icon: '🔍', shortMy: 'စစ်ဆေး', shortEn: 'Paid', fullMy: 'ငွေလွှဲဝင်ပါသည်', fullEn: 'Payment Received' },
+  { icon: '📦', shortMy: 'ပစ္စည်းထည့်', shortEn: 'Pick', fullMy: 'ပစ္စည်းများရွေးချယ်ပေးနေပါသည်', fullEn: 'Preparing Items' },
+  { icon: '🎁', shortMy: 'ပါဆယ်ထုပ်', shortEn: 'Pack', fullMy: 'အော်ဒါထုတ်ပိုးနေပါသည်', fullEn: 'Packing Order' },
+  { icon: '🚚', shortMy: 'Delivery အပ်', shortEn: 'Ready', fullMy: 'ပို့ဆောင်ရန် စောင့်ဆိုင်း', fullEn: 'Ready for Delivery' },
+  { icon: '✅', shortMy: 'Final', shortEn: 'Done', fullMy: 'Delivery အပ်နှံပြီးပါပြီ', fullEn: 'Handed to Delivery' }
 ];
 
 function getStatusStep(st){
@@ -899,7 +1068,6 @@ function getStatusStep(st){
 function formatDate(dStr){
   if(!dStr) return '';
   const raw = String(dStr).trim();
-  // Already formatted with AM/PM from Apps Script
   if(/\d{1,2}:\d{2}(:\d{2})?\s*(AM|PM)$/i.test(raw)) return raw;
   try{
     const d=new Date(raw.replace(' ','T'));
@@ -911,36 +1079,92 @@ function formatDate(dStr){
 }
 
 function getOrderTotal(o){
-  let t=0;
-  if(o.amount&&parseFloat(String(o.amount).replace(/,/g,''))>0) t=parseFloat(String(o.amount).replace(/,/g,''));
-  else if(o.totalPrice&&parseFloat(o.totalPrice)>0) t=parseFloat(o.totalPrice);
-  else if(Array.isArray(o.items)&&o.items.length>0) t=o.items.reduce((sum,it)=>sum+(parseFloat(it.total)||0),0);
-  return t.toLocaleString();
+  let totalVal=0;
+  if(o.amount&&parseFloat(String(o.amount).replace(/,/g,''))>0) totalVal=parseFloat(String(o.amount).replace(/,/g,''));
+  else if(o.totalPrice&&parseFloat(o.totalPrice)>0) totalVal=parseFloat(o.totalPrice);
+  else if(Array.isArray(o.items)&&o.items.length>0) totalVal=o.items.reduce((sum,it)=>sum+(parseFloat(it.total)||0),0);
+  return totalVal.toLocaleString();
 }
 
-function syncOrderToLocal(oid, serverData){
-  if(!oid||!serverData) return;
+function renderOrderedBar(){
+  const h=safeGetArr('orderedHistory');
+  const unread=h.filter(o=>o&&o.hasUnreadUpdate).length;
+  const headB=gid('headHistoryCount'), barB=gid('orderedBarCount');
+  if(gid('orderedBarInfo')) gid('orderedBarInfo').textContent='Order History ('+h.length+')';
+  if(headB){
+    headB.textContent=unread>0?unread:h.length;
+    headB.classList.toggle('unread',unread>0);
+  }
+  if(barB){
+    barB.textContent=unread>0?unread:h.length;
+    barB.classList.toggle('unread',unread>0);
+  }
+}
+
+function markAllUpdatesRead(){
+  try{
+    const curH=safeGetArr('orderedHistory');
+    let changed=false;
+    curH.forEach(o=>{if(o&&o.hasUnreadUpdate){o.hasUnreadUpdate=false;changed=true}});
+    if(changed) localStorage.setItem('orderedHistory',JSON.stringify(curH));
+  }catch(e){}
+  renderOrderedBar();
+}
+
+function syncOrderToLocal(oid, serverData, markUnreadIfChanged){
+  if(!oid||!serverData) return false;
+  let statusChanged=false;
   try{
     const curH=safeGetArr('orderedHistory');
     const found=curH.find(x=>String(x.orderId||'').trim().toLowerCase()===String(oid).trim().toLowerCase());
     if(found){
-      if(serverData.status) found.status=serverData.status;
+      if(serverData.status && String(serverData.status).trim()!==String(found.status||'').trim()){
+        found.status=serverData.status;
+        statusChanged=true;
+        if(markUnreadIfChanged) found.hasUnreadUpdate=true;
+      }
       if(serverData.statusDate) found.statusDate=serverData.statusDate;
-      if(Array.isArray(serverData.history)&&serverData.history.length) found.history=serverData.history;
+      if(Array.isArray(serverData.history)&&serverData.history.length){
+        if(serverData.history.length!==(found.history||[]).length && markUnreadIfChanged){
+          found.hasUnreadUpdate=true;
+          statusChanged=true;
+        }
+        found.history=serverData.history;
+      }
       if(serverData.productLink) found.productLink=serverData.productLink;
       if(serverData.packingLink) found.packingLink=serverData.packingLink;
       if(serverData.slipLink) found.slipLink=serverData.slipLink;
       localStorage.setItem('orderedHistory',JSON.stringify(curH));
+      renderOrderedBar();
     }
   }catch(e){}
+  return statusChanged;
+}
+
+// Background silent check for status updates to update the Bell Notification Badge
+function checkBackgroundOrderUpdates(){
+  const curH=safeGetArr('orderedHistory');
+  curH.slice(0,5).forEach(o=>{
+    const oid=String(o.orderId||'').trim();
+    if(!oid||!oid.startsWith('QOD-')||(o.source&&o.source!=='Website')) return;
+    fetch(EP+'?action=getOrderById&orderId='+encodeURIComponent(oid))
+      .then(r=>r.json())
+      .then(d=>{
+        if(d&&d.ok){
+          const isHistOpen=(gid('historyModal').style.display==='block');
+          const changed=syncOrderToLocal(oid,d,!isHistOpen);
+          if(changed&&isHistOpen) renderOrderedHistory(null,false);
+        }
+      }).catch(()=>{});
+  });
 }
 
 async function searchOrderHistory(){
   const q=(gid('histSearchInput').value||'').trim(),mL=gid('orderedList');
   if(!q){dHist=null;renderOrderedHistory();return}
-  gid('orderedTitle').textContent='📋 Ordered History';
+  gid('orderedTitle').textContent=t('histTitle');
   if(gid('histSearchBox'))gid('histSearchBox').style.display='flex';
-  mL.innerHTML='<li style="text-align:center;border:none;padding:20px;background:#fff;">⏳ စနစ်ထဲမှ ရှာဖွေနေပါသည်...</li>';
+  mL.innerHTML=`<li style="text-align:center;border:none;padding:20px;background:#fff;">${t('histSearching')}</li>`;
   const mapO=d=>({
     orderId:d.orderId,timestamp:d.dateTime||new Date().toISOString(),
     totalPrice:parseFloat(String(d.amount||0).replace(/,/g,''))||0,amount:d.amount,
@@ -953,7 +1177,7 @@ async function searchOrderHistory(){
     if(q.toUpperCase().startsWith('QOD-')){
       const r=await fetch(EP+'?action=getOrderById&orderId='+encodeURIComponent(q)),d=await r.json();
       if(d&&d.ok&&d.orderId){
-        syncOrderToLocal(d.orderId,d);
+        syncOrderToLocal(d.orderId,d,false);
         dHist=[mapO(d)];
         renderOrderedHistory(dHist,true);
         return;
@@ -961,13 +1185,12 @@ async function searchOrderHistory(){
     }
     const r=await fetch(EP+'?action=getOrdersByPhone&phone='+encodeURIComponent(q)),d=await r.json();
     if(d&&d.ok&&Array.isArray(d.orders)&&d.orders.length){
-      d.orders.forEach(o=>syncOrderToLocal(o.orderId,o));
+      d.orders.forEach(o=>syncOrderToLocal(o.orderId,o,false));
       dHist=d.orders.map(mapO);
       renderOrderedHistory(dHist,true);
       return;
     }
   }catch(e){}
-  // Fallback: Local orderedHistory ထဲမှ ရှာပေးမည်
   const nq=nPh(q),ql=q.toLowerCase(),hist=safeGetArr('orderedHistory');
   const localFound=hist.filter(o=>{
     const op=nPh(o.customerInfo&&o.customerInfo.phone);
@@ -980,20 +1203,22 @@ async function searchOrderHistory(){
 function renderOrderedHistory(customList,isSearch){
   const mL=gid('orderedList'),hist=safeGetArr('orderedHistory'),list=customList||hist;
   dHist=list;
-  gid('orderedTitle').textContent='📋 Ordered History';
+  gid('orderedTitle').textContent=t('histTitle');
   if(gid('histSearchBox'))gid('histSearchBox').style.display='flex';
   if(!list.length){
-    mL.innerHTML=`<li style="text-align:center;border:none;padding:15px;background:#fff;">${isSearch?'ရှာဖွေထားသော Order မတွေ့ပါ။<br><button type="button" onclick="gid(\'histSearchInput\').value=\'\';renderOrderedHistory()" style="margin-top:8px;background:#fce4ec;color:#e05688;border:1px solid #f47ca5;padding:6px 14px;border-radius:15px;cursor:pointer;font-size:11px;font-weight:bold;">🔄 မူလစာရင်းပြန်ကြည့်မည်</button>':'မှာယူထားသော မှတ်တမ်း မရှိသေးပါ။ (Order ID သို့မဟုတ် ဖုန်းနံပါတ်ဖြင့် ရှာဖွေနိုင်ပါသည်)'}</li>`;
+    mL.innerHTML=`<li style="text-align:center;border:none;padding:15px;background:#fff;">${isSearch?`${t('histNotFound')}<br><button type="button" onclick="gid('histSearchInput').value='';renderOrderedHistory()" style="margin-top:8px;background:#fce4ec;color:#e05688;border:1px solid #f47ca5;padding:6px 14px;border-radius:15px;cursor:pointer;font-size:11px;font-weight:bold;">${t('histBackList')}</button>`:t('histEmpty')}</li>`;
     return;
   }
-  mL.innerHTML=isSearch?`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:11px;color:#555;"><span>🔍 ရှာဖွေတွေ့ရှိမှု (${list.length}) ခု</span><button type="button" onclick="gid('histSearchInput').value='';renderOrderedHistory()" style="background:#ffe8f0;color:#e05688;border:1px solid #f47ca5;padding:4px 10px;border-radius:12px;cursor:pointer;font-size:11px;font-weight:bold;">✕ ပိတ်မည်</button></div>`:'';
+  mL.innerHTML=isSearch?`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:11px;color:#555;"><span>${t('histSearchCount')} (${list.length})</span><button type="button" onclick="gid('histSearchInput').value='';renderOrderedHistory()" style="background:#ffe8f0;color:#e05688;border:1px solid #f47ca5;padding:4px 10px;border-radius:12px;cursor:pointer;font-size:11px;font-weight:bold;">${t('histCloseSearch')}</button></div>`:'';
 
   list.forEach((o,i)=>{
     const l=document.createElement('li');
+    if(o.hasUnreadUpdate) l.className='has-unread';
     const oid=o.orderId||new Date(o.timestamp).toLocaleString('en-GB');
     const curSt=o.status||'အော်ဒါစစ်ဆေးနေပါသည်';
     const dispTotal=getOrderTotal(o);
     const isSocial=o.source&&o.source!=='Website';
+    const unreadBadge=o.hasUnreadUpdate?`<span class="unread-pill">${t('histNewUpdate')}</span>`:'';
 
     if(isSocial){
       let icon='💬';
@@ -1004,10 +1229,10 @@ function renderOrderedHistory(customList,isSearch){
       l.innerHTML=`
         <div class="order-summary">
           <span class="src-icon">${icon} ${esc(o.source)}</span>
-          <span class="total-amount" style="display:block;margin-top:4px;">Total: ${dispTotal} MMK</span>
+          <span class="total-amount" style="display:block;margin-top:4px;">${t('totalLbl')}: ${dispTotal} MMK</span>
         </div>
         <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;">
-          <button type="button" onclick="showOrderDetail(${i})" style="flex:1;background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border:none;padding:9px;border-radius:15px;cursor:pointer;font-size:12px;font-weight:bold;">🛒 ပစ္စည်းအပြည့်အစုံ ကြည့်မည်</button>
+          <button type="button" onclick="showOrderDetail(${i})" style="flex:1;background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border:none;padding:9px;border-radius:15px;cursor:pointer;font-size:12px;font-weight:bold;">${t('histSocialBtn')}</button>
         </div>`;
     }else{
       const step=getStatusStep(curSt);
@@ -1016,22 +1241,23 @@ function renderOrderedHistory(customList,isSearch){
       const displayDate=formatDate(o.statusDate||o.timestamp);
       let timelineHTML='';
       if(isCancel){
-        timelineHTML='<div style="text-align:center;color:#c62828;font-weight:bold;padding:10px;background:#ffebee;border-radius:8px;margin:12px 0;">❌ အော်ဒါ ပယ်ဖျက်ခံရပါသည်</div>';
+        timelineHTML=`<div style="text-align:center;color:#c62828;font-weight:bold;padding:10px;background:#ffebee;border-radius:8px;margin:12px 0;">${t('histCancel')}</div>`;
       }else{
         const stepsHtml=TIMELINE_STEPS.map((stObj,idx)=>{
           const isActive=step>=(idx+1);
-          return`<div class="t-step"><div class="t-icon ${isActive?'active':''}">${stObj.icon}</div><div class="t-label ${isActive?'active':''}">${stObj.short}</div></div>`;
+          const lbl = lang === 'en' ? stObj.shortEn : stObj.shortMy;
+          return`<div class="t-step"><div class="t-icon ${isActive?'active':''}">${stObj.icon}</div><div class="t-label ${isActive?'active':''}">${lbl}</div></div>`;
         }).join('');
         timelineHTML=`<div class="timeline-wrap"><div class="timeline"><div class="timeline-progress" style="width:${progressWidth};"></div>${stepsHtml}</div><div class="status-text">${esc(curSt)}</div><div class="time-text">🕒 ${esc(displayDate)}</div></div>`;
       }
       l.innerHTML=`
         <div class="order-summary">
-          <span class="order-id">Order ID: <b style="color:#e05688;">${esc(oid)}</b></span>
+          <span class="order-id">Order ID: <b style="color:#e05688;">${esc(oid)}</b>${unreadBadge}</span>
           ${o.customerInfo&&o.customerInfo.name?`<span style="font-size:11px;color:#666;display:block;margin-bottom:2px;">👤 ${esc(o.customerInfo.name)} (${esc(o.customerInfo.phone||'')})</span>`:''}
-          <span class="total-amount">Total: ${dispTotal} MMK</span>
+          <span class="total-amount">${t('totalLbl')}: ${dispTotal} MMK</span>
         </div>
         ${timelineHTML}
-        <button type="button" class="view-details-btn" onclick="showOrderDetail(${i})">အသေးစိတ်ကြည့်ရန် ⌄</button>`;
+        <button type="button" class="view-details-btn" onclick="showOrderDetail(${i})">${t('histDetailsBtn')}</button>`;
     }
     mL.appendChild(l);
 
@@ -1039,8 +1265,7 @@ function renderOrderedHistory(customList,isSearch){
       _histCheckedIds.add(oid);
       fetch(EP+'?action=getOrderById&orderId='+encodeURIComponent(oid)).then(r=>r.json()).then(d=>{
         if(d&&d.ok){
-          const changed=(d.status&&d.status!==curSt)||(Array.isArray(d.history)&&d.history.length!==(o.history||[]).length);
-          syncOrderToLocal(oid,d);
+          const changed=syncOrderToLocal(oid,d,false);
           if(changed&&gid('historyModal').style.display==='block'){
             renderOrderedHistory(null,false);
           }
@@ -1052,15 +1277,15 @@ function renderOrderedHistory(customList,isSearch){
 
 async function showOrderDetail(index){
   const list=dHist||safeGetArr('orderedHistory'),o=list[index];if(!o)return;
-  const mL=gid('orderedList'),oid=o.orderId||new Date(o.timestamp).toLocaleString('en-GB');
-  gid('orderedTitle').textContent='📋 Order Details';
+  const mL=gid('orderedList'),oid=String(o.orderId||new Date(o.timestamp).toLocaleString('en-GB'));
+  gid('orderedTitle').textContent=t('histDetailTitle');
   if(gid('histSearchBox'))gid('histSearchBox').style.display='none';
   const isSocial=o.source&&o.source!=='Website';
-  mL.innerHTML=`<li style="text-align:center;border:none;padding:20px;background:#fff;">⏳ ${isSocial?'ပစ္စည်းစာရင်း':'Status'} ဖတ်နေပါသည်...</li>`;
+  mL.innerHTML=`<li style="text-align:center;border:none;padding:20px;background:#fff;">${isSocial?t('histLoadingItems'):t('histLoading')}</li>`;
 
   let st=o.status||'အော်ဒါစစ်ဆေးနေပါသည်',pL=o.productLink||'',pkL=o.packingLink||'',sL=o.slipLink||'',note=(o.customerInfo&&o.customerInfo.note)||'',oList=o.orderList||'',cName=(o.customerInfo&&o.customerInfo.name)||'N/A',cPhone=(o.customerInfo&&o.customerInfo.phone)||'N/A',cAddress=(o.customerInfo&&o.customerInfo.address)||'',statusHistory=Array.isArray(o.history)?o.history:[];
 
-  if(!isSocial&&String(oid).startsWith('QOD-')){
+  if(!isSocial&&oid.startsWith('QOD-')){
     try{
       const res=await fetch(EP+'?action=getOrderById&orderId='+encodeURIComponent(oid)),d=await res.json();
       if(d&&d.ok){
@@ -1069,14 +1294,18 @@ async function showOrderDetail(index){
         note=d.note||note;oList=d.orderList||oList;
         cName=d.name||cName;cPhone=d.phone||cPhone;cAddress=d.address||cAddress;
         if(Array.isArray(d.history))statusHistory=d.history;
-        syncOrderToLocal(oid,d);
+        syncOrderToLocal(oid,d,false);
       }
     }catch(e){}
   }
 
   const amt=getOrderTotal(o);
-  const headerText=isSocial?`🛒 မှာယူခဲ့သော App: ${o.source}`:`🛒 Order List (${oid})`;
-  window._lastCopyOrderText=`${headerText}\n${(o.items||[]).map(it=>`- ${it.name} ${it.barcode?'('+it.barcode+')':''} x${it.qty} = ${(it.total||0).toLocaleString()} MMK`).join('\n')||(oList||'')}\nTotal: ${amt} MMK`;
+  const headerText=isSocial?`🛒 App: ${o.source}`:`🛒 Order List (${oid})`;
+  const itemsText=(Array.isArray(o.items)&&o.items.length)
+    ? o.items.map(it=>`- ${it.name} ${it.barcode?'('+it.barcode+')':''} x${it.qty} = ${(it.total||0).toLocaleString()} MMK`).join('\n')
+    : String(oList||'').trim();
+  window._lastCopyOrderId = oid;
+  window._lastCopyOrderText = `${headerText}\n${itemsText}\nTotal: ${amt} MMK`;
 
   const listH=oList?oList.split('\n').filter(x=>x.trim()).map(l=>`<div style="font-size:12px;color:#555;padding:2px 0;">• ${esc(l)}</div>`).join(''):(o.items||[]).map(it=>`<div style="font-size:12px;color:#555;padding:2px 0;">• ${esc(it.name)} ${it.barcode?'('+esc(it.barcode)+')':''} x${it.qty} = ${(it.total||0).toLocaleString()} MMK</div>`).join('');
   const mkBtn=(u,ic,lb,bg)=>u?`<a href="${esc(u)}" target="_blank" style="background:${bg};color:#fff;padding:10px 4px;border-radius:12px;text-decoration:none;text-align:center;font-size:10px;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;"><div style="font-size:18px;margin-bottom:4px;">${ic}</div>${lb}</a>`:`<div style="background:#f2ecef;color:#a08790;padding:10px 4px;border-radius:12px;text-align:center;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;"><div style="font-size:18px;margin-bottom:4px;">${ic}</div>${lb}</div>`;
@@ -1088,13 +1317,13 @@ async function showOrderDetail(index){
     else if(o.source==='SMS')icon='💬';
     else if(o.source==='Messenger')icon='📱';
     else if(o.source==='Viber')icon='📞';
-    htmlTop=`<div style="text-align:center;background:var(--pri-l);padding:10px;border-radius:12px;margin-bottom:12px;"><div class="src-icon" style="font-size:14px;padding:4px 10px;">${icon} ${esc(o.source)}</div><div style="font-size:14px;font-weight:bold;color:#e05688;margin:4px 0;">Total: ${amt} MMK</div></div>`;
+    htmlTop=`<div style="text-align:center;background:var(--pri-l);padding:10px;border-radius:12px;margin-bottom:12px;"><div class="src-icon" style="font-size:14px;padding:4px 10px;">${icon} ${esc(o.source)}</div><div style="font-size:14px;font-weight:bold;color:#e05688;margin:4px 0;">${t('totalLbl')}: ${amt} MMK</div></div>`;
   }else{
-    htmlTop=`<div style="text-align:center;background:var(--pri-l);padding:10px;border-radius:12px;margin-bottom:12px;"><div style="font-size:11px;color:#777;">Order ID မှတ်သားထားရန်</div><div style="font-size:14px;font-weight:bold;color:#e05688;margin:4px 0;user-select:all;">${esc(oid)}</div><button type="button" onclick="copyText('${esc(oid)}',this)" style="background:#e05688;color:#fff;border:none;padding:5px 12px;border-radius:10px;font-size:11px;cursor:pointer;font-weight:bold;">📋 Copy Order ID</button></div>
-    <div class="d-row"><span>👤 အမည်</span><b>${esc(cName)}</b></div>
-    <div class="d-row"><span>📞 ဖုန်း</span><b>${esc(cPhone)}</b></div>
-    ${cAddress?`<div class="d-row"><span>📍 လိပ်စာ</span><b style="text-align:right;max-width:70%;word-break:break-word;">${esc(cAddress)}</b></div>`:''}
-    <div class="d-row" style="border-bottom:none;padding-bottom:2px;"><span>💰 Total</span><b style="color:#e05688;">${amt} MMK</b></div>
+    htmlTop=`<div style="text-align:center;background:var(--pri-l);padding:10px;border-radius:12px;margin-bottom:12px;"><div style="font-size:11px;color:#777;">${t('okIdLbl')}</div><div style="font-size:14px;font-weight:bold;color:#e05688;margin:4px 0;user-select:all;">${esc(oid)}</div><button type="button" onclick="copyText(window._lastCopyOrderId,this)" style="background:#e05688;color:#fff;border:none;padding:5px 12px;border-radius:10px;font-size:11px;cursor:pointer;font-weight:bold;">📋 ${t('okCopyId')}</button></div>
+    <div class="d-row"><span>👤 ${t('woNameLbl')}</span><b>${esc(cName)}</b></div>
+    <div class="d-row"><span>📞 ${t('woPhoneLbl')}</span><b>${esc(cPhone)}</b></div>
+    ${cAddress?`<div class="d-row"><span>📍 ${t('woAddrLbl')}</span><b style="text-align:right;max-width:70%;word-break:break-word;">${esc(cAddress)}</b></div>`:''}
+    <div class="d-row" style="border-bottom:none;padding-bottom:2px;"><span>💰 ${t('totalLbl')}</span><b style="color:#e05688;">${amt} MMK</b></div>
     ${String(note).trim()?`<div style="margin-top:8px;background:#fff8e1;padding:8px;border-radius:8px;border:1px solid #ffe082;font-size:12px;"><b>📝 Note:</b> ${esc(note)}</div>`:''}`;
   }
 
@@ -1103,11 +1332,11 @@ async function showOrderDetail(index){
     const curStep=getStatusStep(st);
     let stepsHtml='';
     if(curStep===-1){
-      stepsHtml='<div style="text-align:center;color:#c62828;font-weight:bold;padding:10px;">❌ အော်ဒါ ပယ်ဖျက်ခံရပါသည်</div>';
+      stepsHtml=`<div style="text-align:center;color:#c62828;font-weight:bold;padding:10px;">${t('histCancel')}</div>`;
     }else{
       for(let sNum=TIMELINE_STEPS.length;sNum>=1;sNum--){
         const stObj=TIMELINE_STEPS[sNum-1],isDone=curStep>=sNum;
-        let timeStr='',displayStatus=stObj.full;
+        let timeStr='',displayStatus=(lang==='en'?stObj.fullEn:stObj.fullMy);
         if(isDone){
           if(statusHistory.length>0){
             const found=statusHistory.find(h=>getStatusStep(h.status)===sNum);
@@ -1119,27 +1348,27 @@ async function showOrderDetail(index){
         stepsHtml+=`<div class="d-step" style="${!isDone?'opacity:.48;':''}"><div class="d-icon ${isDone?'active':''}">${stObj.icon}</div><div class="d-content"><div class="d-label ${isDone?'active':''}">${esc(displayStatus)}</div>${timeStr?`<div class="d-time">🕒 ${esc(timeStr)}</div>`:''}</div></div>`;
       }
     }
-    detailTimelineHtml=`<div style="margin-top:16px;"><div style="font-size:12px;color:#777;margin-bottom:10px;font-weight:bold;">📊 Order Status</div><div class="d-timeline-wrap"><div class="d-timeline">${stepsHtml}</div></div></div>`;
+    detailTimelineHtml=`<div style="margin-top:16px;"><div style="font-size:12px;color:#777;margin-bottom:10px;font-weight:bold;">${t('histStatusLbl')}</div><div class="d-timeline-wrap"><div class="d-timeline">${stepsHtml}</div></div></div>`;
   }
 
   mL.innerHTML=`<div style="padding:4px 0;">
     ${htmlTop}
     <div style="margin-top:12px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-        <div style="font-size:12px;color:#777;font-weight:bold;">📦 မှာထားသော ပစ္စည်းများ</div>
-        <button type="button" class="copy-list-btn" onclick="copyText(window._lastCopyOrderText,this)">📋 ကူးယူမည်</button>
+        <div style="font-size:12px;color:#777;font-weight:bold;">${t('histItemsLbl')}</div>
+        <button type="button" class="copy-list-btn" onclick="copyText(window._lastCopyOrderText,this)">${t('histCopyBtn')}</button>
       </div>
       <div style="background:#fff5f8;padding:10px;border-radius:10px;border:1px solid #f5dce5;">${listH||'No items'}</div>
     </div>
     ${!isSocial?`
-      <div style="margin-top:12px;text-align:center;"><div style="font-size:12px;color:#777;margin-bottom:5px;">🧾 ငွေလွှဲပြေစာ</div>${o.slipBase64?`<img src="${o.slipBase64}" style="max-width:120px;border-radius:8px;border:2px solid #f8bbd0;margin-top:5px;"/>`:(sL?`<a href="${esc(driveUrl(sL))}" target="_blank" style="font-size:12px;color:#1976d2;font-weight:bold;">🧾 ပြေစာပုံ ကြည့်ရန်</a>`:'<div style="font-size:12px;color:#999;">No slip</div>')}</div>
+      <div style="margin-top:12px;text-align:center;"><div style="font-size:12px;color:#777;margin-bottom:5px;">${t('histSlipLbl')}</div>${o.slipBase64?`<img src="${o.slipBase64}" style="max-width:120px;border-radius:8px;border:2px solid #f8bbd0;margin-top:5px;"/>`:(sL?`<a href="${esc(driveUrl(sL))}" target="_blank" style="font-size:12px;color:#1976d2;font-weight:bold;">${t('histSlipLbl')}</a>`:`<div style="font-size:12px;color:#999;">${t('histNoSlip')}</div>`)}</div>
       ${detailTimelineHtml}
       <div style="margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
-        ${mkBtn(pL,'📸','ပစ္စည်းပုံ<br>စစ်ဆေးရန်','#f57c00')}
-        ${mkBtn(pkL,'📦','Packing Box/Bag<br>ပုံစစ်ဆေးရန်','#7b1fa2')}
-        ${mkBtn(sL,'🧾','Delivery ပြေစာ<br>စစ်ဆေးရန်','#1976d2')}
+        ${mkBtn(pL,'📸',t('histCheckProd'),'#f57c00')}
+        ${mkBtn(pkL,'📦',t('histCheckPack'),'#7b1fa2')}
+        ${mkBtn(sL,'🧾',t('histCheckDeli'),'#1976d2')}
       </div>`:''}
-    <button type="button" onclick="renderOrderedHistory(dHist,!!(gid('histSearchInput')&&gid('histSearchInput').value.trim()))" class="c-btn" style="margin-top:18px">🔙 History စာရင်းသို့ ပြန်သွားမည်</button>
+    <button type="button" onclick="renderOrderedHistory(dHist,!!(gid('histSearchInput')&&gid('histSearchInput').value.trim()))" class="c-btn" style="margin-top:18px">${t('histBackBtn')}</button>
   </div>`;
 }
 /* ================= END V5.9 ORDER HISTORY ================= */
@@ -1155,17 +1384,17 @@ function openProductDetail(b){
   box.innerHTML=`
     <button type="button" class="pd-close" onclick="closeProductDetail()" aria-label="Close">✕</button>
     <div class="pd-slider">${imgs.map(i=>`<img src="${i}" alt="${esc(p.name)}"/>`).join('')}</div>
-    ${imgs.length>1?'<p style="text-align:center;font-size:11px;color:#e05688;margin:6px 0 0;">ပုံများကို ဘေးသို့ရွှေ့ကြည့်ပါ</p>':''}
+    ${imgs.length>1?`<p style="text-align:center;font-size:11px;color:#e05688;margin:6px 0 0;">${t('swipeHint')}</p>`:''}
     <h3 class="pd-title">${esc(p.name)}</h3>
     ${p.description?`<p class="pd-desc">${esc(p.description)}</p>`:''}
     ${prHtml}
-    <p class="pd-meta"><b style="color:${st>0?'#2e9e5b':'#e04f5f'}">Stock: ${st}</b> &nbsp;|&nbsp; Barcode: ${esc(p.barcode)} ${p.tag?`#${esc(p.tag)}`:''}</p>
+    <p class="pd-meta"><b style="color:${st>0?'#2e9e5b':'#e04f5f'}">${t('stockLbl')}: ${st}</b> &nbsp;|&nbsp; ${t('barcodeLbl')}: ${esc(p.barcode)} ${p.tag?`#${esc(p.tag)}`:''}</p>
     <div class="qty-control" style="margin:10px 0 14px">
       <button type="button" class="qty-btn" style="width:34px;height:34px;font-size:16px" onclick="pdChangeQty(-1,${st})">-</button>
       <input id="pdQtyInput" type="number" class="qty-input" style="width:54px;height:34px;font-size:14px" min="1" max="${st}" value="${st>0?1:0}"/>
       <button type="button" class="qty-btn" style="width:34px;height:34px;font-size:16px" onclick="pdChangeQty(1,${st})">+</button>
     </div>
-    <button type="button" class="c-btn" ${st===0?'disabled':''} onclick="pdAddToCart('${esc(p.barcode)}',this)">${st===0?'Out of Stock':'Add to Cart'}</button>
+    <button type="button" class="c-btn" ${st===0?'disabled':''} onclick="pdAddToCart('${esc(p.barcode)}',this)">${st===0?t('outOfStock'):t('addToCart')}</button>
   `;
   gid('pdBackdrop').classList.add('open');
 }
@@ -1182,7 +1411,7 @@ function pdAddToCart(b,btn){
   updateCart(b,q);
   if(btn){
     btn.classList.add('added-unicorn');
-    btn.textContent='Cart ထဲ ထည့်ပြီး ✨';
+    btn.textContent=t('addedCart');
     setTimeout(()=>{closeProductDetail()},650);
   }
 }
@@ -1197,7 +1426,7 @@ function renderHomeNew(){
     vmCard.type='button';
     vmCard.className='view-more-card';
     vmCard.onclick=()=>switchTab('new');
-    vmCard.innerHTML='<span class="vm-plus">+</span><p class="vm-title">အသစ်ရောက်ပစ္စည်းများ<br>အားလုံးကြည့်ရန်</p><p class="vm-sub">View All New Arrivals →</p>';
+    vmCard.innerHTML=`<span class="vm-plus">+</span><p class="vm-title">${t('vmTitle')}</p><p class="vm-sub">${t('vmSub')}</p>`;
     grid.appendChild(vmCard);
   }
 }
@@ -1213,7 +1442,6 @@ async function fetchProducts(){
     applySharedProductFromUrl();
   }catch(e){}
 }
-function renderOrderedBar(){const h=safeGetArr('orderedHistory');if(gid('orderedBarInfo'))gid('orderedBarInfo').textContent='Order History ('+h.length+')';if(gid('orderedBarCount'))gid('orderedBarCount').textContent=h.length;if(gid('headHistoryCount'))gid('headHistoryCount').textContent=h.length}
 function generateCategoryButtons(allImg){
   const cb=gid('categoryButtons'),strip=gid('homeCatStrip');
   cb.innerHTML='';strip.innerHTML='';
@@ -1230,8 +1458,8 @@ function generateCategoryButtons(allImg){
   });
 }
 function filteredItems(){const q=gid('searchInput').value.toLowerCase();let it=items;if(q)it=it.filter(p=>(p.name||'').toLowerCase().includes(q)||(p.barcode||'').toLowerCase().includes(q)||(p.tag||'').toLowerCase().includes(q));else if(cCat&&cCat!=='All')it=it.filter(p=>p.category===cCat);else if(tF&&!cCat)it=items;else if(cCat!=='All')return[];if(tF&&!q)it=it.filter(p=>p.tag===tF);return it}
-function filterByTag(t){
-  tF=tF===t?null:t;isNew=false;isDisc=false;
+function filterByTag(tg){
+  tF=tF===tg?null:tg;isNew=false;isDisc=false;
   gid('searchInput').value='';
   if(gid('floatSearchInput'))gid('floatSearchInput').value='';
   ['homeView','cartModal','websiteOrderModal','historyModal'].forEach(k=>{const e=gid(k);if(e)e.style.display='none'});
@@ -1246,9 +1474,9 @@ function filterByTag(t){
   goTop();
 }
 function clearSortButtons(){document.querySelectorAll('.sort-sub-btn').forEach(b=>b.classList.remove('active'))}
-function sortBySub(t,i){
-  if(cSort===t){cSort=null;clearSortButtons()}
-  else{cSort=t;clearSortButtons();const sb=document.querySelectorAll('.sort-sub-btn');if(sb[i])sb[i].classList.add('active')}
+function sortBySub(tp,i){
+  if(cSort===tp){cSort=null;clearSortButtons()}
+  else{cSort=tp;clearSortButtons();const sb=document.querySelectorAll('.sort-sub-btn');if(sb[i])sb[i].classList.add('active')}
   const srcList=isDisc?getDiscountItems():(isNew?items.filter(p=>p.date&&p.date.trim()!==''):filteredItems());
   renderProducts(srcList,'productGrid');
 }
@@ -1277,10 +1505,10 @@ function renderProducts(itemsList,targetId='productGrid',isHomeGrid=false){
   if(cSort==='Date'&&!isHomeGrid)itemsList=itemsList.filter(p=>p.date&&p.date.trim()!=='');
   let sorted=isHomeGrid?itemsList.slice():(cSort?sortItems(itemsList):[...itemsList.filter(p=>p.image&&p.image.trim()!=='').sort((a,b)=>(parseInt(b.stock)||0)-(parseInt(a.stock)||0)),...itemsList.filter(p=>!p.image||p.image.trim()==='').sort((a,b)=>(parseInt(b.stock)||0)-(parseInt(a.stock)||0))]);
   const grid=gid(targetId);if(!grid)return;
-  if(!sorted.length){grid.innerHTML='<p style="grid-column:1/-1;text-align:center;color:#888;padding:18px 0;">'+(isHomeGrid?'အသစ်ရောက်ပစ္စည်း မရှိသေးပါ။':(isDisc?'Discount ပစ္စည်း မရှိသေးပါ။':'Category ကို ရွေးချယ်ပါ'))+'</p>';return}
+  if(!sorted.length){grid.innerHTML=`<p style="grid-column:1/-1;text-align:center;color:#888;padding:18px 0;">${isHomeGrid?t('noNew'):(isDisc?t('noDisc'):t('selectCat'))}</p>`;return}
   if(!isHomeGrid&&!isDisc){
     const tc=gid('tagFilters'),tags=[...new Set(itemsList.map(p=>p.tag).filter(Boolean))];
-    if(tags.length&&!gid('searchInput').value.trim()){tc.style.display='flex';tc.innerHTML='<span>Tag:</span> '+tags.map(t=>`<button type="button" class="tag-pill ${tF===t?'active':''}" onclick="filterByTag('${esc(t)}')">${esc(t)}</button>`).join('')}else tc.style.display='none';
+    if(tags.length&&!gid('searchInput').value.trim()){tc.style.display='flex';tc.innerHTML='<span>Tag:</span> '+tags.map(tg=>`<button type="button" class="tag-pill ${tF===tg?'active':''}" onclick="filterByTag('${esc(tg)}')">${esc(tg)}</button>`).join('')}else tc.style.display='none';
   }
   grid.innerHTML='';
   sorted.forEach(p=>{
@@ -1288,10 +1516,10 @@ function renderProducts(itemsList,targetId='productGrid',isHomeGrid=false){
     const pi=getPriceInfo(p);
     const priceHtml=pi.hasDisc
       ?`<p class="card-price"><span class="org-price">${pi.org.toLocaleString()}</span>${pi.fin.toLocaleString()} MMK<span class="disc-pill">-${pi.pct}%</span></p>`
-      :`<p class="card-price">Price: ${pi.org.toLocaleString()} MMK</p>`;
+      :`<p class="card-price">${t('priceLbl')}: ${pi.org.toLocaleString()} MMK</p>`;
     const tagBtn=p.tag?`<button type="button" class="card-tag-btn" onclick="filterByTag('${esc(p.tag)}')">#${esc(p.tag)}</button>`:'';
     card.className='card';
-    card.innerHTML=`<a href="#" onclick="openProductDetail('${esc(p.barcode)}');return false;"><div class="card-img-container">${(p.date&&p.date.trim()!=='')?'<span class="card-badge-new">NEW</span>':''}${pi.hasDisc?`<span class="card-badge-disc">-${pi.pct}%</span>`:''}<div class="card-img-slider">${imgs.map(img=>`<div class="card-img-slide"><img class="lazy-image" src="https://via.placeholder.com/300/ffffff/ffffff" data-src="${img}" alt="Img"/></div>`).join('')}</div>${imgs.length>1?'<div class="swipe-hint">Swipe ></div>':''}</div></a><div class="card-body"><h4 class="card-title">${esc(p.name)}</h4><p class="card-description">${esc(p.description)}</p>${priceHtml}<p class="card-stock ${st===0?'out':''}">Stock: ${st}</p><p class="card-barcode">Barcode: ${esc(p.barcode)} ${tagBtn}</p><div class="qty-control"><button type="button" class="qty-btn" onclick="uLQ('${esc(p.barcode)}',-1,this)">-</button><input type="number" class="qty-input" min="0" max="${st}" value="${q}" onchange="uLQ('${esc(p.barcode)}',0,this)" data-barcode="${esc(p.barcode)}"/><button type="button" class="qty-btn" onclick="uLQ('${esc(p.barcode)}',1,this)">+</button></div><span class="qty-hint">ဝယ်ယူလိုသည့်အရေအတွက်ဖြည့်ရန်</span><div class="card-actions"><button type="button" class="order-btn" onclick="addToCart('${esc(p.barcode)}',this)" ${st===0?'disabled':''}>${CART_SVG}<span>Add to Cart</span></button><button type="button" class="share-btn" title="Share Link" aria-label="Share Link" onclick="shareProductLink('${esc(p.barcode)}',this)">${SHARE_SVG}</button></div></div>`;
+    card.innerHTML=`<a href="#" onclick="openProductDetail('${esc(p.barcode)}');return false;"><div class="card-img-container">${(p.date&&p.date.trim()!=='')?'<span class="card-badge-new">NEW</span>':''}${pi.hasDisc?`<span class="card-badge-disc">-${pi.pct}%</span>`:''}<div class="card-img-slider">${imgs.map(img=>`<div class="card-img-slide"><img class="lazy-image" src="https://via.placeholder.com/300/ffffff/ffffff" data-src="${img}" alt="Img"/></div>`).join('')}</div>${imgs.length>1?`<div class="swipe-hint">${t('swipeShort')}</div>`:''}</div></a><div class="card-body"><h4 class="card-title">${esc(p.name)}</h4><p class="card-description">${esc(p.description)}</p>${priceHtml}<p class="card-stock ${st===0?'out':''}">${t('stockLbl')}: ${st}</p><p class="card-barcode">${t('barcodeLbl')}: ${esc(p.barcode)} ${tagBtn}</p><div class="qty-control"><button type="button" class="qty-btn" onclick="uLQ('${esc(p.barcode)}',-1,this)">-</button><input type="number" class="qty-input" min="0" max="${st}" value="${q}" onchange="uLQ('${esc(p.barcode)}',0,this)" data-barcode="${esc(p.barcode)}"/><button type="button" class="qty-btn" onclick="uLQ('${esc(p.barcode)}',1,this)">+</button></div><span class="qty-hint">${t('qtyHint')}</span><div class="card-actions"><button type="button" class="order-btn" onclick="addToCart('${esc(p.barcode)}',this)" ${st===0?'disabled':''}>${CART_SVG}<span>${t('addToCart')}</span></button><button type="button" class="share-btn" title="Share Link" aria-label="Share Link" onclick="shareProductLink('${esc(p.barcode)}',this)">${SHARE_SVG}</button></div></div>`;
     grid.appendChild(card);
   });
   const o=new IntersectionObserver((e,obs)=>e.forEach(en=>{if(en.isIntersecting){const i=en.target;i.src=i.getAttribute('data-src');i.classList.remove('lazy-image');obs.unobserve(i)}}),{root:gid('appScroll')});
@@ -1308,11 +1536,11 @@ function addToCart(b,btn){
   updateCart(b,q);
   if(btn){
     btn.classList.add('added-unicorn');
-    btn.innerHTML='<span>Cart ထဲ ထည့်ပြီး ✨</span>';
+    btn.innerHTML=`<span>${t('addedCart')}</span>`;
     clearTimeout(btn._ut);
     btn._ut=setTimeout(()=>{
       btn.classList.remove('added-unicorn');
-      btn.innerHTML=CART_SVG+'<span>Add to Cart</span>';
+      btn.innerHTML=CART_SVG+`<span>${t('addToCart')}</span>`;
     },1200);
   }
 }
@@ -1330,7 +1558,7 @@ function renderCart(){
   gid('summaryCartCount').textContent=tI;
   if(gid('headCartCount'))gid('headCartCount').textContent=tI;
   gid('summaryCartTotal').textContent=tP.toLocaleString();
-  mU.innerHTML=cart.length?'':'<li style="text-align:center;border:none;padding:15px;">စျေးခြင်းတောင်း အလွတ်ဖြစ်နေပါသည်။</li>';
+  mU.innerHTML=cart.length?'':`<li style="text-align:center;border:none;padding:15px;">${t('cartEmpty')}</li>`;
   cart.forEach(c=>{
     const p=getProduct(c.barcode);if(!p)return;
     const pi=getPriceInfo(p),lT=pi.fin*c.qty,li=document.createElement('li');
@@ -1343,15 +1571,15 @@ function renderCart(){
 function clearCart(){cart=[];saveCart();renderCart();syncQtyInputs()}
 function getMsg(){
   if(!cart.length)return'';
-  let m='Order List:\n',t=0;
+  let m='Order List:\n',tTot=0;
   cart.forEach(c=>{
     const p=getProduct(c.barcode);if(!p)return;
-    const pi=getPriceInfo(p),sub=pi.fin*c.qty;t+=sub;
+    const pi=getPriceInfo(p),sub=pi.fin*c.qty;tTot+=sub;
     m+=pi.hasDisc
       ?`- ${p.name||''} (Barcode: ${p.barcode}) x${c.qty} [Org: ${pi.org} → Disc -${pi.pct}%: ${pi.fin}] = ${sub.toLocaleString()} MMK\n`
       :`- ${p.name||''} (Barcode: ${p.barcode}) x${c.qty} = ${sub.toLocaleString()} MMK\n`;
   });
-  return m+`Total: ${t.toLocaleString()} MMK\n\nကျေးဇူးပြု၍ Delivery ပို့ဆောင်ရန်အတွက် အမည် / ဖုန်း / လိပ်စာ ပေးပါရန်`;
+  return m+`Total: ${tTot.toLocaleString()} MMK\n\nကျေးဇူးပြု၍ Delivery ပို့ဆောင်ရန်အတွက် အမည် / ဖုန်း / လိပ်စာ ပေးပါရန်`;
 }
 function genOrderId(){const n=new Date(),p=v=>String(v).padStart(2,'0');return`QOD-${n.getFullYear()}${p(n.getMonth()+1)}${p(n.getDate())}-${p(n.getHours())}${p(n.getMinutes())}${p(n.getSeconds())}`}
 function saveCur(slip64,customerInfo,orderId,snap,overrideTotal,source){
@@ -1365,12 +1593,14 @@ function saveCur(slip64,customerInfo,orderId,snap,overrideTotal,source){
   let h=safeGetArr('orderedHistory');
   h.unshift({
     orderId:id,timestamp:nowIso,status:'အော်ဒါစစ်ဆေးနေပါသည်',statusDate:nowIso,
+    hasUnreadUpdate:false,
     history:[{status:'အော်ဒါစစ်ဆေးနေပါသည်',date:nowIso,timestamp:nowIso}],
     items:oI,totalPrice:oT,slipBase64:slip64||'',customerInfo:customerInfo||null,source:source||''
   });
   if(h.length>10)h.pop();
+  // Keep slipBase64 only for the 2 newest orders to prevent localStorage 5MB quota errors
+  for(let k=2;k<h.length;k++){ if(h[k]&&h[k].slipBase64) h[k].slipBase64=''; }
   try{localStorage.setItem('orderedHistory',JSON.stringify(h))}catch(e){
-    // Remove oldest slipBase64 first to preserve the newest order's slip
     for(let k=h.length-1;k>=0;k--){
       if(h[k].slipBase64){
         h[k].slipBase64='';
@@ -1380,31 +1610,31 @@ function saveCur(slip64,customerInfo,orderId,snap,overrideTotal,source){
   }
   renderOrderedBar();return id;
 }
-function copyClip(t){
-  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);
+function copyClip(txt){
+  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(txt);
   return new Promise((res,rej)=>{
     const a=document.createElement('textarea');
-    a.value=t;a.style.cssText='position:fixed;left:-9999px;top:-9999px';
+    a.value=txt;a.style.cssText='position:fixed;left:-9999px;top:-9999px';
     document.body.appendChild(a);a.focus();a.select();
     try{document.execCommand('copy')?res():rej()}catch(e){rej(e)}finally{a.remove()}
   });
 }
-function copyText(t,btn){copyClip(t).finally(()=>{if(btn){const o=btn.textContent;btn.textContent='ကူးယူပြီးပါပြီ';setTimeout(()=>btn.textContent=o,1500)}})}
-function coTg(){const m=getMsg();if(!m)return;const t=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+(getPriceInfo(p).fin*c.qty)},0);saveCur('','','',null,t,'Telegram');window.open('https://t.me/QODAdminmdy?text='+encodeURIComponent(m),'_blank')}
-function coSms(){const m=getMsg();if(!m)return;const t=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+(getPriceInfo(p).fin*c.qty)},0);saveCur('','','',null,t,'SMS');window.open('sms:+959977140017?&body='+encodeURIComponent(m),'_blank')}
-function coMsg(){const m=getMsg();if(!m)return;const t=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+(getPriceInfo(p).fin*c.qty)},0);saveCur('','','',null,t,'Messenger');copyClip(m).finally(()=>{notify('Order list copied!');window.open('https://www.facebook.com/share/1GreqYcnft/?mibextid=wwXIfr','_blank')})}
-function coVb(){const m=getMsg();if(!m)return;const t=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+(getPriceInfo(p).fin*c.qty)},0);saveCur('','','',null,t,'Viber');copyClip(m).finally(()=>{notify('Order list copied!');window.open('viber://contact?number=982828585','_blank')})}
+function copyText(txt,btn){copyClip(txt).finally(()=>{if(btn){const o=btn.textContent;btn.textContent=t('histCopied');setTimeout(()=>btn.textContent=o,1500)}})}
+function coTg(){const m=getMsg();if(!m)return;const tot=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+(getPriceInfo(p).fin*c.qty)},0);saveCur('','','',null,tot,'Telegram');window.open('https://t.me/QODAdminmdy?text='+encodeURIComponent(m),'_blank')}
+function coSms(){const m=getMsg();if(!m)return;const tot=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+(getPriceInfo(p).fin*c.qty)},0);saveCur('','','',null,tot,'SMS');window.open('sms:+959977140017?&body='+encodeURIComponent(m),'_blank')}
+function coMsg(){const m=getMsg();if(!m)return;const tot=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+(getPriceInfo(p).fin*c.qty)},0);saveCur('','','',null,tot,'Messenger');copyClip(m).finally(()=>{notify('Order list copied!');window.open('https://www.facebook.com/share/1GreqYcnft/?mibextid=wwXIfr','_blank')})}
+function coVb(){const m=getMsg();if(!m)return;const tot=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+(getPriceInfo(p).fin*c.qty)},0);saveCur('','','',null,tot,'Viber');copyClip(m).finally(()=>{notify('Order list copied!');window.open('viber://contact?number=982828585','_blank')})}
 function handleSlipChange(inp){const f=inp.files&&inp.files[0],prev=gid('wo_slipPreview');prev.innerHTML='';slip64='';if(!f)return;const reader=new FileReader();reader.onload=e=>{const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas');let w=img.width,h=img.height,max=600;if(w>h&&w>max){h*=max/w;w=max}else if(h>max){w*=max/h;h=max}canvas.width=w;canvas.height=h;canvas.getContext('2d').drawImage(img,0,0,w,h);slip64=canvas.toDataURL('image/jpeg',0.5);prev.innerHTML=`<img src="${slip64}" style="max-width:140px;border-radius:10px;border:2px solid #f0e4e9;"/>`};img.src=e.target.result};reader.readAsDataURL(f)}
 function openWebsiteOrderModal(){if(!cart.length){switchTab('cart');return}if(gid('wo_promoBox'))gid('wo_promoBox').style.display='none';checkVipPhone(gid('wo_phone').value||'');updateWoSummary();const s=gid('wo_status');s.innerHTML='';s.style.cssText='margin-top:10px;';gid('wo_formBody').style.display='block';const b=gid('wo_submitBtn');b.disabled=false;b.style.display='block';switchTab('order')}
 function showErr(msg){const s=gid('wo_status');s.style.cssText='background:#ffebee;color:#c62828;padding:12px;border-radius:12px;border:1px solid #ef5350;text-align:center;font-weight:bold;font-size:13px;margin-top:10px;';s.innerHTML=msg}
-function showOrderSuccessUI(oid){const s=gid('wo_status');s.style.cssText='background:#e8f5e9;padding:14px;border-radius:16px;border:2px solid #4caf50;color:#2e7d32;margin-top:12px;text-align:center;';s.innerHTML=`<div style="font-size:14px;font-weight:bold;margin-bottom:6px;">Order တင်ခြင်း အောင်မြင်ပါသည်။<br><span style="font-size:12px;font-weight:normal;color:#333;">Admin မှ စစ်ဆေးပြီး မကြာမီ ပြန်လည်ဆက်သွယ်ပါမည်။</span></div><div style="font-size:12px;color:#555;margin-top:8px;">သင်၏ Order ID (မှတ်သားထားရန်)</div><div id="wo_oidDisplay" style="font-size:14px;font-weight:bold;color:#e05688;background:#fff;padding:10px;border-radius:10px;border:1px dashed #f47ca5;margin:8px 0;user-select:all;">${oid}</div><button type="button" onclick="copyText(gid('wo_oidDisplay').textContent,this)" class="c-btn">Order ID Copy ကူးမည်</button><button type="button" onclick="switchTab('history')" class="c-btn" style="background:#2e9e5b">Order History ကြည့်မည်</button>`}
+function showOrderSuccessUI(oid){const s=gid('wo_status');s.style.cssText='background:#e8f5e9;padding:14px;border-radius:16px;border:2px solid #4caf50;color:#2e7d32;margin-top:12px;text-align:center;';s.innerHTML=`<div style="font-size:14px;font-weight:bold;margin-bottom:6px;">${t('okTitle')}<br><span style="font-size:12px;font-weight:normal;color:#333;">${t('okSub')}</span></div><div style="font-size:12px;color:#555;margin-top:8px;">${t('okIdLbl')}</div><div id="wo_oidDisplay" style="font-size:14px;font-weight:bold;color:#e05688;background:#fff;padding:10px;border-radius:10px;border:1px dashed #f47ca5;margin:8px 0;user-select:all;">${oid}</div><button type="button" onclick="copyText(gid('wo_oidDisplay').textContent,this)" class="c-btn">${t('okCopyId')}</button><button type="button" onclick="switchTab('history')" class="c-btn" style="background:#2e9e5b">${t('okViewHist')}</button>`}
 async function submitWebsiteOrder(){
   const name=(gid('wo_name').value||'').trim(),phone=(gid('wo_phone').value||'').trim(),address=(gid('wo_address').value||'').trim(),note=(gid('wo_note').value||'').trim(),btn=gid('wo_submitBtn');
-  if(!cart.length)return showErr('စျေးခြင်းတောင်း အလွတ်ဖြစ်နေပါသည်။');
-  if(!name)return showErr('အမည် ဖြည့်သွင်းပေးပါ။');
-  if(!phone||phone.length<6)return showErr('ဖုန်းနံပါတ် မှန်ကန်စွာ ဖြည့်ပါ။');
-  if(!address||address.length<3)return showErr('ပို့ရမည့်လိပ်စာ အပြည့်အစုံ ဖြည့်ပါ။');
-  if(!slip64)return showErr('ငွေလွှဲပြေစာ (Screenshot) ဓာတ်ပုံ ရွေးပေးပါ။');
+  if(!cart.length)return showErr(t('errCart'));
+  if(!name)return showErr(t('errName'));
+  if(!phone||phone.length<6)return showErr(t('errPhone'));
+  if(!address||address.length<3)return showErr(t('errAddr'));
+  if(!slip64)return showErr(t('errSlip'));
   checkVipPhone(phone);
   let orderText='',subAfterProd=0,nonDiscSub=0;
   const snap=cart.slice();
@@ -1456,7 +1686,9 @@ if(gid('floatSearchInput')){
   });
 }
 
+applyLanguage();
 fetchPosters();
 fetchProducts();
 fetchVipList();
+setTimeout(checkBackgroundOrderUpdates, 1500);
 </script></body></html>
