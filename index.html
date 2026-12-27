@@ -39,6 +39,27 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .lang-pill{height:34px;padding:0 10px;border-radius:18px;border:1.5px solid #ffdbe8;background:#ffffff;color:var(--pri-d);font-size:11px;font-weight:900;cursor:pointer;box-shadow:0 4px 10px rgba(244,124,165,.14);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 .lang-pill:active{transform:scale(.93)}
 
+/* Notification Bell Dropdown */
+.noti-wrap{position:relative;flex-shrink:0}
+.noti-drop{
+  position:absolute;top:50px;right:-40px;width:295px;max-width:calc(100vw - 24px);
+  background:rgba(255,255,255,.98);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1.5px solid #ffdbe8;border-radius:20px;padding:10px;
+  box-shadow:0 14px 34px rgba(244,124,165,.24),0 4px 12px rgba(0,0,0,.08);
+  z-index:10060;opacity:0;transform:translateY(-8px) scale(.94);transform-origin:top right;
+  pointer-events:none;transition:opacity .2s ease,transform .24s cubic-bezier(.34,1.56,.64,1);
+}
+.noti-drop.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.noti-head{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 8px;border-bottom:1px solid #f5e4ea;margin-bottom:6px;font-size:13px;font-weight:900;color:var(--pri-d)}
+.noti-list{max-height:290px;overflow-y:auto;display:flex;flex-direction:column;gap:7px}
+.noti-item{background:#fff8fb;border:1px solid #f5dce5;border-radius:14px;padding:9px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.noti-item.unread{border-color:#e53935;background:#fff5f5}
+.noti-txt{flex:1;min-width:0;font-size:11.5px;line-height:1.4;color:var(--txt)}
+.noti-txt b{color:var(--pri-d)}
+.noti-detail-btn{flex-shrink:0;background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border:none;border-radius:12px;padding:6px 10px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.noti-detail-btn:active{transform:scale(.94)}
+.noti-empty{text-align:center;font-size:12px;color:#8f727e;padding:16px 8px}
+
 /* Top Menu Dropdown */
 .menu-wrap{position:relative;flex-shrink:0}
 .menu-drop{
@@ -300,13 +321,13 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
     <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
   </button>
   <div class="menu-drop" id="floatMenuDrop">
-    <button type="button" class="menu-item active-item" data-i18n="menuShopping" onclick="closeAllMenus();switchTab('home')">Shopping</button>
+    <button type="button" class="menu-item active-item" data-i18n="menuShopping" onclick="closeAllMenus();switchTab('home')">ဈေးဝယ်မည်</button>
     <div class="menu-sep"></div>
-    <a href="./course-student.html" class="menu-item" data-i18n="menuCourse" onclick="closeAllMenus()">Online Course</a>
+    <a href="./course-student.html" class="menu-item" data-i18n="menuCourse" onclick="closeAllMenus()">အွန်လိုင်းသင်တန်း</a>
     <div class="menu-sep"></div>
-    <a href="./shop-info.html" class="menu-item" data-i18n="menuInfo" onclick="closeAllMenus()">Shop Info</a>
+    <a href="./shop-info.html" class="menu-item" data-i18n="menuInfo" onclick="closeAllMenus()">ဆိုင်အချက်အလက်</a>
     <div class="menu-sep"></div>
-    <a href="./service.html" class="menu-item" data-i18n="menuServices" onclick="closeAllMenus()">Services</a>
+    <a href="./service.html" class="menu-item" data-i18n="menuServices" onclick="closeAllMenus()">ဝန်ဆောင်မှုများ</a>
     <div class="menu-sep"></div>
     <button type="button" class="menu-item" id="floatMenuLangBtn" onclick="toggleLang();closeAllMenus()">🌐 Switch to English</button>
   </div>
@@ -319,7 +340,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 <div id="floatSearchOverlay" class="float-search-overlay">
   <div class="fso-inner">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f47ca5" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <input id="floatSearchInput" class="fso-input" placeholder="ရှာရန် ~ အမျိုးအစား / နာမည် / barcode" autocomplete="off"/>
+    <input id="floatSearchInput" class="fso-input" placeholder="ရှာရန် ~ အမျိုးအစား / နာမည် / ဘားကုဒ်" autocomplete="off"/>
     <button type="button" class="fso-close" onclick="closeFloatSearch()" aria-label="Close">✕</button>
   </div>
 </div>
@@ -340,29 +361,38 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
           <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
         <div class="menu-drop" id="topMenuDrop">
-          <button type="button" class="menu-item active-item" data-i18n="menuShopping" onclick="closeAllMenus();switchTab('home')">Shopping</button>
+          <button type="button" class="menu-item active-item" data-i18n="menuShopping" onclick="closeAllMenus();switchTab('home')">ဈေးဝယ်မည်</button>
           <div class="menu-sep"></div>
-          <a href="./course-student.html" class="menu-item" data-i18n="menuCourse" onclick="closeAllMenus()">Online Course</a>
+          <a href="./course-student.html" class="menu-item" data-i18n="menuCourse" onclick="closeAllMenus()">အွန်လိုင်းသင်တန်း</a>
           <div class="menu-sep"></div>
-          <a href="./shop-info.html" class="menu-item" data-i18n="menuInfo" onclick="closeAllMenus()">Shop Info</a>
+          <a href="./shop-info.html" class="menu-item" data-i18n="menuInfo" onclick="closeAllMenus()">ဆိုင်အချက်အလက်</a>
           <div class="menu-sep"></div>
-          <a href="./service.html" class="menu-item" data-i18n="menuServices" onclick="closeAllMenus()">Services</a>
+          <a href="./service.html" class="menu-item" data-i18n="menuServices" onclick="closeAllMenus()">ဝန်ဆောင်မှုများ</a>
           <div class="menu-sep"></div>
           <button type="button" class="menu-item" id="topMenuLangBtn" onclick="toggleLang();closeAllMenus()">🌐 Switch to English</button>
         </div>
       </div>
       <div class="brand-box">
-        <p class="brand-sub" data-i18n="brandSub">Hello, Handmade Lover!</p>
+        <p class="brand-sub" data-i18n="brandSub">မင်္ဂလာပါ လက်မှုချစ်သူ!</p>
         <h1 class="brand-name">Queen Of Dreamer</h1>
-        <p class="brand-tag" data-i18n="brandTag">Handmade & Craft Supplies</p>
+        <p class="brand-tag" data-i18n="brandTag">လက်မှုပစ္စည်းနှင့် ကုန်ကြမ်းများ</p>
       </div>
     </div>
     <div class="head-right">
       <button type="button" class="lang-pill" id="headerLangBtn" onclick="toggleLang()" title="Language">EN</button>
-      <button type="button" class="icon-circ" onclick="switchTab('history')" title="Order Updates">
-        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-        <span class="h-badge" id="headHistoryCount">0</span>
-      </button>
+      <div class="noti-wrap" id="notiWrap">
+        <button type="button" class="icon-circ" id="notiBellBtn" onclick="toggleNotiDrop(event)" aria-label="Notifications">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="h-badge" id="headHistoryCount">0</span>
+        </button>
+        <div class="noti-drop" id="notiDrop">
+          <div class="noti-head">
+            <span data-i18n="notiTitle">အသိပေးချက်များ</span>
+            <button type="button" class="close-btn" style="padding:3px 9px;font-size:10px" onclick="closeNotiDrop()" data-i18n="closeBtn">ပိတ်မည်</button>
+          </div>
+          <div class="noti-list" id="notiList"></div>
+        </div>
+      </div>
       <button type="button" class="icon-circ" onclick="switchTab('cart')" title="Cart">
         <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
         <span class="h-badge" id="headCartCount">0</span>
@@ -373,7 +403,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
   <div id="searchWrap" class="search-row">
     <div class="search-box-wrap">
       <span class="search-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-      <input id="searchInput" class="search-box" placeholder="ရှာရန် ~ အမျိုးအစား / နာမည် / barcode" autocomplete="off"/>
+      <input id="searchInput" class="search-box" placeholder="ရှာရန် ~ အမျိုးအစား / နာမည် / ဘားကုဒ်" autocomplete="off"/>
     </div>
     <button id="hideStockBtn" type="button" class="filter-btn" onclick="toggleHideStock()" title="Stock 0 ဖျောက်/ဖော်ရန်">
       <span id="lockIcon" style="display:inline-flex;align-items:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span>
@@ -392,25 +422,25 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 <!-- HOME PAGE VIEW -->
 <div id="homeView">
   <div class="sec-head">
-    <h2 class="sec-title" data-i18n="secCategories">Categories</h2>
-    <button type="button" class="sec-link" data-i18n="viewAll" onclick="switchTab('category')">View All →</button>
+    <h2 class="sec-title" data-i18n="secCategories">လက်မှုကုန်ကြမ်း</h2>
+    <button type="button" class="sec-link" data-i18n="viewAll" onclick="switchTab('category')">အားလုံးကြည့်မည် →</button>
   </div>
   <div class="cat-strip" id="homeCatStrip"></div>
 
   <div class="sec-head">
     <h2 class="sec-title" data-i18n="secNew">အသစ်ရောက်</h2>
-    <button type="button" class="sec-link" data-i18n="viewAll" onclick="switchTab('new')">View All →</button>
+    <button type="button" class="sec-link" data-i18n="viewAll" onclick="switchTab('new')">အားလုံးကြည့်မည် →</button>
   </div>
   <div class="grid" id="homeNewGrid">Please Wait…</div>
 
   <div class="promo-banner">
     <div>
-      <p class="pb-tag" data-i18n="promoTag">Website Order OFFER</p>
-      <p class="pb-title" data-i18n="promoTitle">Up to 10% OFF</p>
-      <p class="pb-sub" data-i18n="promoSub">Website မှ မှာယူသည့် Order များအတွက်အထူး Discount များ</p>
-      <button type="button" class="pb-btn" data-i18n="promoBtn" onclick="switchTab('discount')">Discount ကြည့်မည် →</button>
+      <p class="pb-tag" data-i18n="promoTag">ဝဘ်ဆိုဒ်အော်ဒါ အထူးလျှော့ဈေး</p>
+      <p class="pb-title" data-i18n="promoTitle">၁၀% အထိ လျှော့ဈေး</p>
+      <p class="pb-sub" data-i18n="promoSub">ဝဘ်ဆိုဒ်မှ မှာယူသည့် အော်ဒါများအတွက် အထူးလျှော့ဈေးများ</p>
+      <button type="button" class="pb-btn" data-i18n="promoBtn" onclick="switchTab('discount')">လျှော့ဈေးကြည့်မည် →</button>
     </div>
-    <div class="pb-badge"><b>10%</b><small>VIP OFF</small></div>
+    <div class="pb-badge"><b>10%</b><small data-i18n="vipLbl">အထူးအဖွဲ့ဝင်</small></div>
   </div>
 </div>
 
@@ -419,9 +449,9 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
   <div id="discFilterBar" class="disc-filter-bar" style="display:none"></div>
   <div class="sort-buttons">
     <div id="subSortRow" class="sort-sub-row">
-      <button type="button" class="sort-sub-btn" data-i18n="sortPrice" onclick="sortBySub('Price',0)">Price</button>
-      <button type="button" class="sort-sub-btn" data-i18n="sortStock" onclick="sortBySub('Stock',1)">Stock</button>
-      <button type="button" class="sort-sub-btn" data-i18n="sortName" onclick="sortBySub('Name',2)">Name</button>
+      <button type="button" class="sort-sub-btn" data-i18n="sortPrice" onclick="sortBySub('Price',0)">ဈေးနှုန်း</button>
+      <button type="button" class="sort-sub-btn" data-i18n="sortStock" onclick="sortBySub('Stock',1)">လက်ကျန်</button>
+      <button type="button" class="sort-sub-btn" data-i18n="sortName" onclick="sortBySub('Name',2)">အမည်</button>
     </div>
   </div>
   <div class="category-buttons" id="categoryButtons" style="display:grid;"></div>
@@ -431,52 +461,52 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 
 <!-- CART PANEL -->
 <div id="cartModal" class="page-panel">
-  <div class="panel-head"><h3 data-i18n="cartTitle">Your Cart</h3><button type="button" class="close-btn" data-i18n="backShop" onclick="switchTab('home')">ပြန်ကြည့်မည်</button></div>
+  <div class="panel-head"><h3 data-i18n="cartTitle">စျေးခြင်းတောင်း</h3><button type="button" class="close-btn" data-i18n="backShop" onclick="switchTab('home')">ပြန်ကြည့်မည်</button></div>
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
     <p style="font-size:11px;color:#777;margin:0;flex:1;" data-i18n="cartScreenshotHint">(Screenshot ရိုက်၍လည်း Chatbox တွင် ပေးပို့ မှာယူနိုင်ပါသည်)</p>
-    <button type="button" class="clear-cart-btn" data-i18n="clearCart" onclick="clearCart()">Clear Cart</button>
+    <button type="button" class="clear-cart-btn" data-i18n="clearCart" onclick="clearCart()">အားလုံးဖျက်မည်</button>
   </div>
   <ul id="cartItems"></ul>
-  <p style="text-align:right;font-weight:800;font-size:15px;margin-top:10px;color:var(--pri-d)"><span data-i18n="totalLbl">Total</span>: <span id="cartTotal">0</span> MMK</p>
-  <p style="text-align:center;font-size:11px;color:#888;margin:4px 0 8px;line-height:1.4;" data-i18n="cartVipHint">( Website တွင် ငွေလွှဲမှာယူပါက သတ်မှတ်ထားသည့် VIP Discount များ ရရှိနိုင်သည်)</p>
-  <button type="button" class="c-btn" data-i18n="orderWebBtn" onclick="openWebsiteOrderModal()">Website တွင် ငွေလွှဲ မှာယူမည်</button>
+  <p style="text-align:right;font-weight:800;font-size:15px;margin-top:10px;color:var(--pri-d)"><span data-i18n="totalLbl">စုစုပေါင်း</span>: <span id="cartTotal">0</span> <span data-i18n="currLbl">ကျပ်</span></p>
+  <p style="text-align:center;font-size:11px;color:#888;margin:4px 0 8px;line-height:1.4;" data-i18n="cartVipHint">( ဝဘ်ဆိုဒ်တွင် ငွေလွှဲမှာယူပါက သတ်မှတ်ထားသည့် အထူးအဖွဲ့ဝင် လျှော့ဈေးများ ရရှိနိုင်သည်)</p>
+  <button type="button" class="c-btn" data-i18n="orderWebBtn" onclick="openWebsiteOrderModal()">ဝဘ်ဆိုဒ်တွင် ငွေလွှဲမှာယူမည်</button>
   <div class="app-row">
     <button type="button" class="app-btn" onclick="coTg()"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.1.17.24.18.34.02.07.02.21.01.33z"/></svg><span>Telegram</span></button>
     <button type="button" class="app-btn" onclick="coSms()"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg><span>SMS</span></button>
-    <button type="button" class="app-btn" onclick="coMsg()"><svg viewBox="0 0 24 24"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.13.26.35.27.57l.05 1.78c.02.63.67 1.04 1.24.78l1.98-.87c.17-.08.36-.1.55-.06.88.24 1.81.37 2.77.37 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm5.89 7.64l-2.93 4.67c-.46.73-1.44.92-2.13.4l-2.34-1.75a.6.6 0 0 0-.72 0l-3.16 2.4c-.42.32-.97-.19-.68-.64l2.93-4.67c.46-.73 1.44-.92 2.13-.4l2.34 1.75a.6.6 0 0 0 .72 0l3.16-2.4c.42-.32.97.19.68.64z"/></svg><span>Messenger</span></button>
+    <button type="button" class="app-btn" onclick="coMsg()"><svg viewBox="0 0 24 24"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.13.26.35.27.57l.05 1.78c.02.63.67 1.04 1.24.78l1.98-.87c.17-.08.36-.1.55-.06.88.24 1.81.37 2.77.37 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm5.89 7.64l-2.93 4.67c-.46.73-1.44.92-2.13.4l-2.34-1.75a.6.6 0 0 0-.72 0l-3.16 2.4c-.42.32-.97-.19-.68-.64l2.93-4.67c-.46-.73 1.44-.92 2.13-.4l2.34 1.75a.6.6 0 0 0 .72 0l3.16-2.4c.42-.32.97.19.68.64z"/></svg><span>Messenger</span></button>
     <button type="button" class="app-btn" onclick="coVb()"><svg viewBox="0 0 24 24"><path d="M19.44 4.56C17.65 2.89 15.02 2 12 2 6.5 2 2 6.1 2 11.2c0 2.66 1.15 5.01 3.1 6.7v3.3c0 .45.54.67.85.35l2.76-2.76c1.05.28 2.15.41 3.29.41 5.5 0 10-4.1 10-9.2 0-2.85-1.15-5.38-2.56-6.64zm-2.3 10.61c-.41 1.13-1.66 1.84-2.75 1.49-2.84-.93-6.06-4.01-7.06-6.79-.4-1.08.35-2.32 1.48-2.73.41-.15.86.02 1.09.39l1.02 1.65c.2.32.14.73-.14.99l-.58.54c-.16.15-.2.39-.1.58.62 1.17 1.63 2.17 2.82 2.78.19.1.43.06.58-.1l.54-.58c.26-.28.67-.34.99-.14l1.65 1.02c.37.23.54.68.4 1.1z"/></svg><span>Viber</span></button>
   </div>
-  <p class="social-warn" data-i18n="socialWarn">Social Media တို့မှ မှာယူလိုပါက ⚠️ရံဖန်ရံခါ 2 ခါ နှိပ်ရန်လိုအပ်သည်⚠️ခလုပ်နှိပ်လိုက်ပါက Order List ကို Auto Copy လုပ်ပေးပါမည် Facebook Messenger / Viber တွင် Paste နှိပ်ပြီး Order တင်ပါ ⚠️</p>
+  <p class="social-warn" data-i18n="socialWarn">Social Media တို့မှ မှာယူလိုပါက ⚠️ရံဖန်ရံခါ 2 ခါ နှိပ်ရန်လိုအပ်သည်⚠️ခလုပ်နှိပ်လိုက်ပါက အော်ဒါစာရင်းကို Auto Copy လုပ်ပေးပါမည် Facebook Messenger / Viber တွင် Paste နှိပ်ပြီး အော်ဒါတင်ပါ ⚠️</p>
 </div>
 
 <!-- WEBSITE ORDER MODAL -->
 <div id="websiteOrderModal" class="page-panel">
-  <div class="panel-head"><h3 data-i18n="woTitle">Website Order Form</h3><button type="button" class="close-btn" data-i18n="closeBtn" onclick="switchTab('cart')">ပိတ်မည်</button></div>
+  <div class="panel-head"><h3 data-i18n="woTitle">အော်ဒါပုံစံ</h3><button type="button" class="close-btn" data-i18n="closeBtn" onclick="switchTab('cart')">ပိတ်မည်</button></div>
   <div id="wo_formBody">
     <label class="wo-label"><span data-i18n="woNameLbl">အမည်</span> <span style="color:red">*</span></label>
     <input id="wo_name" type="text" class="wo-input" placeholder="သင့်အမည်"/>
     <label class="wo-label"><span data-i18n="woPhoneLbl">ဖုန်းနံပါတ်</span> <span style="color:red">*</span></label>
     <input id="wo_phone" type="tel" class="wo-input" placeholder="09xxxxxxxxx" oninput="checkVipPhone(this.value)"/>
     <div id="wo_vipBadge" style="display:none;margin-top:6px;padding:8px 10px;border-radius:10px;font-size:12px;font-weight:bold;"></div>
-    <div id="wo_newVipHint" style="display:none;margin-top:5px;font-size:11px;color:#e05688;font-weight:bold;" data-i18n="woNewVipHint">VIP Discount ရယူရန် နောက်တစ်ကြိမ်ဝယ်ယူပါက ယခု ဖုန်းနံပါတ်ကို မှတ်သားပြီး ဖြည့်သွင်းပါ</div>
+    <div id="wo_newVipHint" style="display:none;margin-top:5px;font-size:11px;color:#e05688;font-weight:bold;" data-i18n="woNewVipHint">အထူးအဖွဲ့ဝင် လျှော့ဈေးရယူရန် နောက်တစ်ကြိမ်ဝယ်ယူပါက ယခု ဖုန်းနံပါတ်ကို မှတ်သားပြီး ဖြည့်သွင်းပါ</div>
     <label class="wo-label"><span data-i18n="woAddrLbl">ပို့ရမည့်လိပ်စာ</span> <span style="color:red">*</span></label>
     <textarea id="wo_address" rows="2" class="wo-input" placeholder="အမှတ်၊ လမ်း၊ မြို့နယ်"></textarea>
-    <label class="wo-label" data-i18n="woNoteLbl">မှတ်ချက် (optional)</label>
+    <label class="wo-label" data-i18n="woNoteLbl">မှတ်ချက် (မထည့်လည်းရ)</label>
     <input id="wo_note" type="text" class="wo-input" placeholder="ဥပမာ - ညနေပို့ပါ"/>
     <div id="wo_orderSummary" style="background:var(--pri-l);padding:10px;border-radius:12px;margin-top:12px;font-size:12px;line-height:1.5;"></div>
-    <button type="button" onclick="const b=gid('wo_promoBox');b.style.display=b.style.display==='none'?'block':'none'" class="c-btn" style="background:#ffe8f0;color:var(--pri-d);box-shadow:none;margin-top:10px" data-i18n="woPromoBtn">Discount Promotion ရယူရန်</button>
+    <button type="button" onclick="const b=gid('wo_promoBox');b.style.display=b.style.display==='none'?'block':'none'" class="c-btn" style="background:#ffe8f0;color:var(--pri-d);box-shadow:none;margin-top:10px" data-i18n="woPromoBtn">လျှော့ဈေး အစီအစဉ်ကြည့်ရန်</button>
     <div id="wo_promoBox" style="display:none;background:#fff8fb;border:1.5px dashed var(--pri);border-radius:12px;padding:12px;margin-top:8px;font-size:12px;line-height:1.6;" data-i18n-html="woPromoHtml">
-      <b style="color:var(--pri-d)">VIP members ဖြစ်ရန်</b><br>• 1သိန်း နှင့် အထက် (3%)<br>• 3သိန်း နှင့်အထက် (5%)<br>• 5 သိန်းနှင့်အထက် (8%)<br>• 10 သိန်းနှင့်အထက်(10%)<br><span style="font-size:11px;color:#8f727e">* Discount ပါပြီးသား ပစ္စည်းများကို VIP % ထပ်မလျှော့ပါ။</span>
+      <b style="color:var(--pri-d)">အထူးအဖွဲ့ဝင် ဖြစ်ရန်</b><br>• ၁ သိန်း နှင့် အထက် (၃%)<br>• ၃ သိန်း နှင့် အထက် (၅%)<br>• ၅ သိန်း နှင့် အထက် (၈%)<br>• ၁၀ သိန်း နှင့် အထက် (၁၀%)<br><span style="font-size:11px;color:#8f727e">* လျှော့ဈေးပါပြီးသား ပစ္စည်းများကို ထပ်မလျှော့ပါ။</span>
     </div>
     <div style="text-align:center;margin-top:12px;background:#fff8e1;padding:10px;border-radius:12px;border:1px dashed var(--pri);">
-      <p style="font-weight:bold;color:var(--pri-d);margin:0 0 8px;font-size:13px;" data-i18n="woMmqrTitle">ငွေလွှဲရန် MMQR Scan</p>
+      <p style="font-weight:bold;color:var(--pri-d);margin:0 0 8px;font-size:13px;" data-i18n="woMmqrTitle">ငွေလွှဲရန် MMQR စကင်ဖတ်ပါ</p>
       <img src="https://img1.wsimg.com/isteam/ip/d3642a51-77b3-417d-ab7c-e3bbb3d57d25/IMG_1613.jpg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:984,h:1472" alt="MMQR" style="max-width:180px;width:100%;border-radius:10px;"/>
       <p style="font-size:11px;color:#555;margin:8px 0 0;"><b>09977140017</b> Kyaw Zay Ya (KBZpay,AYAPay,WavePay,UABPay)</p>
     </div>
     <label class="wo-label"><span data-i18n="woSlipLbl">ငွေလွှဲပြေစာ (Screenshot)</span> <span style="color:red">*</span></label>
     <input id="wo_slip" type="file" accept="image/*" onchange="handleSlipChange(this)" class="wo-input" style="padding:8px;font-size:12px;"/>
     <div id="wo_slipPreview" style="margin-top:8px;text-align:center;"></div>
-    <button id="wo_submitBtn" type="button" onclick="submitWebsiteOrder()" class="c-btn" style="margin-top:14px" data-i18n="woSubmitBtn">Order တင်မည်</button>
+    <button id="wo_submitBtn" type="button" onclick="submitWebsiteOrder()" class="c-btn" style="margin-top:14px" data-i18n="woSubmitBtn">အော်ဒါတင်မည်</button>
   </div>
   <div id="wo_status" style="margin-top:10px;"></div>
 </div>
@@ -484,11 +514,11 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 <!-- V5.9 ORDER HISTORY PANEL -->
 <div id="historyModal" class="page-panel">
   <div class="panel-head">
-    <h3 id="orderedTitle">📋 Ordered History</h3>
+    <h3 id="orderedTitle">📋 အော်ဒါမှတ်တမ်း</h3>
     <button type="button" class="close-btn" data-i18n="backShop" onclick="switchTab('home')">ပြန်ကြည့်မည်</button>
   </div>
   <div id="histSearchBox" class="hist-search-wrap">
-    <input id="histSearchInput" type="text" class="hist-search-input" placeholder="🔍 Order ID (သို့) ဖုန်းနံပါတ်..." autocomplete="off" onkeypress="if(event.key==='Enter')searchOrderHistory()"/>
+    <input id="histSearchInput" type="text" class="hist-search-input" placeholder="🔍 အော်ဒါနံပါတ် (သို့) ဖုန်းနံပါတ်..." autocomplete="off" onkeypress="if(event.key==='Enter')searchOrderHistory()"/>
     <button type="button" class="hist-search-btn" data-i18n="histSearchBtn" onclick="searchOrderHistory()">🔍 ရှာမည်</button>
   </div>
   <ul id="orderedList"></ul>
@@ -500,11 +530,11 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 <div class="bnav-wrap"><div class="bnav">
   <button type="button" class="b-item active" id="bnHome" onclick="switchTab('home')">
     <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
-    <span class="lbl" data-i18n="navHome">Home</span>
+    <span class="lbl" data-i18n="navHome">ပင်မ</span>
   </button>
   <button type="button" class="b-item" id="bnCat" onclick="switchTab('category')">
     <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-    <span class="lbl" data-i18n="navCategory">Category</span>
+    <span class="lbl" data-i18n="navCategory">လက်မှုကုန်ကြမ်း</span>
   </button>
   <button type="button" class="b-item center-cart" id="bnCart" onclick="switchTab('cart')" aria-label="Cart">
     <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
@@ -513,12 +543,12 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
   </button>
   <button type="button" class="b-item" id="bnDisc" onclick="switchTab('discount')">
     <svg viewBox="0 0 24 24"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
-    <span class="lbl" data-i18n="navDiscount">Discount</span>
+    <span class="lbl" data-i18n="navDiscount">လျှော့ဈေး</span>
   </button>
   <button type="button" class="b-item" id="bnHist" onclick="switchTab('history')">
     <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg>
     <span class="b-badge" id="orderedBarCount">0</span>
-    <span class="lbl" data-i18n="navHistory">History</span>
+    <span class="lbl" data-i18n="navHistory">မှတ်တမ်း</span>
     <span id="orderedBarInfo" style="display:none"></span>
   </button>
 </div></div></div>
@@ -537,55 +567,55 @@ const DISC_FILTERS=[0,3,5,10,20,30,50,70];
 let lang = localStorage.getItem('qodLang') === 'en' ? 'en' : 'my';
 const I18N = {
   my: {
-    brandSub:'Hello, Handmade Lover!', brandTag:'Handmade & Craft Supplies',
-    menuShopping:'Shopping', menuCourse:'Online Course', menuInfo:'Shop Info', menuServices:'Services',
-    searchPlaceholder:'ရှာရန် ~ အမျိုးအစား / နာမည် / barcode',
-    secCategories:'Categories', secNew:'အသစ်ရောက်', viewAll:'View All →',
-    promoTag:'Website Order OFFER', promoTitle:'Up to 10% OFF',
-    promoSub:'Website မှ မှာယူသည့် Order များအတွက်အထူး Discount များ', promoBtn:'Discount ကြည့်မည် →',
-    sortPrice:'Price', sortStock:'Stock', sortName:'Name',
-    cartTitle:'Your Cart', backShop:'ပြန်ကြည့်မည်', closeBtn:'ပိတ်မည်',
+    brandSub:'မင်္ဂလာပါ လက်မှုချစ်သူ!', brandTag:'လက်မှုပစ္စည်းနှင့် ကုန်ကြမ်းများ',
+    menuShopping:'ဈေးဝယ်မည်', menuCourse:'အွန်လိုင်းသင်တန်း', menuInfo:'ဆိုင်အချက်အလက်', menuServices:'ဝန်ဆောင်မှုများ',
+    searchPlaceholder:'ရှာရန် ~ အမျိုးအစား / နာမည် / ဘားကုဒ်',
+    secCategories:'လက်မှုကုန်ကြမ်း', secNew:'အသစ်ရောက်', viewAll:'အားလုံးကြည့်မည် →',
+    promoTag:'ဝဘ်ဆိုဒ်အော်ဒါ အထူးလျှော့ဈေး', promoTitle:'၁၀% အထိ လျှော့ဈေး',
+    promoSub:'ဝဘ်ဆိုဒ်မှ မှာယူသည့် အော်ဒါများအတွက် အထူးလျှော့ဈေးများ', promoBtn:'လျှော့ဈေးကြည့်မည် →',
+    sortPrice:'ဈေးနှုန်း', sortStock:'လက်ကျန်', sortName:'အမည်',
+    cartTitle:'စျေးခြင်းတောင်း', backShop:'ပြန်ကြည့်မည်', closeBtn:'ပိတ်မည်',
     cartScreenshotHint:'(Screenshot ရိုက်၍လည်း Chatbox တွင် ပေးပို့ မှာယူနိုင်ပါသည်)',
-    clearCart:'Clear Cart', totalLbl:'Total',
-    cartVipHint:'( Website တွင် ငွေလွှဲမှာယူပါက သတ်မှတ်ထားသည့် VIP Discount များ ရရှိနိုင်သည်)',
-    orderWebBtn:'Website တွင် ငွေလွှဲ မှာယူမည်',
-    socialWarn:'Social Media တို့မှ မှာယူလိုပါက ⚠️ရံဖန်ရံခါ 2 ခါ နှိပ်ရန်လိုအပ်သည်⚠️ခလုပ်နှိပ်လိုက်ပါက Order List ကို Auto Copy လုပ်ပေးပါမည် Facebook Messenger / Viber တွင် Paste နှိပ်ပြီး Order တင်ပါ ⚠️',
-    woTitle:'Website Order Form', woNameLbl:'အမည်', woNamePh:'သင့်အမည်',
+    clearCart:'အားလုံးဖျက်မည်', totalLbl:'စုစုပေါင်း', allLbl:'အားလုံး', currLbl:'ကျပ်', vipLbl:'အထူးအဖွဲ့ဝင်',
+    cartVipHint:'( ဝဘ်ဆိုဒ်တွင် ငွေလွှဲမှာယူပါက သတ်မှတ်ထားသည့် အထူးအဖွဲ့ဝင် လျှော့ဈေးများ ရရှိနိုင်သည်)',
+    orderWebBtn:'ဝဘ်ဆိုဒ်တွင် ငွေလွှဲမှာယူမည်',
+    socialWarn:'Social Media တို့မှ မှာယူလိုပါက ⚠️ရံဖန်ရံခါ 2 ခါ နှိပ်ရန်လိုအပ်သည်⚠️ခလုပ်နှိပ်လိုက်ပါက အော်ဒါစာရင်းကို Auto Copy လုပ်ပေးပါမည် Facebook Messenger / Viber တွင် Paste နှိပ်ပြီး အော်ဒါတင်ပါ ⚠️',
+    woTitle:'အော်ဒါပုံစံ', woNameLbl:'အမည်', woNamePh:'သင့်အမည်',
     woPhoneLbl:'ဖုန်းနံပါတ်', woPhonePh:'09xxxxxxxxx',
     woAddrLbl:'ပို့ရမည့်လိပ်စာ', woAddrPh:'အမှတ်၊ လမ်း၊ မြို့နယ်',
-    woNoteLbl:'မှတ်ချက် (optional)', woNotePh:'ဥပမာ - ညနေပို့ပါ',
-    woSummaryTitle:'Order စာရင်း:', woSubtotalLbl:'မူလ (Discount ပြီး)', woVipDiscLbl:'VIP Discount (ပုံမှန်ပစ္စည်းများ)',
-    woNewVipHint:'VIP Discount ရယူရန် နောက်တစ်ကြိမ်ဝယ်ယူပါက ယခု ဖုန်းနံပါတ်ကို မှတ်သားပြီး ဖြည့်သွင်းပါ',
-    woPromoBtn:'Discount Promotion ရယူရန်',
-    woPromoHtml:'<b style="color:var(--pri-d)">VIP members ဖြစ်ရန်</b><br>• 1သိန်း နှင့် အထက် (3%)<br>• 3သိန်း နှင့်အထက် (5%)<br>• 5 သိန်းနှင့်အထက် (8%)<br>• 10 သိန်းနှင့်အထက်(10%)<br><span style="font-size:11px;color:#8f727e">* Discount ပါပြီးသား ပစ္စည်းများကို VIP % ထပ်မလျှော့ပါ။</span>',
-    woMmqrTitle:'ငွေလွှဲရန် MMQR Scan', woSlipLbl:'ငွေလွှဲပြေစာ (Screenshot)', woSubmitBtn:'Order တင်မည်',
-    priceLbl:'ဈေးနှုန်း', stockLbl:'လက်ကျန်', barcodeLbl:'Barcode', swipeShort:'ရွှေ့ >',
-    histTitle:'📋 Ordered History', histDetailTitle:'📋 Order Details',
-    histSearchPh:'🔍 Order ID (သို့) ဖုန်းနံပါတ်...', histSearchBtn:'🔍 ရှာမည်',
-    histEmpty:'မှာယူထားသော မှတ်တမ်း မရှိသေးပါ။ (Order ID သို့မဟုတ် ဖုန်းနံပါတ်ဖြင့် ရှာဖွေနိုင်ပါသည်)',
-    histNotFound:'ရှာဖွေထားသော Order မတွေ့ပါ။', histBackList:'🔄 မူလစာရင်းပြန်ကြည့်မည်',
-    histBackBtn:'🔙 History စာရင်းသို့ ပြန်သွားမည်', histDetailsBtn:'အသေးစိတ်ကြည့်ရန် ⌄',
+    woNoteLbl:'မှတ်ချက် (မထည့်လည်းရ)', woNotePh:'ဥပမာ - ညနေပို့ပါ',
+    woSummaryTitle:'အော်ဒါစာရင်း:', woSubtotalLbl:'မူလ (လျှော့ဈေးပြီး)', woVipDiscLbl:'အထူးအဖွဲ့ဝင် လျှော့ဈေး',
+    woNewVipHint:'အထူးအဖွဲ့ဝင် လျှော့ဈေးရယူရန် နောက်တစ်ကြိမ်ဝယ်ယူပါက ယခု ဖုန်းနံပါတ်ကို မှတ်သားပြီး ဖြည့်သွင်းပါ',
+    woPromoBtn:'လျှော့ဈေး အစီအစဉ်ကြည့်ရန်',
+    woPromoHtml:'<b style="color:var(--pri-d)">အထူးအဖွဲ့ဝင် ဖြစ်ရန်</b><br>• ၁ သိန်း နှင့် အထက် (၃%)<br>• ၃ သိန်း နှင့် အထက် (၅%)<br>• ၅ သိန်း နှင့် အထက် (၈%)<br>• ၁၀ သိန်း နှင့် အထက် (၁၀%)<br><span style="font-size:11px;color:#8f727e">* လျှော့ဈေးပါပြီးသား ပစ္စည်းများကို ထပ်မလျှော့ပါ။</span>',
+    woMmqrTitle:'ငွေလွှဲရန် MMQR စကင်ဖတ်ပါ', woSlipLbl:'ငွေလွှဲပြေစာ (Screenshot)', woSubmitBtn:'အော်ဒါတင်မည်',
+    priceLbl:'ဈေးနှုန်း', stockLbl:'လက်ကျန်', barcodeLbl:'ဘားကုဒ်', swipeShort:'ရွှေ့ >',
+    histTitle:'📋 အော်ဒါမှတ်တမ်း', histDetailTitle:'📋 အော်ဒါအသေးစိတ်',
+    histSearchPh:'🔍 အော်ဒါနံပါတ် (သို့) ဖုန်းနံပါတ်...', histSearchBtn:'🔍 ရှာမည်',
+    histEmpty:'မှာယူထားသော မှတ်တမ်း မရှိသေးပါ။ (အော်ဒါနံပါတ် သို့မဟုတ် ဖုန်းနံပါတ်ဖြင့် ရှာဖွေနိုင်ပါသည်)',
+    histNotFound:'ရှာဖွေထားသော အော်ဒါ မတွေ့ပါ။', histBackList:'🔄 မူလစာရင်းပြန်ကြည့်မည်',
+    histBackBtn:'🔙 မှတ်တမ်းစာရင်းသို့ ပြန်သွားမည်', histDetailsBtn:'အသေးစိတ်ကြည့်ရန် ⌄',
     histSocialBtn:'🛒 ပစ္စည်းအပြည့်အစုံ ကြည့်မည်', histSearchCount:'🔍 ရှာဖွေတွေ့ရှိမှု',
     histCloseSearch:'✕ ပိတ်မည်', histItemsLbl:'📦 မှာထားသော ပစ္စည်းများ', histCopyBtn:'📋 ကူးယူမည်',
-    histCopied:'ကူးယူပြီးပါပြီ', histSlipLbl:'🧾 ငွေလွှဲပြေစာ', histNoSlip:'No slip',
-    histStatusLbl:'📊 Order Status', histSearching:'⏳ စနစ်ထဲမှ ရှာဖွေနေပါသည်...',
-    histLoading:'⏳ Status ဖတ်နေပါသည်...', histLoadingItems:'⏳ ပစ္စည်းစာရင်း ဖတ်နေပါသည်...',
+    histCopied:'ကူးယူပြီးပါပြီ', histSlipLbl:'🧾 ငွေလွှဲပြေစာ', histNoSlip:'ပြေစာမရှိပါ',
+    histStatusLbl:'📊 အော်ဒါအခြေအနေ', histSearching:'⏳ စနစ်ထဲမှ ရှာဖွေနေပါသည်...',
+    histLoading:'⏳ အခြေအနေ ဖတ်နေပါသည်...', histLoadingItems:'⏳ ပစ္စည်းစာရင်း ဖတ်နေပါသည်...',
     histCancel:'❌ အော်ဒါ ပယ်ဖျက်ခံရပါသည်', histCheckProd:'ပစ္စည်းပုံ<br>စစ်ဆေးရန်',
-    histCheckPack:'Packing Box/Bag<br>ပုံစစ်ဆေးရန်', histCheckDeli:'Delivery ပြေစာ<br>စစ်ဆေးရန်',
-    histNewUpdate:'အသစ်',
+    histCheckPack:'ပါဆယ်ထုပ်<br>ပုံစစ်ဆေးရန်', histCheckDeli:'ပို့ဆောင်ပြေစာ<br>စစ်ဆေးရန်',
+    histNewUpdate:'အသစ်', notiTitle:'အသိပေးချက်များ', notiDetailBtn:'အသေးစိတ်',
     cartEmpty:'စျေးခြင်းတောင်း အလွတ်ဖြစ်နေပါသည်။',
-    qtyHint:'ဝယ်ယူလိုသည့်အရေအတွက်ဖြည့်ရန်', addToCart:'Add to Cart', addedCart:'Cart ထဲ ထည့်ပြီး ✨',
-    outOfStock:'Out of Stock', selectCat:'Category ကို ရွေးချယ်ပါ',
-    noNew:'အသစ်ရောက်ပစ္စည်း မရှိသေးပါ။', noDisc:'Discount ပစ္စည်း မရှိသေးပါ။',
-    vmTitle:'အသစ်ရောက်ပစ္စည်းများ<br>အားလုံးကြည့်ရန်', vmSub:'View All New Arrivals →',
+    qtyHint:'ဝယ်ယူလိုသည့်အရေအတွက်ဖြည့်ရန်', addToCart:'ခြင်းထဲထည့်မည်', addedCart:'ခြင်းထဲ ထည့်ပြီး ✨',
+    outOfStock:'ပစ္စည်းကုန်နေပါသည်', selectCat:'လက်မှုကုန်ကြမ်း အမျိုးအစားကို ရွေးချယ်ပါ',
+    noNew:'အသစ်ရောက်ပစ္စည်း မရှိသေးပါ။', noDisc:'လျှော့ဈေးပစ္စည်း မရှိသေးပါ။',
+    vmTitle:'အသစ်ရောက်ပစ္စည်းများ<br>အားလုံးကြည့်ရန်', vmSub:'အားလုံးကြည့်မည် →',
     swipeHint:'ပုံများကို ဘေးသို့ရွှေ့ကြည့်ပါ',
-    navHome:'Home', navCategory:'Category', navDiscount:'Discount', navHistory:'History',
+    navHome:'ပင်မ', navCategory:'လက်မှုကုန်ကြမ်း', navDiscount:'လျှော့ဈေး', navHistory:'မှတ်တမ်း',
     errCart:'စျေးခြင်းတောင်း အလွတ်ဖြစ်နေပါသည်။', errName:'အမည် ဖြည့်သွင်းပေးပါ။',
     errPhone:'ဖုန်းနံပါတ် မှန်ကန်စွာ ဖြည့်ပါ။', errAddr:'ပို့ရမည့်လိပ်စာ အပြည့်အစုံ ဖြည့်ပါ။',
     errSlip:'ငွေလွှဲပြေစာ (Screenshot) ဓာတ်ပုံ ရွေးပေးပါ။',
-    okTitle:'Order တင်ခြင်း အောင်မြင်ပါသည်။', okSub:'Admin မှ စစ်ဆေးပြီး မကြာမီ ပြန်လည်ဆက်သွယ်ပါမည်။',
-    okIdLbl:'သင်၏ Order ID (မှတ်သားထားရန်)', okCopyId:'Order ID Copy ကူးမည်', okViewHist:'Order History ကြည့်မည်',
-    vipValid:'VIP Customer မှန်ကန်ပါသည်'
+    okTitle:'အော်ဒါတင်ခြင်း အောင်မြင်ပါသည်။', okSub:'Admin မှ စစ်ဆေးပြီး မကြာမီ ပြန်လည်ဆက်သွယ်ပါမည်။',
+    okIdLbl:'သင်၏ အော်ဒါနံပါတ် (မှတ်သားထားရန်)', okCopyId:'အော်ဒါနံပါတ် ကူးယူမည်', okViewHist:'အော်ဒါမှတ်တမ်း ကြည့်မည်',
+    vipValid:'အထူးအဖွဲ့ဝင် မှန်ကန်ပါသည်'
   },
   en: {
     brandSub:'Hello, Handmade Lover!', brandTag:'Handmade & Craft Supplies',
@@ -597,7 +627,7 @@ const I18N = {
     sortPrice:'Price', sortStock:'Stock', sortName:'Name',
     cartTitle:'Your Cart', backShop:'Back to Shop', closeBtn:'Close',
     cartScreenshotHint:'(You can also take a screenshot and send it in chat to order)',
-    clearCart:'Clear Cart', totalLbl:'Total',
+    clearCart:'Clear Cart', totalLbl:'Total', allLbl:'All', currLbl:'MMK', vipLbl:'VIP',
     cartVipHint:'(Pay & order on the website to unlock VIP Discounts)',
     orderWebBtn:'Order & Pay on Website',
     socialWarn:'When ordering via Social Media, ⚠️ you may occasionally need to tap twice ⚠️. Tapping a button will Auto Copy your Order List. Please Paste it into Facebook Messenger / Viber to place your order ⚠️',
@@ -623,7 +653,7 @@ const I18N = {
     histLoading:'⏳ Loading status...', histLoadingItems:'⏳ Loading items...',
     histCancel:'❌ Order Cancelled', histCheckProd:'Product<br>Photo',
     histCheckPack:'Packing Box/Bag<br>Photo', histCheckDeli:'Delivery<br>Receipt',
-    histNewUpdate:'NEW',
+    histNewUpdate:'NEW', notiTitle:'Notifications', notiDetailBtn:'Detail',
     cartEmpty:'Your cart is empty.',
     qtyHint:'Enter quantity to buy', addToCart:'Add to Cart', addedCart:'Added to Cart ✨',
     outOfStock:'Out of Stock', selectCat:'Please select a Category',
@@ -668,6 +698,8 @@ function applyLanguage(){
   if(gid('orderedTitle')) gid('orderedTitle').textContent = t('histTitle');
 
   if(items.length){
+    generateCategoryButtons(ALL_IMG);
+    renderDiscFilterBar();
     renderHomeNew();
     if(gid('catalogView').style.display !== 'none'){
       const srcList = isDisc ? getDiscountItems() : (isNew ? items.filter(p=>p.date&&p.date.trim()!=='') : filteredItems());
@@ -701,6 +733,71 @@ window._lastCopyOrderText='';
 
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function driveUrl(u){u=String(u||'').trim();if(!u)return'';if(u.includes('drive.google.com/')){const m=u.match(/[-\w]{25,}/);if(m)return'https://lh3.googleusercontent.com/d/'+m[0]}return u}
+
+/* Notification Bell Dropdown */
+function toggleNotiDrop(e){
+  if(e) e.stopPropagation();
+  closeAllMenus();
+  const d = gid('notiDrop');
+  if(!d) return;
+  const willOpen = !d.classList.contains('open');
+  if(willOpen){
+    renderNotiDrop();
+    d.classList.add('open');
+    markAllUpdatesRead();
+  }else{
+    d.classList.remove('open');
+  }
+}
+function closeNotiDrop(){
+  const d = gid('notiDrop');
+  if(d) d.classList.remove('open');
+}
+document.addEventListener('click', e => {
+  const nw = gid('notiWrap');
+  if(nw && !nw.contains(e.target)) closeNotiDrop();
+});
+
+function renderNotiDrop(){
+  const box = gid('notiList');
+  if(!box) return;
+  const hist = safeGetArr('orderedHistory');
+  if(!hist.length){
+    box.innerHTML = `<div class="noti-empty">${lang==='en'?'No order notifications yet.':'အော်ဒါ အသိပေးချက် မရှိသေးပါ။'}</div>`;
+    return;
+  }
+  box.innerHTML = hist.slice(0, 6).map((o, idx) => {
+    const oid = esc(o.orderId || '');
+    const st = esc(o.status || 'အော်ဒါစစ်ဆေးနေပါသည်');
+    const isSocial = o.source && o.source !== 'Website';
+    const msg = isSocial
+      ? (lang==='en' ? `<b>${esc(o.source)}</b> order (${getOrderTotal(o)} ${t('currLbl')})` : `<b>${esc(o.source)}</b> မှ မှာယူထားသည် (${getOrderTotal(o)} ${t('currLbl')})`)
+      : (lang==='en' ? `Order ID <b>${oid}</b> is now at: <b>${st}</b>` : `အော်ဒါနံပါတ် <b>${oid}</b> သည် <b>${st}</b> အဆင့်သို့ ရောက်ရှိနေပါပြီ`);
+    return `<div class="noti-item ${o.hasUnreadUpdate?'unread':''}">
+      <div class="noti-txt">${msg}</div>
+      <button type="button" class="noti-detail-btn" onclick="openNotiDetail(${idx})">${t('notiDetailBtn')}</button>
+    </div>`;
+  }).join('');
+}
+
+function openNotiDetail(idx){
+  closeNotiDrop();
+  closeAllMenus();
+  ['homeView','catalogView','cartModal','websiteOrderModal'].forEach(k=>{
+    const e=gid(k); if(e) e.style.display='none';
+  });
+  gid('searchWrap').style.display='none';
+  if(gid('heroWrapBox')) gid('heroWrapBox').style.display='none';
+  gid('floatSearchBtn').classList.remove('show');
+  if(gid('floatMenuWrap')) gid('floatMenuWrap').classList.remove('show');
+  gid('floatSearchOverlay').classList.remove('open');
+  if(gid('discFilterBar')) gid('discFilterBar').style.display='none';
+  setBottomActive('bnHist');
+  dHist = safeGetArr('orderedHistory');
+  gid('historyModal').style.display='block';
+  showOrderDetail(idx);
+  goTop();
+}
 
 /* Deep Link / Share Helpers */
 function getSharedProductParam(){
@@ -753,11 +850,13 @@ function applySharedProductFromUrl(){
 /* Top & Floating Menu Toggles */
 function toggleTopMenu(e){
   if(e)e.stopPropagation();
+  closeNotiDrop();
   const fd=gid('floatMenuDrop');if(fd)fd.classList.remove('open');
   const d=gid('topMenuDrop');if(d)d.classList.toggle('open');
 }
 function toggleFloatMenu(e){
   if(e)e.stopPropagation();
+  closeNotiDrop();
   const td=gid('topMenuDrop');if(td)td.classList.remove('open');
   const d=gid('floatMenuDrop');if(d)d.classList.toggle('open');
 }
@@ -773,6 +872,7 @@ document.addEventListener('click',e=>{
 /* Floating Sticky Search Icon & Overlay Controls */
 function openFloatSearch(){
   closeAllMenus();
+  closeNotiDrop();
   const ov=gid('floatSearchOverlay'),fi=gid('floatSearchInput'),si=gid('searchInput');
   if(!ov||!fi)return;
   fi.value=si?si.value:'';
@@ -919,7 +1019,7 @@ function goTop(){try{gid('appScroll').scrollTo({top:0,behavior:'smooth'})}catch(
 function renderDiscFilterBar(){
   const bar=gid('discFilterBar');
   if(!bar)return;
-  bar.innerHTML=DISC_FILTERS.map(v=>`<button type="button" class="disc-chip ${discFilter===v?'active':''}" onclick="setDiscFilter(${v})">${v===0?'All':v+'%'}</button>`).join('');
+  bar.innerHTML=DISC_FILTERS.map(v=>`<button type="button" class="disc-chip ${discFilter===v?'active':''}" onclick="setDiscFilter(${v})">${v===0?t('allLbl'):v+'%'}</button>`).join('');
 }
 function setDiscFilter(v){
   discFilter=v;
@@ -936,6 +1036,7 @@ function getDiscountItems(){
 
 function switchTab(tab){
   closeAllMenus();
+  closeNotiDrop();
   ['homeView','catalogView','cartModal','websiteOrderModal','historyModal'].forEach(k=>{const e=gid(k);if(e)e.style.display='none'});
   const showSearch=(tab==='home'||tab==='category'||tab==='new'||tab==='discount');
   gid('searchWrap').style.display=showSearch?'flex':'none';
@@ -1027,17 +1128,17 @@ function updateWoSummary(){
     subAfterProd+=s;
     if(!pi.hasDisc)nonDiscSub+=s;
     html+=pi.hasDisc
-      ?`• ${esc(p.name)} x${c.qty} <span class="org-price">${(pi.org*c.qty).toLocaleString()}</span> = <b>${s.toLocaleString()} MMK</b> <span class="disc-pill">-${pi.pct}%</span><br>`
-      :`• ${esc(p.name)} x${c.qty} = ${s.toLocaleString()} MMK<br>`;
+      ?`• ${esc(p.name)} x${c.qty} <span class="org-price">${(pi.org*c.qty).toLocaleString()}</span> = <b>${s.toLocaleString()} ${t('currLbl')}</b> <span class="disc-pill">-${pi.pct}%</span><br>`
+      :`• ${esc(p.name)} x${c.qty} = ${s.toLocaleString()} ${t('currLbl')}<br>`;
   });
   const tPct=getTier(nonDiscSub),eff=Math.max(currVip.valid?currVip.percent:0,tPct);
   if(hint)hint.style.display=(!currVip.valid&&tPct>0)?'block':'none';
   if(eff>0&&nonDiscSub>0){
     const disc=Math.round((nonDiscSub*(eff/100))/50)*50;
     const tot=subAfterProd-disc;
-    html+=`<br><span style="color:#555;">${t('woSubtotalLbl')}: ${subAfterProd.toLocaleString()}</span><br><span style="color:#2e7d32;font-weight:bold;">${t('woVipDiscLbl')} (${eff}%): -${disc.toLocaleString()}</span><br><b style="color:#e05688;font-size:15px;">${t('totalLbl')}: ${tot.toLocaleString()} MMK</b>`;
+    html+=`<br><span style="color:#555;">${t('woSubtotalLbl')}: ${subAfterProd.toLocaleString()}</span><br><span style="color:#2e7d32;font-weight:bold;">${t('woVipDiscLbl')} (${eff}%): -${disc.toLocaleString()}</span><br><b style="color:#e05688;font-size:15px;">${t('totalLbl')}: ${tot.toLocaleString()} ${t('currLbl')}</b>`;
   }else{
-    html+=`<br><b style="color:#e05688;font-size:14px;">${t('totalLbl')}: ${subAfterProd.toLocaleString()} MMK</b>`;
+    html+=`<br><b style="color:#e05688;font-size:14px;">${t('totalLbl')}: ${subAfterProd.toLocaleString()} ${t('currLbl')}</b>`;
   }
   box.innerHTML=html;
 }
@@ -1141,7 +1242,6 @@ function syncOrderToLocal(oid, serverData, markUnreadIfChanged){
   return statusChanged;
 }
 
-// Background silent check for status updates to update the Bell Notification Badge
 function checkBackgroundOrderUpdates(){
   const curH=safeGetArr('orderedHistory');
   curH.slice(0,5).forEach(o=>{
@@ -1229,7 +1329,7 @@ function renderOrderedHistory(customList,isSearch){
       l.innerHTML=`
         <div class="order-summary">
           <span class="src-icon">${icon} ${esc(o.source)}</span>
-          <span class="total-amount" style="display:block;margin-top:4px;">${t('totalLbl')}: ${dispTotal} MMK</span>
+          <span class="total-amount" style="display:block;margin-top:4px;">${t('totalLbl')}: ${dispTotal} ${t('currLbl')}</span>
         </div>
         <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;">
           <button type="button" onclick="showOrderDetail(${i})" style="flex:1;background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border:none;padding:9px;border-radius:15px;cursor:pointer;font-size:12px;font-weight:bold;">${t('histSocialBtn')}</button>
@@ -1254,7 +1354,7 @@ function renderOrderedHistory(customList,isSearch){
         <div class="order-summary">
           <span class="order-id">Order ID: <b style="color:#e05688;">${esc(oid)}</b>${unreadBadge}</span>
           ${o.customerInfo&&o.customerInfo.name?`<span style="font-size:11px;color:#666;display:block;margin-bottom:2px;">👤 ${esc(o.customerInfo.name)} (${esc(o.customerInfo.phone||'')})</span>`:''}
-          <span class="total-amount">${t('totalLbl')}: ${dispTotal} MMK</span>
+          <span class="total-amount">${t('totalLbl')}: ${dispTotal} ${t('currLbl')}</span>
         </div>
         ${timelineHTML}
         <button type="button" class="view-details-btn" onclick="showOrderDetail(${i})">${t('histDetailsBtn')}</button>`;
@@ -1302,12 +1402,12 @@ async function showOrderDetail(index){
   const amt=getOrderTotal(o);
   const headerText=isSocial?`🛒 App: ${o.source}`:`🛒 Order List (${oid})`;
   const itemsText=(Array.isArray(o.items)&&o.items.length)
-    ? o.items.map(it=>`- ${it.name} ${it.barcode?'('+it.barcode+')':''} x${it.qty} = ${(it.total||0).toLocaleString()} MMK`).join('\n')
+    ? o.items.map(it=>`- ${it.name} ${it.barcode?'('+it.barcode+')':''} x${it.qty} = ${(it.total||0).toLocaleString()} ${t('currLbl')}`).join('\n')
     : String(oList||'').trim();
   window._lastCopyOrderId = oid;
-  window._lastCopyOrderText = `${headerText}\n${itemsText}\nTotal: ${amt} MMK`;
+  window._lastCopyOrderText = `${headerText}\n${itemsText}\n${t('totalLbl')}: ${amt} ${t('currLbl')}`;
 
-  const listH=oList?oList.split('\n').filter(x=>x.trim()).map(l=>`<div style="font-size:12px;color:#555;padding:2px 0;">• ${esc(l)}</div>`).join(''):(o.items||[]).map(it=>`<div style="font-size:12px;color:#555;padding:2px 0;">• ${esc(it.name)} ${it.barcode?'('+esc(it.barcode)+')':''} x${it.qty} = ${(it.total||0).toLocaleString()} MMK</div>`).join('');
+  const listH=oList?oList.split('\n').filter(x=>x.trim()).map(l=>`<div style="font-size:12px;color:#555;padding:2px 0;">• ${esc(l)}</div>`).join(''):(o.items||[]).map(it=>`<div style="font-size:12px;color:#555;padding:2px 0;">• ${esc(it.name)} ${it.barcode?'('+esc(it.barcode)+')':''} x${it.qty} = ${(it.total||0).toLocaleString()} ${t('currLbl')}</div>`).join('');
   const mkBtn=(u,ic,lb,bg)=>u?`<a href="${esc(u)}" target="_blank" style="background:${bg};color:#fff;padding:10px 4px;border-radius:12px;text-decoration:none;text-align:center;font-size:10px;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;"><div style="font-size:18px;margin-bottom:4px;">${ic}</div>${lb}</a>`:`<div style="background:#f2ecef;color:#a08790;padding:10px 4px;border-radius:12px;text-align:center;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;"><div style="font-size:18px;margin-bottom:4px;">${ic}</div>${lb}</div>`;
 
   let htmlTop='';
@@ -1317,13 +1417,13 @@ async function showOrderDetail(index){
     else if(o.source==='SMS')icon='💬';
     else if(o.source==='Messenger')icon='📱';
     else if(o.source==='Viber')icon='📞';
-    htmlTop=`<div style="text-align:center;background:var(--pri-l);padding:10px;border-radius:12px;margin-bottom:12px;"><div class="src-icon" style="font-size:14px;padding:4px 10px;">${icon} ${esc(o.source)}</div><div style="font-size:14px;font-weight:bold;color:#e05688;margin:4px 0;">${t('totalLbl')}: ${amt} MMK</div></div>`;
+    htmlTop=`<div style="text-align:center;background:var(--pri-l);padding:10px;border-radius:12px;margin-bottom:12px;"><div class="src-icon" style="font-size:14px;padding:4px 10px;">${icon} ${esc(o.source)}</div><div style="font-size:14px;font-weight:bold;color:#e05688;margin:4px 0;">${t('totalLbl')}: ${amt} ${t('currLbl')}</div></div>`;
   }else{
     htmlTop=`<div style="text-align:center;background:var(--pri-l);padding:10px;border-radius:12px;margin-bottom:12px;"><div style="font-size:11px;color:#777;">${t('okIdLbl')}</div><div style="font-size:14px;font-weight:bold;color:#e05688;margin:4px 0;user-select:all;">${esc(oid)}</div><button type="button" onclick="copyText(window._lastCopyOrderId,this)" style="background:#e05688;color:#fff;border:none;padding:5px 12px;border-radius:10px;font-size:11px;cursor:pointer;font-weight:bold;">📋 ${t('okCopyId')}</button></div>
     <div class="d-row"><span>👤 ${t('woNameLbl')}</span><b>${esc(cName)}</b></div>
     <div class="d-row"><span>📞 ${t('woPhoneLbl')}</span><b>${esc(cPhone)}</b></div>
     ${cAddress?`<div class="d-row"><span>📍 ${t('woAddrLbl')}</span><b style="text-align:right;max-width:70%;word-break:break-word;">${esc(cAddress)}</b></div>`:''}
-    <div class="d-row" style="border-bottom:none;padding-bottom:2px;"><span>💰 ${t('totalLbl')}</span><b style="color:#e05688;">${amt} MMK</b></div>
+    <div class="d-row" style="border-bottom:none;padding-bottom:2px;"><span>💰 ${t('totalLbl')}</span><b style="color:#e05688;">${amt} ${t('currLbl')}</b></div>
     ${String(note).trim()?`<div style="margin-top:8px;background:#fff8e1;padding:8px;border-radius:8px;border:1px solid #ffe082;font-size:12px;"><b>📝 Note:</b> ${esc(note)}</div>`:''}`;
   }
 
@@ -1378,8 +1478,8 @@ function openProductDetail(b){
   const p=getProduct(b);if(!p)return;
   const st=parseInt(p.stock)||0,imgs=getValidImages(p),pi=getPriceInfo(p);
   const prHtml=pi.hasDisc
-    ?`<p class="pd-price"><span class="org-price" style="font-size:14px">${pi.org.toLocaleString()}</span>${pi.fin.toLocaleString()} MMK <span class="disc-pill">-${pi.pct}%</span></p>`
-    :`<p class="pd-price">${pi.org.toLocaleString()} MMK</p>`;
+    ?`<p class="pd-price"><span class="org-price" style="font-size:14px">${pi.org.toLocaleString()}</span>${pi.fin.toLocaleString()} ${t('currLbl')} <span class="disc-pill">-${pi.pct}%</span></p>`
+    :`<p class="pd-price">${pi.org.toLocaleString()} ${t('currLbl')}</p>`;
   const box=gid('pdModalContent');
   box.innerHTML=`
     <button type="button" class="pd-close" onclick="closeProductDetail()" aria-label="Close">✕</button>
@@ -1437,6 +1537,7 @@ async function fetchProducts(){
     items=rows.map(r=>{const o={};keys.forEach((k,i)=>o[k]=r[i]?r[i].trim():'');o.tag=o.tag||'';o.discount=o.discount||'';return o});
     cats=items.map(p=>p.category).filter(Boolean);
     generateCategoryButtons(ALL_IMG);
+    renderDiscFilterBar();
     renderHomeNew();
     renderCart();renderOrderedBar();
     applySharedProductFromUrl();
@@ -1449,11 +1550,12 @@ function generateCategoryButtons(allImg){
   uniq.forEach(cat=>{
     const f=items.find(p=>p.category===cat);
     const img=cat==='All'?allImg:driveUrl((f&&f.categoryimage)||'https://via.placeholder.com/70');
+    const label=cat==='All'?t('allLbl'):cat;
     const b=document.createElement('button');b.type='button';b.className='category-button'+(cCat===cat?' active':'');
-    b.innerHTML=`<img src="${img}" alt="${esc(cat)}" loading="lazy"><span>${esc(cat)}</span>`;
+    b.innerHTML=`<img src="${img}" alt="${esc(label)}" loading="lazy"><span>${esc(label)}</span>`;
     b.onclick=()=>openCategory(cat);cb.appendChild(b);
     const sc=document.createElement('button');sc.type='button';sc.className='cat-chip'+(cat==='All'?' active':'');
-    sc.innerHTML=`<div class="cat-chip-img"><img src="${img}" alt="${esc(cat)}" loading="lazy"></div><span>${esc(cat)}</span>`;
+    sc.innerHTML=`<div class="cat-chip-img"><img src="${img}" alt="${esc(label)}" loading="lazy"></div><span>${esc(label)}</span>`;
     sc.onclick=()=>openCategory(cat);strip.appendChild(sc);
   });
 }
@@ -1515,8 +1617,8 @@ function renderProducts(itemsList,targetId='productGrid',isHomeGrid=false){
     const st=parseInt(p.stock)||0,inC=(cart.find(c=>c.barcode===p.barcode)||{}).qty||0,q=inC>0?inC:1,card=document.createElement('div'),imgs=getValidImages(p);
     const pi=getPriceInfo(p);
     const priceHtml=pi.hasDisc
-      ?`<p class="card-price"><span class="org-price">${pi.org.toLocaleString()}</span>${pi.fin.toLocaleString()} MMK<span class="disc-pill">-${pi.pct}%</span></p>`
-      :`<p class="card-price">${t('priceLbl')}: ${pi.org.toLocaleString()} MMK</p>`;
+      ?`<p class="card-price"><span class="org-price">${pi.org.toLocaleString()}</span>${pi.fin.toLocaleString()} ${t('currLbl')}<span class="disc-pill">-${pi.pct}%</span></p>`
+      :`<p class="card-price">${t('priceLbl')}: ${pi.org.toLocaleString()} ${t('currLbl')}</p>`;
     const tagBtn=p.tag?`<button type="button" class="card-tag-btn" onclick="filterByTag('${esc(p.tag)}')">#${esc(p.tag)}</button>`:'';
     card.className='card';
     card.innerHTML=`<a href="#" onclick="openProductDetail('${esc(p.barcode)}');return false;"><div class="card-img-container">${(p.date&&p.date.trim()!=='')?'<span class="card-badge-new">NEW</span>':''}${pi.hasDisc?`<span class="card-badge-disc">-${pi.pct}%</span>`:''}<div class="card-img-slider">${imgs.map(img=>`<div class="card-img-slide"><img class="lazy-image" src="https://via.placeholder.com/300/ffffff/ffffff" data-src="${img}" alt="Img"/></div>`).join('')}</div>${imgs.length>1?`<div class="swipe-hint">${t('swipeShort')}</div>`:''}</div></a><div class="card-body"><h4 class="card-title">${esc(p.name)}</h4><p class="card-description">${esc(p.description)}</p>${priceHtml}<p class="card-stock ${st===0?'out':''}">${t('stockLbl')}: ${st}</p><p class="card-barcode">${t('barcodeLbl')}: ${esc(p.barcode)} ${tagBtn}</p><div class="qty-control"><button type="button" class="qty-btn" onclick="uLQ('${esc(p.barcode)}',-1,this)">-</button><input type="number" class="qty-input" min="0" max="${st}" value="${q}" onchange="uLQ('${esc(p.barcode)}',0,this)" data-barcode="${esc(p.barcode)}"/><button type="button" class="qty-btn" onclick="uLQ('${esc(p.barcode)}',1,this)">+</button></div><span class="qty-hint">${t('qtyHint')}</span><div class="card-actions"><button type="button" class="order-btn" onclick="addToCart('${esc(p.barcode)}',this)" ${st===0?'disabled':''}>${CART_SVG}<span>${t('addToCart')}</span></button><button type="button" class="share-btn" title="Share Link" aria-label="Share Link" onclick="shareProductLink('${esc(p.barcode)}',this)">${SHARE_SVG}</button></div></div>`;
@@ -1562,7 +1664,9 @@ function renderCart(){
   cart.forEach(c=>{
     const p=getProduct(c.barcode);if(!p)return;
     const pi=getPriceInfo(p),lT=pi.fin*c.qty,li=document.createElement('li');
-    const pSpan=pi.hasDisc?`<span style="text-align:right"><span class="org-price">${(pi.org*c.qty).toLocaleString()}</span><br><b style="color:#e05688">${lT.toLocaleString()} Ks</b> <span class="disc-pill">-${pi.pct}%</span></span>`:`<span style="font-weight:bold;">${lT.toLocaleString()} Ks</span>`;
+    const pSpan=pi.hasDisc
+      ?`<span style="text-align:right"><span class="org-price">${(pi.org*c.qty).toLocaleString()}</span><br><b style="color:#e05688">${lT.toLocaleString()} ${t('currLbl')}</b> <span class="disc-pill">-${pi.pct}%</span></span>`
+      :`<span style="font-weight:bold;">${lT.toLocaleString()} ${t('currLbl')}</span>`;
     li.innerHTML=`<img src="${driveUrl(p.image)||'https://via.placeholder.com/40'}" style="width:40px;height:40px;object-fit:cover;border-radius:8px;flex-shrink:0;"/><span style="flex:1;min-width:110px;">${esc(p.name)} (${esc(p.barcode)})</span><div class="qty-control" style="margin:0;"><button type="button" class="qty-btn" onclick="cQty('${esc(c.barcode)}',-1)">-</button><input type="number" class="qty-input" min="0" max="${parseInt(p.stock)||0}" value="${c.qty}" onchange="oQIC('${esc(c.barcode)}',this)"/><button type="button" class="qty-btn" onclick="cQty('${esc(c.barcode)}',1)">+</button></div>${pSpan}<button type="button" class="remove-btn" onclick="removeFromCart('${esc(c.barcode)}')">×</button>`;
     mU.appendChild(li);
   });
@@ -1598,7 +1702,6 @@ function saveCur(slip64,customerInfo,orderId,snap,overrideTotal,source){
     items:oI,totalPrice:oT,slipBase64:slip64||'',customerInfo:customerInfo||null,source:source||''
   });
   if(h.length>10)h.pop();
-  // Keep slipBase64 only for the 2 newest orders to prevent localStorage 5MB quota errors
   for(let k=2;k<h.length;k++){ if(h[k]&&h[k].slipBase64) h[k].slipBase64=''; }
   try{localStorage.setItem('orderedHistory',JSON.stringify(h))}catch(e){
     for(let k=h.length-1;k>=0;k--){
