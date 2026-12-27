@@ -22,27 +22,38 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .main-white-zone{width:100%;background:#ffffff;padding:0 16px}
 .main-white-zone .container{width:100%;max-width:100%;margin:0 auto}
 
-/* Top App Header */
-.app-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;position:relative}
-.head-left{display:flex;align-items:center;gap:10px;min-width:0}
-.icon-circ{width:42px;height:42px;border-radius:50%;border:1.5px solid #ffdbe8;background:#ffffff;color:var(--pri-d);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;position:relative;box-shadow:0 4px 12px rgba(244,124,165,.14);flex-shrink:0;transition:transform .12s}
+/* Top App Header (Mobile-Friendly Full Shop Name) */
+.app-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:14px;position:relative}
+.head-left{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+.icon-circ{width:36px;height:36px;border-radius:50%;border:1.5px solid #ffdbe8;background:#ffffff;color:var(--pri-d);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;position:relative;box-shadow:0 4px 12px rgba(244,124,165,.14);flex-shrink:0;transition:transform .12s}
 .icon-circ:active{transform:scale(.93)}
-.icon-circ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.h-badge{position:absolute;top:-3px;right:-3px;background:var(--pri-d);color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;padding:0 4px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;border:2px solid #fff}
+.icon-circ svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.h-badge{position:absolute;top:-3px;right:-3px;background:var(--pri-d);color:#fff;font-size:9.5px;font-weight:800;min-width:16px;height:16px;padding:0 4px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;border:2px solid #fff}
 .h-badge.unread{background:#e53935;animation:pulseBadge 1.4s ease-in-out infinite}
 @keyframes pulseBadge{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
-.brand-box{min-width:0}
-.brand-sub{font-size:11px;color:var(--mut);margin:0;line-height:1.2}
-.brand-name{font-size:20px;font-weight:900;color:var(--pri-d);margin:0;letter-spacing:-.3px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand-tag{font-size:10px;color:#b08c9b;margin:1px 0 0;font-weight:600}
-.head-right{display:flex;align-items:center;gap:7px;flex-shrink:0}
-.lang-pill{height:34px;padding:0 10px;border-radius:18px;border:1.5px solid #ffdbe8;background:#ffffff;color:var(--pri-d);font-size:11px;font-weight:900;cursor:pointer;box-shadow:0 4px 10px rgba(244,124,165,.14);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.brand-box{min-width:0;flex:1}
+.brand-sub{font-size:9.5px;color:var(--mut);margin:0;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-name{font-size:clamp(14.5px, 4.1vw, 20px);font-weight:900;color:var(--pri-d);margin:0;letter-spacing:-.35px;line-height:1.2;white-space:nowrap}
+.brand-tag{font-size:9px;color:#b08c9b;margin:1px 0 0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.head-right{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.lang-pill{height:30px;padding:0 7px;border-radius:16px;border:1.5px solid #ffdbe8;background:#ffffff;color:var(--pri-d);font-size:10px;font-weight:900;cursor:pointer;box-shadow:0 3px 8px rgba(244,124,165,.14);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 .lang-pill:active{transform:scale(.93)}
+
+@media(min-width:768px){
+  .app-head{gap:10px}
+  .head-left{gap:10px}
+  .head-right{gap:8px}
+  .icon-circ{width:42px;height:42px}
+  .icon-circ svg{width:20px;height:20px}
+  .lang-pill{height:34px;padding:0 10px;font-size:11px}
+  .brand-sub{font-size:11px}
+  .brand-tag{font-size:10px}
+}
 
 /* Notification Bell Dropdown */
 .noti-wrap{position:relative;flex-shrink:0}
 .noti-drop{
-  position:absolute;top:50px;right:-40px;width:295px;max-width:calc(100vw - 24px);
+  position:absolute;top:44px;right:-36px;width:295px;max-width:calc(100vw - 24px);
   background:rgba(255,255,255,.98);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border:1.5px solid #ffdbe8;border-radius:20px;padding:10px;
   box-shadow:0 14px 34px rgba(244,124,165,.24),0 4px 12px rgba(0,0,0,.08);
@@ -63,7 +74,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 /* Top Menu Dropdown */
 .menu-wrap{position:relative;flex-shrink:0}
 .menu-drop{
-  position:absolute;top:50px;left:0;min-width:190px;
+  position:absolute;top:44px;left:0;min-width:190px;
   background:rgba(255,255,255,.98);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border:1.5px solid #ffdbe8;border-radius:18px;padding:8px;
   box-shadow:0 12px 30px rgba(244,124,165,.22),0 4px 10px rgba(0,0,0,.06);
@@ -155,7 +166,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .pb-btn{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border:none;border-radius:20px;padding:8px 16px;font-size:11.5px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(232,93,142,.25)}
 .pb-badge{width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,#f990b4,#e05688);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;box-shadow:0 6px 16px rgba(224,86,136,.32);border:3px solid #fff}
 .pb-badge b{font-size:17px;line-height:1}
-.pb-badge small{font-size:9px;opacity:.95}
+.pb-badge small{font-size:8px;opacity:.95;text-align:center;line-height:1.1}
 
 /* Discount Filter Bar */
 .disc-filter-bar{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
@@ -211,13 +222,35 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .qty-btn{width:26px;height:26px;background:var(--pri-l);color:var(--pri-d);border:1px solid #ffd4e3;border-radius:50%;cursor:pointer;font-weight:900;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
 .qty-input{width:40px;text-align:center;margin:0 5px;border:1px solid #e6d8de;border-radius:10px;font-size:12px;padding:3px;background:#fff;color:var(--txt);font-weight:700}
 .qty-hint{font-size:9.5px;color:#997d89;margin:0 0 8px;display:block}
-.card-actions{display:flex;flex-direction:row;align-items:center;gap:6px;margin-top:auto;width:100%}
-.order-btn{flex:1;min-width:0;background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border:none;padding:9px 10px;font-size:12px;font-weight:800;border-radius:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:40px;box-shadow:0 5px 12px rgba(232,93,142,.26);transition:transform .12s,box-shadow .2s}
-.order-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+/* Product Card Action Buttons (No Text Overflow) */
+.card-actions{display:flex;flex-direction:row;align-items:stretch;gap:5px;margin-top:auto;width:100%}
+.order-btn{
+  flex:1;min-width:0;
+  background:linear-gradient(135deg,#f990b4,#e85d8e);
+  color:#fff;border:none;
+  padding:7px 6px;
+  font-size:11px;font-weight:800;line-height:1.25;
+  border-radius:14px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  min-height:38px;height:auto;
+  text-align:center;white-space:normal;
+  box-shadow:0 4px 10px rgba(232,93,142,.24);
+  transition:transform .12s,box-shadow .2s;
+}
+.order-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.order-btn span{display:inline-block;line-height:1.25}
 .order-btn:active{transform:scale(.96)}
 .order-btn[disabled]{background:#e6d8de;color:#a18d96;box-shadow:none;cursor:not-allowed}
-.share-btn{flex:0 0 40px;width:40px;height:40px;padding:0;background:#fff5f8;color:var(--pri-d);border:1.5px solid #ffd4e3;border-radius:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;font-weight:900;transition:background .15s,transform .12s}
-.share-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.share-btn{
+  flex:0 0 36px;width:36px;min-height:38px;padding:0;
+  background:#fff5f8;color:var(--pri-d);
+  border:1.5px solid #ffd4e3;border-radius:13px;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:12px;font-weight:900;
+  transition:background .15s,transform .12s;
+}
+.share-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .share-btn:active{transform:scale(.93);background:#ffe8f0}
 
 /* View More (+) Card */
@@ -383,7 +416,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
       <div class="noti-wrap" id="notiWrap">
         <button type="button" class="icon-circ" id="notiBellBtn" onclick="toggleNotiDrop(event)" aria-label="Notifications">
           <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          <span class="h-badge" id="headHistoryCount">0</span>
+          <span class="h-badge" id="headHistoryCount" style="display:none">0</span>
         </button>
         <div class="noti-drop" id="notiDrop">
           <div class="noti-head">
@@ -547,7 +580,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
   </button>
   <button type="button" class="b-item" id="bnHist" onclick="switchTab('history')">
     <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg>
-    <span class="b-badge" id="orderedBarCount">0</span>
+    <span class="b-badge" id="orderedBarCount" style="display:none">0</span>
     <span class="lbl" data-i18n="navHistory">မှတ်တမ်း</span>
     <span id="orderedBarInfo" style="display:none"></span>
   </button>
@@ -1192,12 +1225,15 @@ function renderOrderedBar(){
   const unread=h.filter(o=>o&&o.hasUnreadUpdate).length;
   const headB=gid('headHistoryCount'), barB=gid('orderedBarCount');
   if(gid('orderedBarInfo')) gid('orderedBarInfo').textContent='Order History ('+h.length+')';
+
   if(headB){
-    headB.textContent=unread>0?unread:h.length;
+    headB.textContent=unread;
+    headB.style.display=unread>0?'inline-flex':'none';
     headB.classList.toggle('unread',unread>0);
   }
   if(barB){
-    barB.textContent=unread>0?unread:h.length;
+    barB.textContent=unread;
+    barB.style.display=unread>0?'inline-flex':'none';
     barB.classList.toggle('unread',unread>0);
   }
 }
