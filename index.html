@@ -38,68 +38,23 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 /* Top Menu Dropdown */
 .menu-wrap{position:relative;flex-shrink:0}
 .menu-drop{
-  position:absolute;
-  top:50px;left:0;
-  min-width:186px;
-  background:rgba(255,255,255,.98);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border:1.5px solid #ffdbe8;
-  border-radius:18px;
-  padding:8px;
+  position:absolute;top:50px;left:0;min-width:186px;
+  background:rgba(255,255,255,.98);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1.5px solid #ffdbe8;border-radius:18px;padding:8px;
   box-shadow:0 12px 30px rgba(244,124,165,.22),0 4px 10px rgba(0,0,0,.06);
-  z-index:10050;
-  opacity:0;
-  transform:translateY(-8px) scale(.94);
-  transform-origin:top left;
-  pointer-events:none;
-  transition:opacity .2s ease,transform .24s cubic-bezier(.34,1.56,.64,1);
+  z-index:10050;opacity:0;transform:translateY(-8px) scale(.94);transform-origin:top left;
+  pointer-events:none;transition:opacity .2s ease,transform .24s cubic-bezier(.34,1.56,.64,1);
 }
-.menu-drop.open{
-  opacity:1;
-  transform:translateY(0) scale(1);
-  pointer-events:auto;
-}
-.menu-item{
-  width:100%;
-  display:block;
-  text-align:left;
-  padding:11px 14px;
-  border:none;border-radius:13px;
-  background:transparent;color:var(--txt);
-  font-size:14px;font-weight:800;
-  text-decoration:none;cursor:pointer;
-  transition:background .15s,color .15s;
-}
+.menu-drop.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.menu-item{width:100%;display:block;text-align:left;padding:11px 14px;border:none;border-radius:13px;background:transparent;color:var(--txt);font-size:14px;font-weight:800;text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
 .menu-item:hover,.menu-item:active{background:var(--pri-l);color:var(--pri-d)}
 .menu-item.active-item{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff}
 .menu-sep{height:1px;background:#f5e4ea;margin:4px 8px}
 
 /* Floating Sticky Menu Button (Top-Left) */
-.float-menu-wrap{
-  position:fixed;
-  top:calc(12px + env(safe-area-inset-top));
-  left:14px;
-  z-index:9991;
-  opacity:0;
-  transform:scale(.45) translateY(-16px) rotate(18deg);
-  pointer-events:none;
-  transition:opacity .28s ease,transform .42s cubic-bezier(.34,1.56,.64,1);
-}
-.float-menu-wrap.show{
-  opacity:1;
-  transform:scale(1) translateY(0) rotate(0deg);
-  pointer-events:auto;
-}
-.float-menu-btn{
-  width:46px;height:46px;
-  border-radius:50%;
-  border:1.5px solid #fff;
-  background:linear-gradient(135deg,#f990b4,#e85d8e);
-  color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 10px 24px rgba(232,93,142,.38),0 2px 6px rgba(0,0,0,.08);
-  cursor:pointer;
-}
+.float-menu-wrap{position:fixed;top:calc(12px + env(safe-area-inset-top));left:14px;z-index:9991;opacity:0;transform:scale(.45) translateY(-16px) rotate(18deg);pointer-events:none;transition:opacity .28s ease,transform .42s cubic-bezier(.34,1.56,.64,1)}
+.float-menu-wrap.show{opacity:1;transform:scale(1) translateY(0) rotate(0deg);pointer-events:auto}
+.float-menu-btn{width:46px;height:46px;border-radius:50%;border:1.5px solid #fff;background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(232,93,142,.38),0 2px 6px rgba(0,0,0,.08);cursor:pointer}
 .float-menu-btn:active{transform:scale(.9)}
 .float-menu-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .float-menu-wrap .menu-drop{top:54px;left:0}
@@ -115,67 +70,16 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .filter-btn:active{transform:scale(.94)}
 
 /* Floating Sticky Search Icon & Overlay */
-.float-search-btn{
-  position:fixed;
-  top:calc(12px + env(safe-area-inset-top));
-  right:14px;
-  width:46px;height:46px;
-  border-radius:50%;
-  border:1.5px solid #fff;
-  background:linear-gradient(135deg,#f990b4,#e85d8e);
-  color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 10px 24px rgba(232,93,142,.38),0 2px 6px rgba(0,0,0,.08);
-  cursor:pointer;
-  z-index:9990;
-  opacity:0;
-  transform:scale(.45) translateY(-16px) rotate(-18deg);
-  pointer-events:none;
-  transition:opacity .28s ease,transform .42s cubic-bezier(.34,1.56,.64,1);
-}
-.float-search-btn.show{
-  opacity:1;
-  transform:scale(1) translateY(0) rotate(0deg);
-  pointer-events:auto;
-}
+.float-search-btn{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;border:1.5px solid #fff;background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(232,93,142,.38),0 2px 6px rgba(0,0,0,.08);cursor:pointer;z-index:9990;opacity:0;transform:scale(.45) translateY(-16px) rotate(-18deg);pointer-events:none;transition:opacity .28s ease,transform .42s cubic-bezier(.34,1.56,.64,1)}
+.float-search-btn.show{opacity:1;transform:scale(1) translateY(0) rotate(0deg);pointer-events:auto}
 .float-search-btn:active{transform:scale(.9)}
 .float-search-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-
-.float-search-overlay{
-  position:fixed;
-  top:0;left:0;right:0;
-  padding:calc(12px + env(safe-area-inset-top)) 14px 12px;
-  z-index:9995;
-  opacity:0;
-  transform:translateY(-110%);
-  pointer-events:none;
-  transition:opacity .25s ease,transform .36s cubic-bezier(.22,1,.36,1);
-}
-.float-search-overlay.open{
-  opacity:1;
-  transform:translateY(0);
-  pointer-events:auto;
-}
-.fso-inner{
-  max-width:560px;margin:0 auto;
-  display:flex;align-items:center;gap:8px;
-  background:rgba(255,255,255,.97);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  border:1.5px solid #ffd8e6;
-  border-radius:28px;
-  padding:6px 8px 6px 14px;
-  box-shadow:0 12px 32px rgba(244,124,165,.22),0 2px 8px rgba(0,0,0,.06);
-}
-.fso-input{
-  flex:1;border:none;outline:none;background:transparent;
-  font-size:15px;color:var(--txt);padding:8px 0;min-width:0;
-}
+.float-search-overlay{position:fixed;top:0;left:0;right:0;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;z-index:9995;opacity:0;transform:translateY(-110%);pointer-events:none;transition:opacity .25s ease,transform .36s cubic-bezier(.22,1,.36,1)}
+.float-search-overlay.open{opacity:1;transform:translateY(0);pointer-events:auto}
+.fso-inner{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1.5px solid #ffd8e6;border-radius:28px;padding:6px 8px 6px 14px;box-shadow:0 12px 32px rgba(244,124,165,.22),0 2px 8px rgba(0,0,0,.06)}
+.fso-input{flex:1;border:none;outline:none;background:transparent;font-size:15px;color:var(--txt);padding:8px 0;min-width:0}
 .fso-input::placeholder{color:#bfa3af}
-.fso-close{
-  width:34px;height:34px;border-radius:50%;border:none;
-  background:var(--pri-l);color:var(--pri-d);font-weight:900;font-size:15px;
-  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
-}
+.fso-close{width:34px;height:34px;border-radius:50%;border:none;background:var(--pri-l);color:var(--pri-d);font-weight:900;font-size:15px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
 .fso-close:active{transform:scale(.9)}
 
 /* Responsive Hero Promotion Poster Carousel */
@@ -291,56 +195,15 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .share-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .share-btn:active{transform:scale(.93);background:#ffe8f0}
 
-/* View More (+) Card for New Arrivals */
-.view-more-card{
-  background:linear-gradient(145deg,#fff5f9,#ffeaf2);
-  border:2px dashed var(--pri);
-  border-radius:20px;
-  min-height:220px;
-  height:100%;
-  width:100%;
-  padding:20px 14px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
-  text-align:center;
-  cursor:pointer;
-  color:var(--pri-d);
-  box-shadow:0 4px 14px rgba(244,124,165,.12);
-  transition:transform .15s,background .2s,border-color .2s;
-}
-.view-more-card:hover,.view-more-card:active{
-  background:linear-gradient(145deg,#ffeaf2,#ffdce9);
-  border-color:var(--pri-d);
-  transform:scale(.98);
-}
-.vm-plus{
-  width:54px;height:54px;
-  border-radius:50%;
-  background:linear-gradient(135deg,#f990b4,#e85d8e);
-  color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  font-size:32px;font-weight:700;line-height:1;
-  box-shadow:0 6px 16px rgba(232,93,142,.32);
-}
+/* View More (+) Card */
+.view-more-card{background:linear-gradient(145deg,#fff5f9,#ffeaf2);border:2px dashed var(--pri);border-radius:20px;min-height:220px;height:100%;width:100%;padding:20px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;cursor:pointer;color:var(--pri-d);box-shadow:0 4px 14px rgba(244,124,165,.12);transition:transform .15s,background .2s,border-color .2s}
+.view-more-card:hover,.view-more-card:active{background:linear-gradient(145deg,#ffeaf2,#ffdce9);border-color:var(--pri-d);transform:scale(.98)}
+.vm-plus{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;line-height:1;box-shadow:0 6px 16px rgba(232,93,142,.32)}
 .vm-title{font-size:13.5px;font-weight:900;color:var(--pri-d);line-height:1.45;margin:0}
 .vm-sub{font-size:11px;font-weight:700;color:#8f727e;margin:0}
 
-/* Soft Pastel Unicorn Purple Gradient for Added to Cart State */
-@keyframes unicornShift{
-  0%{background-position:0% 50%}
-  50%{background-position:100% 50%}
-  100%{background-position:0% 50%}
-}
-.order-btn.added-unicorn{
-  background:linear-gradient(125deg,#d8b4fe,#e9d5ff,#fbcfe8,#c4b5fd,#d8b4fe)!important;
-  background-size:260% 260%!important;
-  animation:unicornShift 2.4s ease infinite;
-  box-shadow:0 6px 16px rgba(192,132,252,.38)!important;
-  color:#5b21b6!important;
-}
+@keyframes unicornShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.order-btn.added-unicorn{background:linear-gradient(125deg,#d8b4fe,#e9d5ff,#fbcfe8,#c4b5fd,#d8b4fe)!important;background-size:260% 260%!important;animation:unicornShift 2.4s ease infinite;box-shadow:0 6px 16px rgba(192,132,252,.38)!important;color:#5b21b6!important}
 
 /* Panels */
 .page-panel{display:none;background:#ffffff;width:100%;max-width:560px;margin:4px auto 16px;border:1.5px solid #f0e4e9;border-radius:24px;padding:18px;box-shadow:var(--sh);overflow:hidden}
@@ -358,11 +221,56 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 .app-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 .app-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:var(--pri-l);color:var(--pri-d);border:1.5px solid #ffd6e5;border-radius:16px;padding:10px 4px;cursor:pointer;font-size:10px;font-weight:800}
 .app-btn svg{width:22px;height:22px;fill:currentColor}
-.oh-card{background:#ffffff;border:1.5px solid #f0e4e9;border-radius:16px;padding:12px;margin-bottom:12px;font-size:12px;line-height:1.5}
-.oh-head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;border-bottom:1px dashed #f0cdd9;padding-bottom:6px;margin-bottom:8px}
-.oh-id{font-weight:800;color:var(--pri-d);font-size:13px;user-select:all}
-.oh-src{background:var(--pri-d);color:#fff;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:700}
-.oh-copy{background:var(--pri-d);color:#fff;border:none;padding:6px 12px;border-radius:12px;font-size:11px;font-weight:800;cursor:pointer;margin-top:6px}
+
+/* V5.9 Order History & Timeline UI */
+#orderedList{list-style:none;padding:0;margin:0;width:100%}
+#orderedList li{border:1.5px solid #f0e4e9;border-radius:16px;padding:12px;margin-bottom:12px;background:#fff9fb;width:100%}
+.order-summary{font-size:13px;font-weight:bold;color:#333}
+.order-id{font-size:12px;font-weight:normal;color:#555;display:block;margin-bottom:4px}
+.total-amount{font-weight:bold;color:#e05688}
+.hist-search-wrap{display:flex;gap:8px;margin-bottom:12px;width:100%}
+.hist-search-input{flex:1;padding:10px 14px;border:1.5px solid #ffd8e6;border-radius:25px;font-size:14px;outline:none;background:#fff;min-width:0;color:var(--txt)}
+.hist-search-input:focus{border-color:var(--pri-d)}
+.hist-search-btn{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border:none;border-radius:25px;padding:10px 16px;font-size:13px;font-weight:bold;cursor:pointer;white-space:nowrap;flex-shrink:0;box-shadow:0 4px 10px rgba(232,93,142,.24)}
+.d-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f2e4e9;font-size:12px;gap:8px}
+.src-icon{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:bold;color:#555;background:#fff;padding:2px 8px;border-radius:8px;border:1px solid #e6d8de;margin-bottom:4px}
+.timeline-wrap{margin:16px 0 8px;padding:0 4px}
+.timeline{display:flex;justify-content:space-between;align-items:flex-start;position:relative}
+.timeline::before{content:'';position:absolute;top:14px;left:20px;right:20px;height:2px;background:#ead8df;z-index:1}
+.timeline-progress{position:absolute;top:14px;left:20px;height:2px;background:var(--pri-d);z-index:2;transition:width .3s ease;border-radius:2px}
+.t-step{display:flex;flex-direction:column;align-items:center;width:45px;z-index:3}
+.t-icon{width:28px;height:28px;border-radius:50%;background:#e6d8de;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;transition:.3s}
+.t-icon.active{background:var(--pri-d)}
+.t-label{font-size:9px;color:#8f727e;text-align:center;margin-top:6px;white-space:nowrap;font-weight:bold}
+.t-label.active{color:var(--pri-d)}
+.status-text{text-align:center;font-size:13px;color:var(--txt);font-weight:bold;margin:12px 0 4px}
+.time-text{text-align:center;font-size:10.5px;color:#8f727e;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:4px}
+.view-details-btn{width:100%;background:none;border:none;color:var(--pri-d);font-size:12.5px;font-weight:800;padding:8px 0 2px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.d-timeline-wrap{margin:14px 0;padding-left:4px}
+.d-timeline{display:flex;flex-direction:column-reverse;gap:0;position:relative}
+.d-timeline::before{content:'';position:absolute;top:10px;bottom:10px;left:11px;width:2px;background:#f7c6d7;z-index:1}
+.d-step{display:flex;gap:12px;margin-bottom:18px;position:relative;z-index:2}
+.d-step:first-child{margin-bottom:0}
+.d-icon{width:24px;height:24px;border-radius:50%;background:#e6d8de;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.d-icon.active{background:var(--pri-d)}
+.d-content{flex:1;padding-top:2px}
+.d-label{font-size:12.5px;font-weight:bold;color:#666}
+.d-label.active{color:var(--pri-d)}
+.d-time{font-size:10.5px;color:#8f727e;margin-top:3px;display:flex;align-items:center;gap:4px}
+.copy-list-btn{background:var(--pri-l);border:1px solid #ffd4e3;color:var(--pri-d);font-size:10px;font-weight:bold;padding:3px 8px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:2px}
+
+/* In-Page Product Detail Modal (Mobile-Safe) */
+.pd-backdrop{position:fixed;inset:0;background:rgba(61,43,51,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:10100;display:none;align-items:center;justify-content:center;padding:14px}
+.pd-backdrop.open{display:flex}
+.pd-modal{background:#fff;width:100%;max-width:460px;max-height:88dvh;overflow-y:auto;border-radius:24px;border:1.5px solid #ffd8e6;padding:16px;box-shadow:0 18px 42px rgba(0,0,0,.22);position:relative}
+.pd-close{position:sticky;top:0;float:right;width:34px;height:34px;border-radius:50%;border:none;background:var(--pri-l);color:var(--pri-d);font-weight:900;font-size:16px;cursor:pointer;z-index:5;display:inline-flex;align-items:center;justify-content:center}
+.pd-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;background:#fff;margin-top:6px;scrollbar-width:none}
+.pd-slider::-webkit-scrollbar{display:none}
+.pd-slider img{flex:0 0 100%;width:100%;max-height:320px;object-fit:contain;scroll-snap-align:start;background:#fff;border-radius:16px}
+.pd-title{color:var(--pri-d);font-size:18px;font-weight:900;margin:12px 0 6px;line-height:1.3}
+.pd-desc{font-size:13px;color:#6b4f5a;margin:0 0 10px;line-height:1.5}
+.pd-price{font-size:20px;font-weight:900;color:var(--pri-d);margin:0 0 6px}
+.pd-meta{font-size:12px;color:#7a606b;margin:0 0 10px}
 
 /* Bottom Floating Sticky Bar */
 .bnav-wrap{position:fixed;bottom:0;left:0;right:0;padding:0 12px calc(10px + env(safe-area-inset-bottom));z-index:9999;pointer-events:none}
@@ -404,6 +312,11 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
     <input id="floatSearchInput" class="fso-input" placeholder="ရှာရန် ~ အမျိုးအစား / နာမည် / barcode" autocomplete="off"/>
     <button type="button" class="fso-close" onclick="closeFloatSearch()" aria-label="Close">✕</button>
   </div>
+</div>
+
+<!-- In-Page Product Detail Modal -->
+<div id="pdBackdrop" class="pd-backdrop" onclick="if(event.target===this)closeProductDetail()">
+  <div class="pd-modal" id="pdModalContent"></div>
 </div>
 
 <div id="appScroll">
@@ -554,27 +467,17 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
   <div id="wo_status" style="margin-top:10px;"></div>
 </div>
 
-<!-- ORDER HISTORY PANEL -->
+<!-- V5.9 ORDER HISTORY PANEL -->
 <div id="historyModal" class="page-panel">
   <div class="panel-head">
-    <h3>Order History & Tracking</h3>
+    <h3 id="orderedTitle">📋 Ordered History</h3>
     <button type="button" class="close-btn" onclick="switchTab('home')">ပြန်ကြည့်မည်</button>
   </div>
-
-  <!-- Search Box (Order ID) -->
-  <div style="display:flex;gap:8px;margin-bottom:12px;">
-    <input id="oh_searchInput" type="text" class="wo-input" style="margin-top:0;flex:1;"
-      placeholder="Order ID (ဥပမာ - QOD-...)"
-      onkeydown="if(event.key==='Enter')searchOrderTracking()"/>
-    <button type="button" class="c-btn" style="width:auto;margin-top:0;padding:0 16px;white-space:nowrap;"
-      onclick="searchOrderTracking()">ရှာမည်</button>
+  <div id="histSearchBox" class="hist-search-wrap">
+    <input id="histSearchInput" type="text" class="hist-search-input" placeholder="🔍 Order ID (သို့) ဖုန်းနံပါတ်..." autocomplete="off" onkeypress="if(event.key==='Enter')searchOrderHistory()"/>
+    <button type="button" class="hist-search-btn" onclick="searchOrderHistory()">🔍 ရှာမည်</button>
   </div>
-
-  <div id="oh_searchStatus" style="margin-bottom:10px;"></div>
-  <div id="oh_trackResult" style="margin-bottom:14px;"></div>
-
-  <div style="font-size:12px;font-weight:800;color:var(--mut);margin:10px 0 8px;">မိမိဖုန်းတွင် မှတ်သားထားသော Order များ</div>
-  <div id="historyList"></div>
+  <ul id="orderedList"></ul>
 </div>
 
 </div></div></div>
@@ -625,7 +528,8 @@ let POSTERS=DEFAULT_POSTERS.slice();
 
 const gid=id=>document.getElementById(id);
 function safeGetArr(k){try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
-let items=[],cats=[],cart=safeGetArr('cart'),cCat=null,cSort=null,tF=null,isNew=false,isDisc=false,discFilter=0,hideOut=true,slip64='',vipList=[],currVip={valid:false,percent:0},heroIdx=0,heroTimer=null,searchBarHidden=false,sharedApplied=false;
+let items=[],cats=[],cart=safeGetArr('cart'),dHist=null,cCat=null,cSort=null,tF=null,isNew=false,isDisc=false,discFilter=0,hideOut=true,slip64='',vipList=[],currVip={valid:false,percent:0},heroIdx=0,heroTimer=null,searchBarHidden=false,sharedApplied=false;
+const _histCheckedIds=new Set();
 
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function driveUrl(u){u=String(u||'').trim();if(!u)return'';if(u.includes('drive.google.com/')){const m=u.match(/[-\w]{25,}/);if(m)return'https://lh3.googleusercontent.com/d/'+m[0]}return u}
@@ -761,7 +665,7 @@ function handleSearchInput(val){
   obs.observe(wrap);
 })();
 
-/* Discount Helpers — 50 Ks အနီးဆုံး ညှိပေးသည် */
+/* Discount Helpers */
 function getDiscPct(p){
   if(!p)return 0;
   const raw=String(p.discount||'').replace(/[^0-9.]/g,'');
@@ -915,7 +819,8 @@ function switchTab(tab){
     gid('websiteOrderModal').style.display='block';
   }else if(tab==='history'){
     setBottomActive('bnHist');
-    renderOrderHistory();
+    _histCheckedIds.clear();
+    renderOrderedHistory();
     gid('historyModal').style.display='block';
   }
   goTop();
@@ -970,90 +875,316 @@ function updateWoSummary(){
 
 function notify(m){try{alert(m)}catch(e){}}
 
-async function searchOrderTracking(){
-  const inp=gid('oh_searchInput');
-  const st=gid('oh_searchStatus');
-  const resBox=gid('oh_trackResult');
-  const q=(inp?inp.value:'').trim();
-  if(!q){
-    st.innerHTML='<div style="font-size:12px;color:#e04f5f;font-weight:bold;">Order ID ရိုက်ထည့်ပါ။</div>';
-    return;
-  }
-  st.innerHTML='<div style="font-size:12px;color:#e05688;font-weight:bold;">ရှာဖွေနေပါသည်…</div>';
-  resBox.innerHTML='';
+/* ================= V5.9 ORDER HISTORY & TIMELINE ================= */
+const TIMELINE_STEPS = [
+  { icon: '🛒', short: 'မှာယူ', full: 'အော်ဒါစစ်ဆေး' },
+  { icon: '🔍', short: 'စစ်ဆေး', full: 'ငွေလွှဲဝင်ပါသည်' },
+  { icon: '📦', short: 'ပစ္စည်းထည့်', full: 'ပစ္စည်းများရွေးချယ်ပေးနေပါသည်' },
+  { icon: '🎁', short: 'ပါဆယ်ထုပ်', full: 'အော်ဒါထုတ်ပိုးနေပါသည်' },
+  { icon: '🚚', short: 'Delivery အပ်', full: 'ပို့ဆောင်ရန် စောင့်ဆိုင်း' },
+  { icon: '✅', short: 'Final', full: 'Delivery အပ်နှံပြီးပါပြီ' }
+];
 
+function getStatusStep(st){
+  const s = String(st||'').toLowerCase();
+  if(s.includes('cancel')||s.includes('ပယ်')||s.includes('မဝင်')||s.includes('ပယ်ဖျက်')) return -1;
+  if(s.includes('delivery')&&(s.includes('အပ်')||s.includes('ပြီး'))) return 6;
+  if(s.includes('ပို့')||s.includes('ship')||s.includes('စောင့်')) return 5;
+  if(s.includes('ရေချယ်')||s.includes('pack')||s.includes('ထုပ်')||s.includes('ထုတ်')) return 4;
+  if(s.includes('ရွေးချယ်')||s.includes('prepare')||s.includes('ထည့်')) return 3;
+  if(s.includes('ငွေလွှဲ')||s.includes('ဝင်')) return 2;
+  return 1;
+}
+
+function formatDate(dStr){
+  if(!dStr) return '';
+  const raw = String(dStr).trim();
+  // Already formatted with AM/PM from Apps Script
+  if(/\d{1,2}:\d{2}(:\d{2})?\s*(AM|PM)$/i.test(raw)) return raw;
   try{
-    const url=EP+'?action=getOrderById&orderId='+encodeURIComponent(q);
-    const r=await fetch(url);
-    const data=await r.json();
-    if(!data||!data.ok){
-      st.innerHTML='<div style="font-size:12px;color:#888;">Order ID ရှာမတွေ့ပါ။ နံပါတ်ပြန်စစ်ပေးပါ။</div>';
+    const d=new Date(raw.replace(' ','T'));
+    if(isNaN(d.getTime())) return raw;
+    const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const h=d.getHours(),m=d.getMinutes(),ampm=h>=12?'PM':'AM',h12=h%12||12,mStr=m<10?'0'+m:m;
+    return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}, ${h12}:${mStr} ${ampm}`;
+  }catch(e){return raw}
+}
+
+function getOrderTotal(o){
+  let t=0;
+  if(o.amount&&parseFloat(String(o.amount).replace(/,/g,''))>0) t=parseFloat(String(o.amount).replace(/,/g,''));
+  else if(o.totalPrice&&parseFloat(o.totalPrice)>0) t=parseFloat(o.totalPrice);
+  else if(Array.isArray(o.items)&&o.items.length>0) t=o.items.reduce((sum,it)=>sum+(parseFloat(it.total)||0),0);
+  return t.toLocaleString();
+}
+
+function syncOrderToLocal(oid, serverData){
+  if(!oid||!serverData) return;
+  try{
+    const curH=safeGetArr('orderedHistory');
+    const found=curH.find(x=>String(x.orderId||'').trim().toLowerCase()===String(oid).trim().toLowerCase());
+    if(found){
+      if(serverData.status) found.status=serverData.status;
+      if(serverData.statusDate) found.statusDate=serverData.statusDate;
+      if(Array.isArray(serverData.history)&&serverData.history.length) found.history=serverData.history;
+      if(serverData.productLink) found.productLink=serverData.productLink;
+      if(serverData.packingLink) found.packingLink=serverData.packingLink;
+      if(serverData.slipLink) found.slipLink=serverData.slipLink;
+      localStorage.setItem('orderedHistory',JSON.stringify(curH));
+    }
+  }catch(e){}
+}
+
+async function searchOrderHistory(){
+  const q=(gid('histSearchInput').value||'').trim(),mL=gid('orderedList');
+  if(!q){dHist=null;renderOrderedHistory();return}
+  gid('orderedTitle').textContent='📋 Ordered History';
+  if(gid('histSearchBox'))gid('histSearchBox').style.display='flex';
+  mL.innerHTML='<li style="text-align:center;border:none;padding:20px;background:#fff;">⏳ စနစ်ထဲမှ ရှာဖွေနေပါသည်...</li>';
+  const mapO=d=>({
+    orderId:d.orderId,timestamp:d.dateTime||new Date().toISOString(),
+    totalPrice:parseFloat(String(d.amount||0).replace(/,/g,''))||0,amount:d.amount,
+    status:d.status||'အော်ဒါစစ်ဆေးနေပါသည်',statusDate:d.statusDate||d.dateTime||'',
+    history:Array.isArray(d.history)?d.history:[],
+    customerInfo:{name:d.name,phone:d.phone,address:d.address,note:d.note},
+    orderList:d.orderList,productLink:d.productLink,packingLink:d.packingLink,slipLink:d.slipLink,source:d.source||''
+  });
+  try{
+    if(q.toUpperCase().startsWith('QOD-')){
+      const r=await fetch(EP+'?action=getOrderById&orderId='+encodeURIComponent(q)),d=await r.json();
+      if(d&&d.ok&&d.orderId){
+        syncOrderToLocal(d.orderId,d);
+        dHist=[mapO(d)];
+        renderOrderedHistory(dHist,true);
+        return;
+      }
+    }
+    const r=await fetch(EP+'?action=getOrdersByPhone&phone='+encodeURIComponent(q)),d=await r.json();
+    if(d&&d.ok&&Array.isArray(d.orders)&&d.orders.length){
+      d.orders.forEach(o=>syncOrderToLocal(o.orderId,o));
+      dHist=d.orders.map(mapO);
+      renderOrderedHistory(dHist,true);
       return;
     }
-    st.innerHTML='<div style="font-size:12px;color:#2e7d32;font-weight:bold;">Order အချက်အလက် တွေ့ရှိပါသည်။</div>';
-    resBox.innerHTML=buildTrackCardHtml(data);
-  }catch(e){
-    const ql=q.toLowerCase();
-    const local=safeGetArr('orderedHistory').filter(o=>String(o.orderId||'').toLowerCase().includes(ql));
-    if(local.length){
-      st.innerHTML='<div style="font-size:11px;color:#e05688;">Server ချိတ်ဆက်မှု နှေးနေ၍ Local History မှ ပြသထားပါသည်။</div>';
-      resBox.innerHTML=local.map(o=>buildTrackCardHtml(o)).join('');
-    }else{
-      st.innerHTML='<div style="font-size:12px;color:#e04f5f;">ချိတ်ဆက်မှု အဆင်မပြေပါ။ ခဏနေမှ ပြန်စမ်းကြည့်ပါ။</div>';
-    }
-  }
+  }catch(e){}
+  // Fallback: Local orderedHistory ထဲမှ ရှာပေးမည်
+  const nq=nPh(q),ql=q.toLowerCase(),hist=safeGetArr('orderedHistory');
+  const localFound=hist.filter(o=>{
+    const op=nPh(o.customerInfo&&o.customerInfo.phone);
+    return String(o.orderId||'').toLowerCase().includes(ql)||(nq.length>=6&&op&&(op===nq||op.includes(nq)||nq.includes(op)));
+  });
+  dHist=localFound;
+  renderOrderedHistory(localFound,true);
 }
 
-function buildTrackCardHtml(o){
-  const dt=o.dateTime||(o.timestamp?new Date(o.timestamp).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}):'');
-  const statusTxt=o.status||'အော်ဒါစစ်ဆေးနေပါသည်';
-  const statusColor=/ပြီး|paid|confirm|deliver|ship/i.test(statusTxt)?'#2e7d32':'#e05688';
-
-  const its=Array.isArray(o.items)
-    ?o.items.map(i=>{
-        const dTxt=i.discPct>0?` <span class="org-price">${Number(i.orgTotal||0).toLocaleString()}</span> <span class="disc-pill">-${i.discPct}%</span>`:'';
-        return`• ${esc(i.name)} (${esc(i.barcode)}) x${i.qty}${dTxt} = <b>${Number(i.total||0).toLocaleString()} MMK</b>`;
-      }).join('<br>')
-    :esc(o.orderList||'-').replace(/\n/g,'<br>');
-
-  const ci=o.customerInfo
-    ?`<div style="margin-top:6px;color:#555;font-size:11px;">${esc(o.customerInfo.name)} | ${esc(o.customerInfo.phone)}<br>${esc(o.customerInfo.address)}${o.customerInfo.note?`<br>${esc(o.customerInfo.note)}`:''}</div>`
-    :(o.name||o.phone?`<div style="margin-top:6px;color:#555;font-size:11px;">${esc(o.name||'')} | ${esc(o.phone||'')}<br>${esc(o.address||'')}${o.note?`<br>${esc(o.note)}`:''}</div>`:'');
-
-  const mkImg=(label,url,border)=>{
-    if(!url)return'';
-    const du=driveUrl(url);
-    return`<div style="margin-top:8px;"><div style="font-size:10.5px;color:#666;font-weight:bold;margin-bottom:4px;">${label}</div><a href="${du}" target="_blank"><img src="${du}" style="max-width:130px;border-radius:10px;border:1.5px solid ${border};"/></a></div>`;
-  };
-
-  const photosHtml=[
-    mkImg('ငွေလွှဲပြေစာ (Slip)',o.slipBase64||o.slipLink,'#f0e4e9'),
-    mkImg('ပစ္စည်းပုံ (Product)',o.productLink,'#c8e6c9'),
-    mkImg('ထုပ်ပိုးပြီးပုံ (Packing)',o.packingLink,'#bbdefb')
-  ].join('');
-
-  const totalVal=o.totalPrice!==undefined?Number(o.totalPrice).toLocaleString():(o.amount||'0');
-  return`<div class="oh-card">
-    <div class="oh-head">
-      <span class="oh-id">${esc(o.orderId||'Order')}</span>
-      <span style="background:${statusColor};color:#fff;font-size:10px;padding:3px 9px;border-radius:10px;font-weight:800;">${esc(statusTxt)}</span>
-    </div>
-    ${dt?`<div style="font-size:11px;color:#777;margin-bottom:6px;">${esc(dt)}</div>`:''}
-    <div>${its}</div>
-    ${ci}
-    <div style="margin-top:8px;font-weight:800;color:#e05688;font-size:13px;">Total: ${esc(totalVal)} MMK</div>
-    ${photosHtml?`<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">${photosHtml}</div>`:''}
-    <button type="button" class="oh-copy" onclick="copyText('${esc(o.orderId||'')}',this)">Order ID Copy</button>
-  </div>`;
-}
-
-function renderOrderHistory(){
-  const el=gid('historyList'),h=safeGetArr('orderedHistory');
-  if(!h.length){
-    el.innerHTML='<p style="text-align:center;color:#777;padding:16px 0;">မှာယူထားသော Order မှတ်တမ်း မရှိသေးပါ။</p>';
+function renderOrderedHistory(customList,isSearch){
+  const mL=gid('orderedList'),hist=safeGetArr('orderedHistory'),list=customList||hist;
+  dHist=list;
+  gid('orderedTitle').textContent='📋 Ordered History';
+  if(gid('histSearchBox'))gid('histSearchBox').style.display='flex';
+  if(!list.length){
+    mL.innerHTML=`<li style="text-align:center;border:none;padding:15px;background:#fff;">${isSearch?'ရှာဖွေထားသော Order မတွေ့ပါ။<br><button type="button" onclick="gid(\'histSearchInput\').value=\'\';renderOrderedHistory()" style="margin-top:8px;background:#fce4ec;color:#e05688;border:1px solid #f47ca5;padding:6px 14px;border-radius:15px;cursor:pointer;font-size:11px;font-weight:bold;">🔄 မူလစာရင်းပြန်ကြည့်မည်</button>':'မှာယူထားသော မှတ်တမ်း မရှိသေးပါ။ (Order ID သို့မဟုတ် ဖုန်းနံပါတ်ဖြင့် ရှာဖွေနိုင်ပါသည်)'}</li>`;
     return;
   }
-  el.innerHTML=h.map(o=>buildTrackCardHtml(o)).join('');
+  mL.innerHTML=isSearch?`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:11px;color:#555;"><span>🔍 ရှာဖွေတွေ့ရှိမှု (${list.length}) ခု</span><button type="button" onclick="gid('histSearchInput').value='';renderOrderedHistory()" style="background:#ffe8f0;color:#e05688;border:1px solid #f47ca5;padding:4px 10px;border-radius:12px;cursor:pointer;font-size:11px;font-weight:bold;">✕ ပိတ်မည်</button></div>`:'';
+
+  list.forEach((o,i)=>{
+    const l=document.createElement('li');
+    const oid=o.orderId||new Date(o.timestamp).toLocaleString('en-GB');
+    const curSt=o.status||'အော်ဒါစစ်ဆေးနေပါသည်';
+    const dispTotal=getOrderTotal(o);
+    const isSocial=o.source&&o.source!=='Website';
+
+    if(isSocial){
+      let icon='💬';
+      if(o.source==='Telegram') icon='✈️';
+      else if(o.source==='SMS') icon='💬';
+      else if(o.source==='Messenger') icon='📱';
+      else if(o.source==='Viber') icon='📞';
+      l.innerHTML=`
+        <div class="order-summary">
+          <span class="src-icon">${icon} ${esc(o.source)}</span>
+          <span class="total-amount" style="display:block;margin-top:4px;">Total: ${dispTotal} MMK</span>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;">
+          <button type="button" onclick="showOrderDetail(${i})" style="flex:1;background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border:none;padding:9px;border-radius:15px;cursor:pointer;font-size:12px;font-weight:bold;">🛒 ပစ္စည်းအပြည့်အစုံ ကြည့်မည်</button>
+        </div>`;
+    }else{
+      const step=getStatusStep(curSt);
+      const isCancel=step===-1;
+      const progressWidth=isCancel?'0%':((step-1)/5*80)+'%';
+      const displayDate=formatDate(o.statusDate||o.timestamp);
+      let timelineHTML='';
+      if(isCancel){
+        timelineHTML='<div style="text-align:center;color:#c62828;font-weight:bold;padding:10px;background:#ffebee;border-radius:8px;margin:12px 0;">❌ အော်ဒါ ပယ်ဖျက်ခံရပါသည်</div>';
+      }else{
+        const stepsHtml=TIMELINE_STEPS.map((stObj,idx)=>{
+          const isActive=step>=(idx+1);
+          return`<div class="t-step"><div class="t-icon ${isActive?'active':''}">${stObj.icon}</div><div class="t-label ${isActive?'active':''}">${stObj.short}</div></div>`;
+        }).join('');
+        timelineHTML=`<div class="timeline-wrap"><div class="timeline"><div class="timeline-progress" style="width:${progressWidth};"></div>${stepsHtml}</div><div class="status-text">${esc(curSt)}</div><div class="time-text">🕒 ${esc(displayDate)}</div></div>`;
+      }
+      l.innerHTML=`
+        <div class="order-summary">
+          <span class="order-id">Order ID: <b style="color:#e05688;">${esc(oid)}</b></span>
+          ${o.customerInfo&&o.customerInfo.name?`<span style="font-size:11px;color:#666;display:block;margin-bottom:2px;">👤 ${esc(o.customerInfo.name)} (${esc(o.customerInfo.phone||'')})</span>`:''}
+          <span class="total-amount">Total: ${dispTotal} MMK</span>
+        </div>
+        ${timelineHTML}
+        <button type="button" class="view-details-btn" onclick="showOrderDetail(${i})">အသေးစိတ်ကြည့်ရန် ⌄</button>`;
+    }
+    mL.appendChild(l);
+
+    if(!isSocial&&!isSearch&&!_histCheckedIds.has(oid)&&String(oid).startsWith('QOD-')){
+      _histCheckedIds.add(oid);
+      fetch(EP+'?action=getOrderById&orderId='+encodeURIComponent(oid)).then(r=>r.json()).then(d=>{
+        if(d&&d.ok){
+          const changed=(d.status&&d.status!==curSt)||(Array.isArray(d.history)&&d.history.length!==(o.history||[]).length);
+          syncOrderToLocal(oid,d);
+          if(changed&&gid('historyModal').style.display==='block'){
+            renderOrderedHistory(null,false);
+          }
+        }
+      }).catch(()=>{});
+    }
+  });
+}
+
+async function showOrderDetail(index){
+  const list=dHist||safeGetArr('orderedHistory'),o=list[index];if(!o)return;
+  const mL=gid('orderedList'),oid=o.orderId||new Date(o.timestamp).toLocaleString('en-GB');
+  gid('orderedTitle').textContent='📋 Order Details';
+  if(gid('histSearchBox'))gid('histSearchBox').style.display='none';
+  const isSocial=o.source&&o.source!=='Website';
+  mL.innerHTML=`<li style="text-align:center;border:none;padding:20px;background:#fff;">⏳ ${isSocial?'ပစ္စည်းစာရင်း':'Status'} ဖတ်နေပါသည်...</li>`;
+
+  let st=o.status||'အော်ဒါစစ်ဆေးနေပါသည်',pL=o.productLink||'',pkL=o.packingLink||'',sL=o.slipLink||'',note=(o.customerInfo&&o.customerInfo.note)||'',oList=o.orderList||'',cName=(o.customerInfo&&o.customerInfo.name)||'N/A',cPhone=(o.customerInfo&&o.customerInfo.phone)||'N/A',cAddress=(o.customerInfo&&o.customerInfo.address)||'',statusHistory=Array.isArray(o.history)?o.history:[];
+
+  if(!isSocial&&String(oid).startsWith('QOD-')){
+    try{
+      const res=await fetch(EP+'?action=getOrderById&orderId='+encodeURIComponent(oid)),d=await res.json();
+      if(d&&d.ok){
+        st=d.status||st;o.status=st;
+        pL=d.productLink||pL;pkL=d.packingLink||pkL;sL=d.slipLink||sL;
+        note=d.note||note;oList=d.orderList||oList;
+        cName=d.name||cName;cPhone=d.phone||cPhone;cAddress=d.address||cAddress;
+        if(Array.isArray(d.history))statusHistory=d.history;
+        syncOrderToLocal(oid,d);
+      }
+    }catch(e){}
+  }
+
+  const amt=getOrderTotal(o);
+  const headerText=isSocial?`🛒 မှာယူခဲ့သော App: ${o.source}`:`🛒 Order List (${oid})`;
+  window._lastCopyOrderText=`${headerText}\n${(o.items||[]).map(it=>`- ${it.name} ${it.barcode?'('+it.barcode+')':''} x${it.qty} = ${(it.total||0).toLocaleString()} MMK`).join('\n')||(oList||'')}\nTotal: ${amt} MMK`;
+
+  const listH=oList?oList.split('\n').filter(x=>x.trim()).map(l=>`<div style="font-size:12px;color:#555;padding:2px 0;">• ${esc(l)}</div>`).join(''):(o.items||[]).map(it=>`<div style="font-size:12px;color:#555;padding:2px 0;">• ${esc(it.name)} ${it.barcode?'('+esc(it.barcode)+')':''} x${it.qty} = ${(it.total||0).toLocaleString()} MMK</div>`).join('');
+  const mkBtn=(u,ic,lb,bg)=>u?`<a href="${esc(u)}" target="_blank" style="background:${bg};color:#fff;padding:10px 4px;border-radius:12px;text-decoration:none;text-align:center;font-size:10px;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;"><div style="font-size:18px;margin-bottom:4px;">${ic}</div>${lb}</a>`:`<div style="background:#f2ecef;color:#a08790;padding:10px 4px;border-radius:12px;text-align:center;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;"><div style="font-size:18px;margin-bottom:4px;">${ic}</div>${lb}</div>`;
+
+  let htmlTop='';
+  if(isSocial){
+    let icon='💬';
+    if(o.source==='Telegram')icon='✈️';
+    else if(o.source==='SMS')icon='💬';
+    else if(o.source==='Messenger')icon='📱';
+    else if(o.source==='Viber')icon='📞';
+    htmlTop=`<div style="text-align:center;background:var(--pri-l);padding:10px;border-radius:12px;margin-bottom:12px;"><div class="src-icon" style="font-size:14px;padding:4px 10px;">${icon} ${esc(o.source)}</div><div style="font-size:14px;font-weight:bold;color:#e05688;margin:4px 0;">Total: ${amt} MMK</div></div>`;
+  }else{
+    htmlTop=`<div style="text-align:center;background:var(--pri-l);padding:10px;border-radius:12px;margin-bottom:12px;"><div style="font-size:11px;color:#777;">Order ID မှတ်သားထားရန်</div><div style="font-size:14px;font-weight:bold;color:#e05688;margin:4px 0;user-select:all;">${esc(oid)}</div><button type="button" onclick="copyText('${esc(oid)}',this)" style="background:#e05688;color:#fff;border:none;padding:5px 12px;border-radius:10px;font-size:11px;cursor:pointer;font-weight:bold;">📋 Copy Order ID</button></div>
+    <div class="d-row"><span>👤 အမည်</span><b>${esc(cName)}</b></div>
+    <div class="d-row"><span>📞 ဖုန်း</span><b>${esc(cPhone)}</b></div>
+    ${cAddress?`<div class="d-row"><span>📍 လိပ်စာ</span><b style="text-align:right;max-width:70%;word-break:break-word;">${esc(cAddress)}</b></div>`:''}
+    <div class="d-row" style="border-bottom:none;padding-bottom:2px;"><span>💰 Total</span><b style="color:#e05688;">${amt} MMK</b></div>
+    ${String(note).trim()?`<div style="margin-top:8px;background:#fff8e1;padding:8px;border-radius:8px;border:1px solid #ffe082;font-size:12px;"><b>📝 Note:</b> ${esc(note)}</div>`:''}`;
+  }
+
+  let detailTimelineHtml='';
+  if(!isSocial){
+    const curStep=getStatusStep(st);
+    let stepsHtml='';
+    if(curStep===-1){
+      stepsHtml='<div style="text-align:center;color:#c62828;font-weight:bold;padding:10px;">❌ အော်ဒါ ပယ်ဖျက်ခံရပါသည်</div>';
+    }else{
+      for(let sNum=TIMELINE_STEPS.length;sNum>=1;sNum--){
+        const stObj=TIMELINE_STEPS[sNum-1],isDone=curStep>=sNum;
+        let timeStr='',displayStatus=stObj.full;
+        if(isDone){
+          if(statusHistory.length>0){
+            const found=statusHistory.find(h=>getStatusStep(h.status)===sNum);
+            if(found){timeStr=formatDate(found.date||found.timestamp);displayStatus=found.status}
+            else if(sNum===1)timeStr=formatDate(o.timestamp);
+          }else if(sNum===curStep){timeStr=formatDate(o.statusDate||o.timestamp);displayStatus=st}
+          else if(sNum===1)timeStr=formatDate(o.timestamp);
+        }
+        stepsHtml+=`<div class="d-step" style="${!isDone?'opacity:.48;':''}"><div class="d-icon ${isDone?'active':''}">${stObj.icon}</div><div class="d-content"><div class="d-label ${isDone?'active':''}">${esc(displayStatus)}</div>${timeStr?`<div class="d-time">🕒 ${esc(timeStr)}</div>`:''}</div></div>`;
+      }
+    }
+    detailTimelineHtml=`<div style="margin-top:16px;"><div style="font-size:12px;color:#777;margin-bottom:10px;font-weight:bold;">📊 Order Status</div><div class="d-timeline-wrap"><div class="d-timeline">${stepsHtml}</div></div></div>`;
+  }
+
+  mL.innerHTML=`<div style="padding:4px 0;">
+    ${htmlTop}
+    <div style="margin-top:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <div style="font-size:12px;color:#777;font-weight:bold;">📦 မှာထားသော ပစ္စည်းများ</div>
+        <button type="button" class="copy-list-btn" onclick="copyText(window._lastCopyOrderText,this)">📋 ကူးယူမည်</button>
+      </div>
+      <div style="background:#fff5f8;padding:10px;border-radius:10px;border:1px solid #f5dce5;">${listH||'No items'}</div>
+    </div>
+    ${!isSocial?`
+      <div style="margin-top:12px;text-align:center;"><div style="font-size:12px;color:#777;margin-bottom:5px;">🧾 ငွေလွှဲပြေစာ</div>${o.slipBase64?`<img src="${o.slipBase64}" style="max-width:120px;border-radius:8px;border:2px solid #f8bbd0;margin-top:5px;"/>`:(sL?`<a href="${esc(driveUrl(sL))}" target="_blank" style="font-size:12px;color:#1976d2;font-weight:bold;">🧾 ပြေစာပုံ ကြည့်ရန်</a>`:'<div style="font-size:12px;color:#999;">No slip</div>')}</div>
+      ${detailTimelineHtml}
+      <div style="margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+        ${mkBtn(pL,'📸','ပစ္စည်းပုံ<br>စစ်ဆေးရန်','#f57c00')}
+        ${mkBtn(pkL,'📦','Packing Box/Bag<br>ပုံစစ်ဆေးရန်','#7b1fa2')}
+        ${mkBtn(sL,'🧾','Delivery ပြေစာ<br>စစ်ဆေးရန်','#1976d2')}
+      </div>`:''}
+    <button type="button" onclick="renderOrderedHistory(dHist,!!(gid('histSearchInput')&&gid('histSearchInput').value.trim()))" class="c-btn" style="margin-top:18px">🔙 History စာရင်းသို့ ပြန်သွားမည်</button>
+  </div>`;
+}
+/* ================= END V5.9 ORDER HISTORY ================= */
+
+/* ================= IN-PAGE PRODUCT DETAIL MODAL ================= */
+function openProductDetail(b){
+  const p=getProduct(b);if(!p)return;
+  const st=parseInt(p.stock)||0,imgs=getValidImages(p),pi=getPriceInfo(p);
+  const prHtml=pi.hasDisc
+    ?`<p class="pd-price"><span class="org-price" style="font-size:14px">${pi.org.toLocaleString()}</span>${pi.fin.toLocaleString()} MMK <span class="disc-pill">-${pi.pct}%</span></p>`
+    :`<p class="pd-price">${pi.org.toLocaleString()} MMK</p>`;
+  const box=gid('pdModalContent');
+  box.innerHTML=`
+    <button type="button" class="pd-close" onclick="closeProductDetail()" aria-label="Close">✕</button>
+    <div class="pd-slider">${imgs.map(i=>`<img src="${i}" alt="${esc(p.name)}"/>`).join('')}</div>
+    ${imgs.length>1?'<p style="text-align:center;font-size:11px;color:#e05688;margin:6px 0 0;">ပုံများကို ဘေးသို့ရွှေ့ကြည့်ပါ</p>':''}
+    <h3 class="pd-title">${esc(p.name)}</h3>
+    ${p.description?`<p class="pd-desc">${esc(p.description)}</p>`:''}
+    ${prHtml}
+    <p class="pd-meta"><b style="color:${st>0?'#2e9e5b':'#e04f5f'}">Stock: ${st}</b> &nbsp;|&nbsp; Barcode: ${esc(p.barcode)} ${p.tag?`#${esc(p.tag)}`:''}</p>
+    <div class="qty-control" style="margin:10px 0 14px">
+      <button type="button" class="qty-btn" style="width:34px;height:34px;font-size:16px" onclick="pdChangeQty(-1,${st})">-</button>
+      <input id="pdQtyInput" type="number" class="qty-input" style="width:54px;height:34px;font-size:14px" min="1" max="${st}" value="${st>0?1:0}"/>
+      <button type="button" class="qty-btn" style="width:34px;height:34px;font-size:16px" onclick="pdChangeQty(1,${st})">+</button>
+    </div>
+    <button type="button" class="c-btn" ${st===0?'disabled':''} onclick="pdAddToCart('${esc(p.barcode)}',this)">${st===0?'Out of Stock':'Add to Cart'}</button>
+  `;
+  gid('pdBackdrop').classList.add('open');
+}
+function closeProductDetail(){
+  gid('pdBackdrop').classList.remove('open');
+}
+function pdChangeQty(d,maxSt){
+  const i=gid('pdQtyInput');if(!i||maxSt<=0)return;
+  i.value=Math.max(1,Math.min(maxSt,(parseInt(i.value)||1)+d));
+}
+function pdAddToCart(b,btn){
+  const i=gid('pdQtyInput');
+  const q=parseInt(i&&i.value)||1;
+  updateCart(b,q);
+  if(btn){
+    btn.classList.add('added-unicorn');
+    btn.textContent='Cart ထဲ ထည့်ပြီး ✨';
+    setTimeout(()=>{closeProductDetail()},650);
+  }
 }
 
 function renderHomeNew(){
@@ -1100,8 +1231,7 @@ function generateCategoryButtons(allImg){
 }
 function filteredItems(){const q=gid('searchInput').value.toLowerCase();let it=items;if(q)it=it.filter(p=>(p.name||'').toLowerCase().includes(q)||(p.barcode||'').toLowerCase().includes(q)||(p.tag||'').toLowerCase().includes(q));else if(cCat&&cCat!=='All')it=it.filter(p=>p.category===cCat);else if(tF&&!cCat)it=items;else if(cCat!=='All')return[];if(tF&&!q)it=it.filter(p=>p.tag===tF);return it}
 function filterByTag(t){
-  tF=tF===t?null:t;
-  isNew=false;isDisc=false;
+  tF=tF===t?null:t;isNew=false;isDisc=false;
   gid('searchInput').value='';
   if(gid('floatSearchInput'))gid('floatSearchInput').value='';
   ['homeView','cartModal','websiteOrderModal','historyModal'].forEach(k=>{const e=gid(k);if(e)e.style.display='none'});
@@ -1231,11 +1361,22 @@ function saveCur(slip64,customerInfo,orderId,snap,overrideTotal,source){
     return{name:(p&&p.name)||'Product',barcode:c.barcode,qty:c.qty,orgTotal:pi.org*c.qty,discPct:pi.pct,total:pi.fin*c.qty};
   });
   const oT=overrideTotal!==undefined?overrideTotal:oI.reduce((s,it)=>s+it.total,0),id=orderId||genOrderId();
+  const nowIso=new Date().toISOString();
   let h=safeGetArr('orderedHistory');
-  h.unshift({orderId:id,timestamp:new Date().toISOString(),items:oI,totalPrice:oT,slipBase64:slip64||'',customerInfo:customerInfo||null,source:source||''});
+  h.unshift({
+    orderId:id,timestamp:nowIso,status:'အော်ဒါစစ်ဆေးနေပါသည်',statusDate:nowIso,
+    history:[{status:'အော်ဒါစစ်ဆေးနေပါသည်',date:nowIso,timestamp:nowIso}],
+    items:oI,totalPrice:oT,slipBase64:slip64||'',customerInfo:customerInfo||null,source:source||''
+  });
   if(h.length>10)h.pop();
   try{localStorage.setItem('orderedHistory',JSON.stringify(h))}catch(e){
-    if(h.length){h[0].slipBase64='';try{localStorage.setItem('orderedHistory',JSON.stringify(h))}catch(e2){}}
+    // Remove oldest slipBase64 first to preserve the newest order's slip
+    for(let k=h.length-1;k>=0;k--){
+      if(h[k].slipBase64){
+        h[k].slipBase64='';
+        try{localStorage.setItem('orderedHistory',JSON.stringify(h));break}catch(e2){}
+      }
+    }
   }
   renderOrderedBar();return id;
 }
@@ -1284,8 +1425,7 @@ async function submitWebsiteOrder(){
     orderText+=`VIP Discount (${eff}% on regular items): -${disc.toLocaleString()} MMK\n`;
   }
   btn.disabled=true;btn.style.display='none';
-  const fId=genOrderId();
-  const b64=slip64;
+  const fId=genOrderId(),b64=slip64;
   showOrderSuccessUI(fId);
   saveCur(b64,{name,phone,address,note},fId,snap,finalTotal,'Website');
   clearCart();
@@ -1300,13 +1440,6 @@ async function submitWebsiteOrder(){
     const rId=(data&&data.orderId)||fId;
     if(rId!==fId){let h=safeGetArr('orderedHistory');if(h.length){h[0].orderId=rId;try{localStorage.setItem('orderedHistory',JSON.stringify(h))}catch(e){}}if(gid('wo_oidDisplay'))gid('wo_oidDisplay').textContent=rId}
   }catch(err){}
-}
-function openProductDetail(b){
-  const p=getProduct(b);if(!p)return;
-  const nW=window.open('','_blank');if(!nW)return;
-  const st=parseInt(p.stock)||0,imgs=getValidImages(p),pi=getPriceInfo(p);
-  const prHtml=pi.hasDisc?`<p class="pr"><span style="font-size:15px;color:#a08790;text-decoration:line-through;margin-right:6px">${pi.org.toLocaleString()}</span>${pi.fin.toLocaleString()} MMK <span style="background:#ffe0eb;color:#d6336c;font-size:13px;padding:2px 8px;border-radius:10px">-${pi.pct}%</span></p>`:`<p class="pr">Price: ${pi.org.toLocaleString()} MMK</p>`;
-  nW.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(p.name||'Details')}</title><style>body{font-family:Arial;margin:15px;background:#ffffff}.box{max-width:550px;margin:auto;background:#fff;padding:18px;border-radius:20px;border:1.5px solid #f0e4e9;box-shadow:0 6px 20px rgba(0,0,0,.05)}.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;background:#fff}.sl img{flex:0 0 100%;width:100%;scroll-snap-align:start;border-radius:14px;background:#fff}h2{color:#e05688;margin:10px 0}.pr{font-size:22px;font-weight:bold;color:#e05688}.st{color:${st>0?'#2e9e5b':'#e04f5f'};font-weight:bold}.qc{display:flex;align-items:center;margin:12px 0}.qb{width:34px;height:34px;background:#ffe8f0;color:#e05688;border:none;border-radius:50%;font-size:16px;font-weight:bold}.qi{width:55px;text-align:center;margin:0 8px;padding:4px;font-size:16px;border:1px solid #e6d8de;border-radius:10px}.ob{background:linear-gradient(135deg,#f990b4,#e85d8e);color:#fff;border:none;padding:10px 18px;font-size:15px;border-radius:20px;cursor:pointer;font-weight:bold}</style></head><body><div class="box"><div class="sl">${imgs.map(i=>`<img src="${i}"/>`).join('')}</div>${imgs.length>1?'<p style="text-align:center;font-size:12px;color:#e05688;">ပုံများကို ဘေးသို့ရွှေ့ကြည့်ပါ</p>':''}<h2>${esc(p.name)}</h2><p>${esc(p.description)}</p>${prHtml}<p class="st">Stock: ${st}</p><p>Barcode: ${esc(p.barcode)} ${p.tag?`#${esc(p.tag)}`:''}</p><div class="qc"><button class="qb" onclick="cQ(-1)">-</button><input id="qI" type="number" class="qi" min="1" max="${st}" value="1"><button class="qb" onclick="cQ(1)">+</button></div><button class="ob" onclick="aC()" ${st===0?'disabled':''}>Add to Cart</button><p><a href="javascript:window.close()" style="color:#e05688">ပြန်ထွက်မည်</a></p></div><script>function cQ(d){const i=document.getElementById('qI');i.value=Math.max(1,Math.min(parseInt(i.max),(parseInt(i.value||1)+d)));}function aC(){const q=parseInt(document.getElementById('qI').value)||1;if(window.opener&&window.opener.updateCart){window.opener.updateCart("${esc(p.barcode)}",q)}}<\/script></body></html>`);nW.document.close();
 }
 
 /* Sync Main Search Input & Floating Search Input */
