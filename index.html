@@ -556,7 +556,24 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 
 <!-- ORDER HISTORY PANEL -->
 <div id="historyModal" class="page-panel">
-  <div class="panel-head"><h3>Order History</h3><button type="button" class="close-btn" onclick="switchTab('home')">ပြန်ကြည့်မည်</button></div>
+  <div class="panel-head">
+    <h3>Order History & Tracking</h3>
+    <button type="button" class="close-btn" onclick="switchTab('home')">ပြန်ကြည့်မည်</button>
+  </div>
+
+  <!-- Search Box (Order ID) -->
+  <div style="display:flex;gap:8px;margin-bottom:12px;">
+    <input id="oh_searchInput" type="text" class="wo-input" style="margin-top:0;flex:1;"
+      placeholder="Order ID (ဥပမာ - QOD-...)"
+      onkeydown="if(event.key==='Enter')searchOrderTracking()"/>
+    <button type="button" class="c-btn" style="width:auto;margin-top:0;padding:0 16px;white-space:nowrap;"
+      onclick="searchOrderTracking()">ရှာမည်</button>
+  </div>
+
+  <div id="oh_searchStatus" style="margin-bottom:10px;"></div>
+  <div id="oh_trackResult" style="margin-bottom:14px;"></div>
+
+  <div style="font-size:12px;font-weight:800;color:var(--mut);margin:10px 0 8px;">မိမိဖုန်းတွင် မှတ်သားထားသော Order များ</div>
   <div id="historyList"></div>
 </div>
 
@@ -952,19 +969,91 @@ function updateWoSummary(){
 }
 
 function notify(m){try{alert(m)}catch(e){}}
+
+async function searchOrderTracking(){
+  const inp=gid('oh_searchInput');
+  const st=gid('oh_searchStatus');
+  const resBox=gid('oh_trackResult');
+  const q=(inp?inp.value:'').trim();
+  if(!q){
+    st.innerHTML='<div style="font-size:12px;color:#e04f5f;font-weight:bold;">Order ID ရိုက်ထည့်ပါ။</div>';
+    return;
+  }
+  st.innerHTML='<div style="font-size:12px;color:#e05688;font-weight:bold;">ရှာဖွေနေပါသည်…</div>';
+  resBox.innerHTML='';
+
+  try{
+    const url=EP+'?action=getOrderById&orderId='+encodeURIComponent(q);
+    const r=await fetch(url);
+    const data=await r.json();
+    if(!data||!data.ok){
+      st.innerHTML='<div style="font-size:12px;color:#888;">Order ID ရှာမတွေ့ပါ။ နံပါတ်ပြန်စစ်ပေးပါ။</div>';
+      return;
+    }
+    st.innerHTML='<div style="font-size:12px;color:#2e7d32;font-weight:bold;">Order အချက်အလက် တွေ့ရှိပါသည်။</div>';
+    resBox.innerHTML=buildTrackCardHtml(data);
+  }catch(e){
+    const ql=q.toLowerCase();
+    const local=safeGetArr('orderedHistory').filter(o=>String(o.orderId||'').toLowerCase().includes(ql));
+    if(local.length){
+      st.innerHTML='<div style="font-size:11px;color:#e05688;">Server ချိတ်ဆက်မှု နှေးနေ၍ Local History မှ ပြသထားပါသည်။</div>';
+      resBox.innerHTML=local.map(o=>buildTrackCardHtml(o)).join('');
+    }else{
+      st.innerHTML='<div style="font-size:12px;color:#e04f5f;">ချိတ်ဆက်မှု အဆင်မပြေပါ။ ခဏနေမှ ပြန်စမ်းကြည့်ပါ။</div>';
+    }
+  }
+}
+
+function buildTrackCardHtml(o){
+  const dt=o.dateTime||(o.timestamp?new Date(o.timestamp).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}):'');
+  const statusTxt=o.status||'အော်ဒါစစ်ဆေးနေပါသည်';
+  const statusColor=/ပြီး|paid|confirm|deliver|ship/i.test(statusTxt)?'#2e7d32':'#e05688';
+
+  const its=Array.isArray(o.items)
+    ?o.items.map(i=>{
+        const dTxt=i.discPct>0?` <span class="org-price">${Number(i.orgTotal||0).toLocaleString()}</span> <span class="disc-pill">-${i.discPct}%</span>`:'';
+        return`• ${esc(i.name)} (${esc(i.barcode)}) x${i.qty}${dTxt} = <b>${Number(i.total||0).toLocaleString()} MMK</b>`;
+      }).join('<br>')
+    :esc(o.orderList||'-').replace(/\n/g,'<br>');
+
+  const ci=o.customerInfo
+    ?`<div style="margin-top:6px;color:#555;font-size:11px;">${esc(o.customerInfo.name)} | ${esc(o.customerInfo.phone)}<br>${esc(o.customerInfo.address)}${o.customerInfo.note?`<br>${esc(o.customerInfo.note)}`:''}</div>`
+    :(o.name||o.phone?`<div style="margin-top:6px;color:#555;font-size:11px;">${esc(o.name||'')} | ${esc(o.phone||'')}<br>${esc(o.address||'')}${o.note?`<br>${esc(o.note)}`:''}</div>`:'');
+
+  const mkImg=(label,url,border)=>{
+    if(!url)return'';
+    const du=driveUrl(url);
+    return`<div style="margin-top:8px;"><div style="font-size:10.5px;color:#666;font-weight:bold;margin-bottom:4px;">${label}</div><a href="${du}" target="_blank"><img src="${du}" style="max-width:130px;border-radius:10px;border:1.5px solid ${border};"/></a></div>`;
+  };
+
+  const photosHtml=[
+    mkImg('ငွေလွှဲပြေစာ (Slip)',o.slipBase64||o.slipLink,'#f0e4e9'),
+    mkImg('ပစ္စည်းပုံ (Product)',o.productLink,'#c8e6c9'),
+    mkImg('ထုပ်ပိုးပြီးပုံ (Packing)',o.packingLink,'#bbdefb')
+  ].join('');
+
+  const totalVal=o.totalPrice!==undefined?Number(o.totalPrice).toLocaleString():(o.amount||'0');
+  return`<div class="oh-card">
+    <div class="oh-head">
+      <span class="oh-id">${esc(o.orderId||'Order')}</span>
+      <span style="background:${statusColor};color:#fff;font-size:10px;padding:3px 9px;border-radius:10px;font-weight:800;">${esc(statusTxt)}</span>
+    </div>
+    ${dt?`<div style="font-size:11px;color:#777;margin-bottom:6px;">${esc(dt)}</div>`:''}
+    <div>${its}</div>
+    ${ci}
+    <div style="margin-top:8px;font-weight:800;color:#e05688;font-size:13px;">Total: ${esc(totalVal)} MMK</div>
+    ${photosHtml?`<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">${photosHtml}</div>`:''}
+    <button type="button" class="oh-copy" onclick="copyText('${esc(o.orderId||'')}',this)">Order ID Copy</button>
+  </div>`;
+}
+
 function renderOrderHistory(){
   const el=gid('historyList'),h=safeGetArr('orderedHistory');
-  if(!h.length){el.innerHTML='<p style="text-align:center;color:#777;padding:20px 0;">မှာယူထားသော Order မှတ်တမ်း မရှိသေးပါ။</p>';return}
-  el.innerHTML=h.map(o=>{
-    const dt=o.timestamp?new Date(o.timestamp).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}):'';
-    const its=(o.items||[]).map(i=>{
-      const dTxt=i.discPct>0?` <span class="org-price">${Number(i.orgTotal||0).toLocaleString()}</span> <span class="disc-pill">-${i.discPct}%</span>`:'';
-      return`• ${esc(i.name)} (${esc(i.barcode)}) x${i.qty}${dTxt} = <b>${Number(i.total||0).toLocaleString()} MMK</b>`;
-    }).join('<br>');
-    const ci=o.customerInfo?`<div style="margin-top:6px;color:#555;font-size:11px;">${esc(o.customerInfo.name)} | ${esc(o.customerInfo.phone)}<br>${esc(o.customerInfo.address)}${o.customerInfo.note?`<br>${esc(o.customerInfo.note)}`:''}</div>`:'';
-    const sl=o.slipBase64?`<div style="margin-top:8px;text-align:center;"><img src="${o.slipBase64}" style="max-width:120px;border-radius:8px;border:1.5px solid #f0e4e9;"/></div>`:'';
-    return`<div class="oh-card"><div class="oh-head"><span class="oh-id">${esc(o.orderId||'Order')}</span>${o.source?`<span class="oh-src">${esc(o.source)}</span>`:''}</div><div style="font-size:11px;color:#777;margin-bottom:6px;">${dt}</div><div>${its||'-'}</div>${ci}<div style="margin-top:8px;font-weight:800;color:#e05688;font-size:13px;">Total: ${Number(o.totalPrice||0).toLocaleString()} MMK</div>${sl}<button type="button" class="oh-copy" onclick="copyText('${esc(o.orderId||'')}',this)">Order ID Copy</button></div>`;
-  }).join('');
+  if(!h.length){
+    el.innerHTML='<p style="text-align:center;color:#777;padding:16px 0;">မှာယူထားသော Order မှတ်တမ်း မရှိသေးပါ။</p>';
+    return;
+  }
+  el.innerHTML=h.map(o=>buildTrackCardHtml(o)).join('');
 }
 
 function renderHomeNew(){
@@ -1199,6 +1288,7 @@ async function submitWebsiteOrder(){
   const b64=slip64;
   showOrderSuccessUI(fId);
   saveCur(b64,{name,phone,address,note},fId,snap,finalTotal,'Website');
+  clearCart();
   ['wo_name','wo_phone','wo_address','wo_note','wo_slip'].forEach(k=>{if(gid(k))gid(k).value=''});
   if(gid('wo_slipPreview'))gid('wo_slipPreview').innerHTML='';
   if(gid('wo_vipBadge'))gid('wo_vipBadge').style.display='none';
