@@ -479,9 +479,9 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:
 
   <div class="promo-banner">
     <div>
-      <p class="pb-tag">EXCLUSIVE VIP OFFER</p>
+      <p class="pb-tag">Website Order OFFER</p>
       <p class="pb-title">Up to 10% OFF</p>
-      <p class="pb-sub">Website မှ ငွေလွှဲမှာယူသူတိုင်း VIP % ရရှိမည်</p>
+      <p class="pb-sub">Website မှ မှာယူသည့် Order များအတွက်အထူး Discount များ</p>
       <button type="button" class="pb-btn" onclick="switchTab('discount')">Discount ကြည့်မည် →</button>
     </div>
     <div class="pb-badge"><b>10%</b><small>VIP OFF</small></div>
@@ -613,7 +613,7 @@ let items=[],cats=[],cart=safeGetArr('cart'),cCat=null,cSort=null,tF=null,isNew=
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function driveUrl(u){u=String(u||'').trim();if(!u)return'';if(u.includes('drive.google.com/')){const m=u.match(/[-\w]{25,}/);if(m)return'https://lh3.googleusercontent.com/d/'+m[0]}return u}
 
-/* Deep Link / Share Helpers (Domain-ready) */
+/* Deep Link / Share Helpers */
 function getSharedProductParam(){
   try{
     const params=new URLSearchParams(window.location.search||'');
@@ -629,7 +629,7 @@ function buildProductShareUrl(barcode){
 }
 async function shareProductLink(barcode,btn){
   const url=buildProductShareUrl(barcode);
-  await copyClip(url);
+  await copyClip(url).catch(()=>{});
   if(btn){
     clearTimeout(btn._st);
     btn.innerHTML='✓';
@@ -650,7 +650,8 @@ function applySharedProductFromUrl(){
   if(gid('floatSearchInput'))gid('floatSearchInput').value=query;
   handleSearchInput(query);
   setTimeout(()=>{
-    const inp=document.querySelector(`.qty-input[data-barcode="${CSS.escape(query)}"]`);
+    const escQ=(window.CSS&&CSS.escape)?CSS.escape(query):query.replace(/"/g,'\\"');
+    const inp=document.querySelector(`.qty-input[data-barcode="${escQ}"]`);
     const card=inp?inp.closest('.card'):null;
     if(card){
       document.querySelectorAll('.card.shared-highlight').forEach(c=>c.classList.remove('shared-highlight'));
@@ -718,7 +719,7 @@ function handleSearchInput(val){
 /* Watch #searchWrap visibility on scroll */
 (function initSearchObserver(){
   const wrap=gid('searchWrap'),root=gid('appScroll'),btn=gid('floatSearchBtn'),mWrap=gid('floatMenuWrap'),ov=gid('floatSearchOverlay');
-  if(!wrap||!root||!btn||'IntersectionObserver' in window===false)return;
+  if(!wrap||!root||!btn||!('IntersectionObserver' in window))return;
   const obs=new IntersectionObserver(entries=>{
     const en=entries[0];
     if(wrap.style.display==='none'){
@@ -764,6 +765,10 @@ function getPriceInfo(p){
 function handlePosterClick(dir){
   const d=String(dir||'').trim();
   const dl=d.toLowerCase();
+  if(dl==='course'||dl.includes('course-student')||dl.includes('online course')||d.includes('သင်တန်း')){
+    window.location.href='./course-student.html';
+    return;
+  }
   if(dl==='discount'||dl.includes('promo')||dl.includes('sale')||dl.includes('vip')){switchTab('discount');return}
   if(!d||dl==='category'){switchTab('category');return}
   if(dl==='new'){switchTab('new');return}
@@ -805,8 +810,10 @@ function buildHero(){
     const pill=esc(p.title||'PROMOTION');
     const txt=esc(p.text||'');
     const rawDir=(p.direction||'').trim();
-    const isDiscPoster=/discount|promo|sale|vip|off/i.test(pill+' '+cap+' '+rawDir);
-    const dir=esc(isDiscPoster?'discount':(rawDir||'discount'));
+    const fullTxt=pill+' '+cap+' '+txt+' '+rawDir;
+    const isCoursePoster=/online\s*course|course-student|\bcourse\b|သင်တန်း/i.test(fullTxt);
+    const isDiscPoster=!isCoursePoster&&/discount|promo|sale|vip|off/i.test(pill+' '+cap+' '+rawDir);
+    const dir=esc(isCoursePoster?'course':(isDiscPoster?'discount':(rawDir||'discount')));
     return `<div class="hero-slide ${cls}" onclick="handlePosterClick('${dir}')"><div class="hero-txt"><span class="hero-pill">${pill}</span><h2 class="hero-title">${cap}</h2>${txt?`<p class="hero-desc">${txt}</p>`:''}<button type="button" class="hero-cta" onclick="event.stopPropagation();handlePosterClick('${dir}')">View More →</button></div><img class="hero-img" src="${img}" alt="${pill}" loading="lazy" onclick="event.stopPropagation();handlePosterClick('${dir}')"/></div>`;
   }).join('');
   dt.innerHTML=POSTERS.map((_,i)=>`<span class="hero-dot ${i===0?'active':''}" onclick="goHero(${i})"></span>`).join('');
@@ -1075,7 +1082,8 @@ function syncQtyInputs(){document.querySelectorAll('.qty-input[data-barcode]').f
 function uLQ(b,d,el){const i=el.closest('.qty-control').querySelector('.qty-input'),m=getProductStock(b);if(m<=0){i.value=0;return}let v=(parseInt(i.value)||0)+d;i.value=Math.max(1,Math.min(v,m))}
 function addToCart(b,btn){
   if(getProductStock(b)<=0)return;
-  const i=btn.closest('.card-body').querySelector(`.qty-input[data-barcode="${b}"]`);
+  const escB=(window.CSS&&CSS.escape)?CSS.escape(b):b.replace(/"/g,'\\"');
+  const i=btn.closest('.card-body').querySelector(`.qty-input[data-barcode="${escB}"]`);
   if(!i)return;
   const q=parseInt(i.value)||1;
   updateCart(b,q);
@@ -1142,7 +1150,15 @@ function saveCur(slip64,customerInfo,orderId,snap,overrideTotal,source){
   }
   renderOrderedBar();return id;
 }
-function copyClip(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:-9999px';document.body.appendChild(a);a.focus();a.select();return new Promise((r,j)=>{try{document.execCommand('copy')?r():j()}catch(e){j()}a.remove()})}
+function copyClip(t){
+  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);
+  return new Promise((res,rej)=>{
+    const a=document.createElement('textarea');
+    a.value=t;a.style.cssText='position:fixed;left:-9999px;top:-9999px';
+    document.body.appendChild(a);a.focus();a.select();
+    try{document.execCommand('copy')?res():rej()}catch(e){rej(e)}finally{a.remove()}
+  });
+}
 function copyText(t,btn){copyClip(t).finally(()=>{if(btn){const o=btn.textContent;btn.textContent='ကူးယူပြီးပါပြီ';setTimeout(()=>btn.textContent=o,1500)}})}
 function coTg(){const m=getMsg();if(!m)return;const t=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+(getPriceInfo(p).fin*c.qty)},0);saveCur('','','',null,t,'Telegram');window.open('https://t.me/QODAdminmdy?text='+encodeURIComponent(m),'_blank')}
 function coSms(){const m=getMsg();if(!m)return;const t=cart.reduce((s,c)=>{const p=getProduct(c.barcode);return s+(getPriceInfo(p).fin*c.qty)},0);saveCur('','','',null,t,'SMS');window.open('sms:+959977140017?&body='+encodeURIComponent(m),'_blank')}
@@ -1154,13 +1170,14 @@ function showErr(msg){const s=gid('wo_status');s.style.cssText='background:#ffeb
 function showOrderSuccessUI(oid){const s=gid('wo_status');s.style.cssText='background:#e8f5e9;padding:14px;border-radius:16px;border:2px solid #4caf50;color:#2e7d32;margin-top:12px;text-align:center;';s.innerHTML=`<div style="font-size:14px;font-weight:bold;margin-bottom:6px;">Order တင်ခြင်း အောင်မြင်ပါသည်။<br><span style="font-size:12px;font-weight:normal;color:#333;">Admin မှ စစ်ဆေးပြီး မကြာမီ ပြန်လည်ဆက်သွယ်ပါမည်။</span></div><div style="font-size:12px;color:#555;margin-top:8px;">သင်၏ Order ID (မှတ်သားထားရန်)</div><div id="wo_oidDisplay" style="font-size:14px;font-weight:bold;color:#e05688;background:#fff;padding:10px;border-radius:10px;border:1px dashed #f47ca5;margin:8px 0;user-select:all;">${oid}</div><button type="button" onclick="copyText(gid('wo_oidDisplay').textContent,this)" class="c-btn">Order ID Copy ကူးမည်</button><button type="button" onclick="switchTab('history')" class="c-btn" style="background:#2e9e5b">Order History ကြည့်မည်</button>`}
 async function submitWebsiteOrder(){
   const name=(gid('wo_name').value||'').trim(),phone=(gid('wo_phone').value||'').trim(),address=(gid('wo_address').value||'').trim(),note=(gid('wo_note').value||'').trim(),btn=gid('wo_submitBtn');
+  if(!cart.length)return showErr('စျေးခြင်းတောင်း အလွတ်ဖြစ်နေပါသည်။');
   if(!name)return showErr('အမည် ဖြည့်သွင်းပေးပါ။');
   if(!phone||phone.length<6)return showErr('ဖုန်းနံပါတ် မှန်ကန်စွာ ဖြည့်ပါ။');
   if(!address||address.length<3)return showErr('ပို့ရမည့်လိပ်စာ အပြည့်အစုံ ဖြည့်ပါ။');
   if(!slip64)return showErr('ငွေလွှဲပြေစာ (Screenshot) ဓာတ်ပုံ ရွေးပေးပါ။');
   checkVipPhone(phone);
   let orderText='',subAfterProd=0,nonDiscSub=0;
-  const snap=cart.length?cart.slice():[];
+  const snap=cart.slice();
   snap.forEach(c=>{
     const p=getProduct(c.barcode);if(!p)return;
     const pi=getPriceInfo(p),sub=pi.fin*c.qty;
