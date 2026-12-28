@@ -157,10 +157,9 @@
   </div>
 
   <script>
-    // ⚠️ သင့်ရဲ့ Google Apps Script Web App URL အစစ်ကို ဒီနေရာမှာ ထည့်ပါ
-    const PW_API_URL = 'YOUR_APPS_SCRIPT_WEB_APP_URL';
+    const PW_API_URL = 'https://' + 'script.google.com/macros/s/AKfycbzKcweangdgwo4s6dVdnDlrdPAAONSGLqp23gVx6Dz1B2h3yA_dXiSJN020M921J5ze/exec';
+    const SHOP_SEARCH_URL = 'https://' + 'qodhandmade.com/?q=';
 
-    const SHOP_SEARCH_URL = 'https://qodhandmade.com/?q=';
     let pwSessionId = 'sess_' + Date.now();
     let pwHistory = [];
     let selectedPhotoBase64 = '';
@@ -206,7 +205,6 @@
           const card = document.createElement('div');
           card.className = 'item-card';
 
-          // ပစ္စည်းပုံ ပါလာရင် ပြမည်
           if (it.image && String(it.image).startsWith('http')) {
             const thumb = document.createElement('img');
             thumb.src = it.image;
