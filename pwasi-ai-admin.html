@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pwasi AI Dashboard — QOD</title>
+  <style>
+    :root{--pri:#e05688;--pri-l:#ffe8f0;--bg:#fff8fb;--txt:#3d2b33;--mut:#8f727e;--line:#f2e4e9;--ok:#1f9d57;--err:#d6336c}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);padding:16px}
+    .wrap{max-width:1100px;margin:0 auto}
+    .top{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:14px 18px;border-radius:18px;border:1.5px solid var(--line);margin-bottom:14px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+    .tab{border:1.5px solid var(--line);background:#fff;padding:9px 16px;border-radius:14px;font-weight:800;cursor:pointer;color:var(--txt)}
+    .tab.active{background:var(--pri);color:#fff;border-color:var(--pri)}
+    .card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
+    .stat{background:var(--pri-l);padding:14px;border-radius:16px}
+    .stat b{font-size:24px;color:var(--pri);display:block}
+    table{width:100%;border-collapse:collapse;font-size:12.5px}
+    th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+    th{background:#fff8fb;color:var(--pri);font-weight:900}
+    input,textarea{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;font-size:13px;margin-bottom:8px;font-family:inherit}
+    .btn{border:none;border-radius:12px;padding:8px 14px;font-weight:800;cursor:pointer;background:var(--pri);color:#fff}
+    .btn.soft{background:var(--pri-l);color:var(--pri)}
+    .pill{padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800;background:var(--pri-l);color:var(--pri)}
+    .pill.ok{background:#e6f7ee;color:var(--ok)}.pill.err{background:#ffe5ec;color:var(--err)}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h2 style="color:var(--pri)">🤖 Pwasi AI Dashboard</h2>
+    <button class="btn soft" onclick="loadDash()">🔄 Refresh</button>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('overview',this)">📊 Overview</button>
+    <button class="tab" onclick="showTab('unresolved',this)">🚨 Unresolved / Train AI (<span id="unresCnt">0</span>)</button>
+    <button class="tab" onclick="showTab('logs',this)">💬 Chat Logs</button>
+    <button class="tab" onclick="showTab('syns',this)">🔤 Synonyms & FAQ</button>
+  </div>
+
+  <div id="t-overview" class="card">
+    <div class="grid" id="statCards"></div>
+    <h3 style="margin:10px 0 8px">အမေးများဆုံး Category များ</h3>
+    <table><thead><tr><th>Category</th><th>Ask Count</th><th>Solved</th><th>Escalated</th></tr></thead><tbody id="anaBody"></tbody></table>
+  </div>
+
+  <div id="t-unresolved" class="card" style="display:none">
+    <p style="font-size:12.5px;color:var(--mut);margin-bottom:10px">AI မဖြေနိုင်လိုက်တဲ့ မေးခွန်းများနှင့် စိတ်ဆိုးတဲ့ စာများကို ဤနေရာမှ တိုက်ရိုက် ပြန် Train ပေးနိုင်ပါသည်။</p>
+    <table><thead><tr><th>Time</th><th>Customer Message</th><th>Photo</th><th>Category</th><th>Admin Correction (Train AI)</th></tr></thead><tbody id="unresBody"></tbody></table>
+  </div>
+
+  <div id="t-logs" class="card" style="display:none">
+    <table><thead><tr><th>Time</th><th>Message</th><th>Photo</th><th>Category</th><th>AI Reply</th><th>Status</th></tr></thead><tbody id="logsBody"></tbody></table>
+  </div>
+
+  <div id="t-syns" class="card" style="display:none">
+    <h3>+ Synonym အသစ်ထည့်ရန်</h3>
+    <div class="grid">
+      <input id="synKey" placeholder="Standard Keyword (e.g. Resin)" />
+      <input id="synWords" placeholder="Synonyms (e.g. ရီဇင်, ရေဆင်, အကြည်ရည်)" />
+    </div>
+    <button class="btn" onclick="addSyn()">Add Synonym</button>
+    <table style="margin-top:12px"><thead><tr><th>Keyword</th><th>Synonyms</th></tr></thead><tbody id="synBody"></tbody></table>
+  </div>
+</div>
+
+<script>
+const PWASI_API = 'https://script.google.com/macros/s/AKfycbzKcweangdgwo4s6dVdnDlrdPAAONSGLqp23gVx6Dz1B2h3yA_dXiSJN020M921J5ze/exec';
+let data = {};
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function showTab(id,b){
+  ['overview','unresolved','logs','syns'].forEach(t=>document.getElementById('t-'+t).style.display=t===id?'block':'none');
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+}
+async function loadDash(){
+  const r = await fetch(PWASI_API+'?t='+Date.now());
+  data = await r.json();
+  if(!data.ok) return alert(data.error);
+  const logs=data.logs||[], unres=data.unresolved||[], ana=data.analytics||[];
+  const solved=logs.filter(x=>x.status==='SOLVED').length;
+  const rate=logs.length?Math.round((solved/logs.length)*100):0;
+  document.getElementById('unresCnt').textContent=unres.length;
+  document.getElementById('statCards').innerHTML=`
+    <div class="stat">Total Chats<b>${logs.length}</b></div>
+    <div class="stat">AI Solved Rate<b>${rate}%</b></div>
+    <div class="stat">Need Training<b>${unres.length}</b></div>`;
+  document.getElementById('anaBody').innerHTML=ana.map(a=>`<tr><td><b>${esc(a.category)}</b></td><td>${a.askCount}</td><td>${a.solvedCount}</td><td>${a.escalatedCount}</td></tr>`).join('');
+  document.getElementById('unresBody').innerHTML=unres.map(u=>`<tr>
+    <td>${esc(u.time)}</td><td><b>${esc(u.message)}</b><div style="font-size:11px;color:var(--mut)">${esc(u.reason)}</div></td>
+    <td>${u.photoUrl?`<a href="${esc(u.photoUrl)}" target="_blank">View ↗</a>`:'-'}</td>
+    <td>${esc(u.category)}</td>
+    <td><textarea id="cor-${u.row}" rows="2" placeholder="နောက်တစ်ခါ ဒီလိုဖြေပါ..."></textarea>
+    <button class="btn" onclick="trainRow(${u.row},'${esc(u.category)}','${esc(u.message)}')">Train AI</button></td></tr>`).join('');
+  document.getElementById('logsBody').innerHTML=logs.map(l=>`<tr>
+    <td>${esc(l.time)}</td><td>${esc(l.message)}</td><td>${l.photoUrl?`<a href="${esc(l.photoUrl)}" target="_blank">Photo ↗</a>`:'-'}</td>
+    <td>${esc(l.category)}</td><td>${esc(l.reply)}</td>
+    <td><span class="pill ${l.status==='SOLVED'?'ok':'err'}">${esc(l.status)}</span></td></tr>`).join('');
+  document.getElementById('synBody').innerHTML=(data.synonyms||[]).map(s=>`<tr><td><b>${esc(s.keyword)}</b></td><td>${esc(s.synonyms)}</td></tr>`).join('');
+}
+async function trainRow(row,category,trigger){
+  const answer=document.getElementById('cor-'+row).value.trim();
+  if(!answer) return alert('အဖြေမှန် ရေးထည့်ပါ');
+  await fetch(PWASI_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'trainFromUnresolved',row,category,trigger,answer})});
+  alert('✅ Pwasi AI ကို သင်ပေးပြီးပါပြီ'); loadDash();
+}
+async function addSyn(){
+  const keyword=document.getElementById('synKey').value.trim(), synonyms=document.getElementById('synWords').value.trim();
+  if(!keyword||!synonyms) return;
+  await fetch(PWASI_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'addSynonym',keyword,synonyms})});
+  document.getElementById('synKey').value=''; document.getElementById('synWords').value=''; loadDash();
+}
+loadDash();
+</script>
+</body>
+</html>
