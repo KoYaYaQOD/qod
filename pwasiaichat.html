@@ -2,168 +2,324 @@
 <html lang="my">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
-  <meta name="theme-color" content="#ffeaf2" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Pwasi AI — Queen Of Dreamer</title>
   <style>
-    :root{
-      --pri:#f47ca5;--pri-d:#e05688;--pri-l:#ffe8f0;
-      --bg:#fff8fb;--txt:#3d2b33;--mut:#8f727e;--line:#f2e4e9;
+    :root {
+      --pink: #f06292;
+      --pink-dark: #d81b60;
+      --pink-soft: #fff0f5;
+      --border: #f3d6e1;
+      --text: #333;
+      --bg: #fafafa;
     }
-    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-    html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt)}
-    .app{display:flex;flex-direction:column;height:100dvh;max-width:680px;margin:0 auto;background:#fff;box-shadow:0 0 24px rgba(0,0,0,.05)}
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Pyidaungsu", "Noto Sans Myanmar", sans-serif; }
+    body { background: var(--bg); color: var(--text); height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
 
     /* Header */
-    .head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;background:linear-gradient(135deg,#f990b4,#e05688);color:#fff;flex-shrink:0}
-    .h-left{display:flex;align-items:center;gap:10px}
-    .back-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900}
-    .h-title{font-size:16px;font-weight:900;line-height:1.2}
-    .h-sub{font-size:11px;opacity:.9}
+    .header {
+      background: linear-gradient(135deg, #f48fb1, #ec407a);
+      color: #fff; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(236, 64, 122, 0.2); z-index: 10;
+    }
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .back-btn {
+      background: rgba(255,255,255,0.22); border: none; color: #fff; width: 32px; height: 32px;
+      border-radius: 50%; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .title { font-size: 16px; font-weight: 700; line-height: 1.2; }
+    .subtitle { font-size: 11px; opacity: 0.92; }
+    .clear-btn {
+      background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.4); color: #fff;
+      padding: 5px 12px; border-radius: 16px; font-size: 12px; cursor: pointer;
+    }
 
-    /* Quick Reply Chips */
-    .chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#fffafd;border-bottom:1px solid var(--line);flex-shrink:0;scrollbar-width:none}
-    .chips::-webkit-scrollbar{display:none}
-    .chip{flex:0 0 auto;border:1.5px solid #ffd6e5;background:#fff;color:var(--pri-d);border-radius:99px;padding:6px 12px;font-size:11.5px;font-weight:800;cursor:pointer}
-    .chip:active{background:var(--pri-l)}
+    /* Quick Chips */
+    .chips {
+      display: flex; gap: 8px; padding: 10px 12px; overflow-x: auto; background: #fff;
+      border-bottom: 1px solid var(--border); scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto; background: #fff; border: 1px solid var(--border); border-radius: 18px;
+      padding: 6px 12px; font-size: 12px; color: #555; cursor: pointer; white-space: nowrap;
+      transition: 0.15s;
+    }
+    .chip:active { background: var(--pink-soft); border-color: var(--pink); }
 
     /* Chat Area */
-    .msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
-    .m{max-width:85%;padding:10px 13px;border-radius:16px;font-size:13.5px;line-height:1.5;word-wrap:break-word}
-    .m.user{align-self:flex-end;background:linear-gradient(135deg,#f990b4,#e05688);color:#fff;border-bottom-right-radius:4px}
-    .m.ai{align-self:flex-start;background:#fff;border:1.5px solid var(--line);color:var(--txt);border-bottom-left-radius:4px}
-    .m img.prev{max-width:180px;border-radius:10px;margin-top:6px;display:block}
-    .item-card{background:#fff5f8;border:1px solid #ffd6e5;border-radius:12px;padding:9px 10px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
-    .item-btn{border:none;background:var(--pri-d);color:#fff;border-radius:10px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;text-decoration:none}
+    .chat-box {
+      flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .msg {
+      max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.6;
+      word-wrap: break-word; white-space: pre-wrap; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .msg.user {
+      align-self: flex-end; background: linear-gradient(135deg, #f06292, #ec407a); color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg.bot {
+      align-self: flex-start; background: #fff; color: var(--text); border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+    .msg img.chat-photo {
+      max-width: 200px; border-radius: 10px; display: block; margin-bottom: 6px;
+    }
 
-    /* Footer */
-    .photo-bar{display:none;align-items:center;gap:8px;padding:6px 12px;background:#fff5f8;border-top:1px solid var(--line);font-size:12px;color:var(--pri-d);font-weight:700}
-    .photo-bar.show{display:flex}
-    .foot{display:flex;gap:8px;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1.5px solid var(--line);flex-shrink:0}
-    .icon-btn{width:40px;height:40px;border-radius:12px;border:1.5px solid #ffd6e5;background:var(--pri-l);font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
-    .in{flex:1;border:1.5px solid #efd6df;border-radius:14px;padding:10px 13px;font-size:13.5px;outline:none;font-family:inherit}
-    .in:focus{border-color:var(--pri-d)}
-    .send-btn{border:none;border-radius:14px;background:linear-gradient(135deg,#f990b4,#e05688);color:#fff;padding:10px 16px;font-size:13px;font-weight:800;cursor:pointer;flex-shrink:0}
-    .send-btn:disabled{opacity:.6}
+    /* Product Cards inside Bot Reply */
+    .items-wrap { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .item-card {
+      background: var(--pink-soft); border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .item-info { flex: 1; min-width: 0; }
+    .item-name { font-size: 13px; font-weight: 600; color: #333; line-height: 1.3; }
+    .item-price { font-size: 12px; color: #777; margin-top: 2px; }
+    .shop-btn {
+      background: var(--pink); color: #fff; border: none; border-radius: 16px; padding: 6px 12px;
+      font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap;
+    }
+
+    /* Photo Preview Bar */
+    .preview-bar {
+      display: none; align-items: center; gap: 10px; padding: 8px 12px; background: #fff;
+      border-top: 1px solid var(--border);
+    }
+    .preview-bar img { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+    .preview-remove {
+      background: #eee; border: none; border-radius: 50%; width: 22px; height: 22px; cursor: pointer; font-size: 12px;
+    }
+
+    /* Input Bar */
+    .input-bar {
+      display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #fff;
+      border-top: 1px solid var(--border); padding-bottom: max(10px, env(safe-area-inset-bottom));
+    }
+    .photo-btn {
+      background: var(--pink-soft); border: 1px solid var(--border); color: var(--pink-dark);
+      width: 38px; height: 38px; border-radius: 50%; font-size: 18px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .in {
+      flex: 1; border: 1px solid var(--border); border-radius: 20px; padding: 9px 14px;
+      font-size: 14px; outline: none; background: #fff;
+    }
+    .in:focus { border-color: var(--pink); }
+    .send-btn {
+      background: var(--pink); color: #fff; border: none; border-radius: 20px; padding: 9px 16px;
+      font-size: 14px; font-weight: 600; cursor: pointer; flex-shrink: 0;
+    }
+    .send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
   </style>
 </head>
 <body>
-<div class="app">
-  <div class="head">
-    <div class="h-left">
-      <a href="./index.html" class="back-btn" title="Shop သို့ ပြန်သွားရန်">←</a>
+
+  <div class="header">
+    <div class="header-left">
+      <button class="back-btn" onclick="history.back()" aria-label="Back">←</button>
       <div>
-        <div class="h-title">✨ Pwasi AI</div>
-        <div class="h-sub">Queen Of Dreamer Shopping Assistant</div>
+        <div class="title">✨ Pwasi AI</div>
+        <div class="subtitle">Queen Of Dreamer Shopping Assistant</div>
       </div>
     </div>
-    <button onclick="clearChat()" style="border:none;background:rgba(255,255,255,.22);color:#fff;border-radius:10px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer">Clear</button>
+    <button class="clear-btn" onclick="pwClear()">Clear</button>
   </div>
 
   <div class="chips">
-    <button class="chip" onclick="quickSend('Moru Doll လုပ်ချင်လို့ ဘာတွေ လိုမလဲ?')">🧸 Moru Doll Kit</button>
-    <button class="chip" onclick="quickSend('ငွေ ၂၀,၀၀၀ ကျပ် Budget နဲ့ လက်ဆောင်လုပ်ဖို့ တွဲပေးပါ')">🎁 20,000 Budget</button>
-    <button class="chip" onclick="quickSend('UV Resin မခြောက်ဘဲ စေးကပ်နေလို့ ဘယ်လိုလုပ်ရမလဲ?')">🛠️ Resin Error</button>
-    <button class="chip" onclick="quickSend('Delivery ဘယ်လိုပို့လဲ၊ ဖွင့်ချိန်နဲ့ ဆိုင်လိပ်စာ ပြောပြပါ')">🚚 Deli & လိပ်စာ</button>
-    <button class="chip" onclick="quickSend('VIP Discount ဘယ်လိုရမလဲ?')">💎 VIP Discount</button>
+    <button class="chip" onclick="pwSend('Moru Doll လုပ်ချင်လို့ ဘာတွေလိုမလဲ?')">🧸 Moru Doll Kit</button>
+    <button class="chip" onclick="pwSend('၂၀,၀၀၀ ကျပ် Budget နဲ့ ဘာလုပ်လို့ရလဲ?')">🎁 20,000 Budget</button>
+    <button class="chip" onclick="pwSend('UV Resin မခြောက်ဘဲ စေးကပ်နေလို့ ဘယ်လိုလုပ်ရမလဲ?')">🛠 Resin Error</button>
+    <button class="chip" onclick="pwSend('Delivery ဘယ်လိုပို့လဲ၊ ဖွင့်ချိန်နဲ့ ဆိုင်လိပ်စာ ပြောပြပါ')">🚚 Deli & လိပ်စာ</button>
+    <button class="chip" onclick="pwSend('VIP Discount ဘယ်လိုရမလဲ?')">💎 VIP Discount</button>
   </div>
 
-  <div class="msgs" id="pwMsgs">
-    <div class="m ai">မင်္ဂလာပါရှင့် ✨ Pwasi AI ပါ။ ဘယ် Handmade လေး လုပ်ချင်လဲ၊ ဘတ်ဂျက် ဘယ်လောက်သုံးချင်လဲ၊ ဒါမှမဟုတ် ပစ္စည်းပုံလေး ပို့ပြီး မေးလို့ရပါတယ်နော် 💕</div>
+  <div id="chatBox" class="chat-box"></div>
+
+  <div id="previewBar" class="preview-bar">
+    <img id="previewImg" src="" alt="preview" />
+    <span style="font-size:12px;color:#666;flex:1;">ပုံပူးတွဲထားပါတယ်</span>
+    <button class="preview-remove" onclick="clearPhoto()">✕</button>
   </div>
 
-  <div class="photo-bar" id="photoBar">
-    <span>📷 ပုံတစ်ပုံ ရွေးထားပါသည်</span>
-    <button onclick="clearPhoto()" style="border:none;background:none;color:#d6336c;font-weight:900;cursor:pointer;margin-left:auto">✕ ဖယ်မည်</button>
+  <div class="input-bar">
+    <button class="photo-btn" onclick="document.getElementById('fileIn').click()" title="ပုံပို့ရန်">📷</button>
+    <input type="file" id="fileIn" accept="image/*" style="display:none" onchange="handlePhoto(this)" />
+    <input
+      type="text"
+      id="pwIn"
+      class="in"
+      placeholder="မေးခွန်းရိုက်ပါ..."
+      autocomplete="off"
+      onkeydown="if(event.key==='Enter' && !event.isComposing && event.keyCode!==229){ event.preventDefault(); pwSend(); }"
+    />
+    <button id="sendBtn" class="send-btn" onclick="pwSend()">ပို့</button>
   </div>
 
-  <div class="foot">
-    <label class="icon-btn" title="ဓာတ်ပုံပို့ရန်">
-      📷<input type="file" id="pwFile" accept="image/*" style="display:none" onchange="pickPhoto(this)" />
-    </label>
-    <input type="text" id="pwIn" class="in" placeholder="မေးခွန်းရိုက်ပါ..." onkeydown="if(event.key==='Enter')pwSend()" />
-    <button class="send-btn" id="pwSendBtn" onclick="pwSend()">ပို့</button>
-  </div>
-</div>
+  <script>
+    // ⚠️ ဒီနေရာမှာ သင့်ရဲ့ Google Apps Script Web App URL အစစ်ကို ထည့်ပါ
+    const PW_API_URL = 'YOUR_APPS_SCRIPT_WEB_APP_URL';
 
-<script>
-const PWASI_API = 'https://script.google.com/macros/s/AKfycbzKcweangdgwo4s6dVdnDlrdPAAONSGLqp23gVx6Dz1B2h3yA_dXiSJN020M921J5ze/exec';
-let pwHistory = [], pwPhoto64 = '';
+    const SHOP_SEARCH_URL = 'https://qodhandmade.com/?q=';
+    let pwSessionId = 'sess_' + Date.now();
+    let pwHistory = [];
+    let selectedPhotoBase64 = '';
+    let selectedPhotoMime = 'image/jpeg';
+    let pwBusy = false;
 
-function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function clearChat(){
-  pwHistory = [];
-  document.getElementById('pwMsgs').innerHTML = '<div class="m ai">စကားဝိုင်းအသစ် စလိုက်ပါပြီရှင့် ✨ ဘာများ ကူညီပေးရမလဲနော်?</div>';
-}
-function clearPhoto(){
-  pwPhoto64 = '';
-  document.getElementById('pwFile').value = '';
-  document.getElementById('photoBar').classList.remove('show');
-}
-function pickPhoto(inp){
-  const f = inp.files && inp.files[0]; if(!f) return;
-  const r = new FileReader();
-  r.onload = e => {
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas');
-      let w = img.width, h = img.height, max = 640;
-      if(w > h && w > max){ h = Math.round(h * max / w); w = max; }
-      else if(h > max){ w = Math.round(w * max / h); h = max; }
-      c.width = w; c.height = h;
-      c.getContext('2d').drawImage(img, 0, 0, w, h);
-      pwPhoto64 = c.toDataURL('image/jpeg', 0.65);
-      document.getElementById('photoBar').classList.add('show');
-    };
-    img.src = e.target.result;
-  };
-  r.readAsDataURL(f);
-}
-function quickSend(txt){
-  document.getElementById('pwIn').value = txt;
-  pwSend();
-}
-async function pwSend(){
-  const inp = document.getElementById('pwIn'), btn = document.getElementById('pwSendBtn');
-  const msg = inp.value.trim();
-  if(!msg && !pwPhoto64) return;
-  const box = document.getElementById('pwMsgs');
-  const imgTag = pwPhoto64 ? `<img class="prev" src="${pwPhoto64}" alt="photo"/>` : '';
-  box.innerHTML += `<div class="m user">${esc(msg || 'ဓာတ်ပုံပို့ထားပါသည်')}${imgTag}</div>`;
-  const sendPhoto = pwPhoto64;
-  inp.value = ''; clearPhoto(); btn.disabled = true;
-  const loadId = 'pwL-' + Date.now();
-  box.innerHTML += `<div class="m ai" id="${loadId}">စဉ်းစားပေးနေပါတယ်ရှင့်...</div>`;
-  box.scrollTop = box.scrollHeight;
+    const chatBox = document.getElementById('chatBox');
 
-  try{
-    const res = await fetch(PWASI_API, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'chat', message: msg, photoBase64: sendPhoto, history: pwHistory.slice(-6) })
-    });
-    const j = await res.json();
-    document.getElementById(loadId)?.remove();
-    if(!j.ok){
-      box.innerHTML += `<div class="m ai">အဆင်မပြေဖြစ်သွားပါတယ်ရှင့်။ ခဏနေ ပြန်ကြိုးစားကြည့်ပါနော်။</div>`;
-      return;
+    function initWelcome() {
+      chatBox.innerHTML = '';
+      addMsg('bot', 'မင်္ဂလာပါရှင့် ✨ Pwasi AI ပါ။ ဘယ် Handmade လေး လုပ်ချင်လဲ၊ ဘတ်ဂျက် ဘယ်လောက်သုံးချင်လဲ၊ ဒါမှမဟုတ် ပစ္စည်းပုံလေး ပို့ပြီး မေးလို့ရပါတယ်နော် 💕');
     }
-    const itemsHtml = (j.suggestedItems || []).map(it =>
-      `<div class="item-card">
-        <span><b>${esc(it.name)}</b><br><small style="color:#8f727e">${(it.unitPrice||0).toLocaleString()} MMK</small></span>
-        <a class="item-btn" href="./index.html?q=${encodeURIComponent(it.name)}">Shop ကြည့်ရန်</a>
-      </div>`
-    ).join('');
-    box.innerHTML += `<div class="m ai">${esc(j.reply).replace(/\n/g,'<br>')}${itemsHtml}</div>`;
-    pwHistory.push({ role: 'user', text: msg }, { role: 'model', text: j.reply });
-    box.scrollTop = box.scrollHeight;
-  }catch(e){
-    document.getElementById(loadId)?.remove();
-    box.innerHTML += `<div class="m ai">ချိတ်ဆက်မှု အခက်အခဲရှိနေပါတယ်ရှင့်။</div>`;
-  }finally{
-    btn.disabled = false;
-  }
-}
-</script>
+
+    function pwClear() {
+      pwHistory = [];
+      pwSessionId = 'sess_' + Date.now();
+      clearPhoto();
+      chatBox.innerHTML = '';
+      addMsg('bot', 'စကားဝိုင်းအသစ် စလိုက်ပါပြီရှင့် ✨ ဘာများ ကူညီပေးရမလဲနော်?');
+    }
+
+    function addMsg(role, text, items, photoDataUrl) {
+      const div = document.createElement('div');
+      div.className = 'msg ' + role;
+
+      if (photoDataUrl) {
+        const img = document.createElement('img');
+        img.src = photoDataUrl;
+        img.className = 'chat-photo';
+        div.appendChild(img);
+      }
+
+      if (text) {
+        const txt = document.createElement('div');
+        txt.textContent = text;
+        div.appendChild(txt);
+      }
+
+      if (Array.isArray(items) && items.length > 0) {
+        const wrap = document.createElement('div');
+        wrap.className = 'items-wrap';
+        items.forEach(it => {
+          const card = document.createElement('div');
+          card.className = 'item-card';
+
+          const info = document.createElement('div');
+          info.className = 'item-info';
+
+          const nameEl = document.createElement('div');
+          nameEl.className = 'item-name';
+          nameEl.textContent = it.name || 'Product';
+
+          const priceEl = document.createElement('div');
+          priceEl.className = 'item-price';
+          const priceNum = Number(it.unitPrice || 0);
+          priceEl.textContent = priceNum > 0 ? priceNum.toLocaleString() + ' MMK' : '';
+
+          info.appendChild(nameEl);
+          info.appendChild(priceEl);
+
+          const btn = document.createElement('a');
+          btn.className = 'shop-btn';
+          btn.textContent = 'Shop ကြည့်ရန်';
+          btn.href = SHOP_SEARCH_URL + encodeURIComponent(it.barcode || it.name || '');
+          btn.target = '_blank';
+          btn.rel = 'noopener';
+
+          card.appendChild(info);
+          card.appendChild(btn);
+          wrap.appendChild(card);
+        });
+        div.appendChild(wrap);
+      }
+
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      return div;
+    }
+
+    function handlePhoto(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      selectedPhotoMime = file.type || 'image/jpeg';
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        selectedPhotoBase64 = e.target.result;
+        document.getElementById('previewImg').src = selectedPhotoBase64;
+        document.getElementById('previewBar').style.display = 'flex';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearPhoto() {
+      selectedPhotoBase64 = '';
+      selectedPhotoMime = 'image/jpeg';
+      const fileIn = document.getElementById('fileIn');
+      if (fileIn) fileIn.value = '';
+      document.getElementById('previewBar').style.display = 'none';
+    }
+
+    async function pwSend(presetText) {
+      if (pwBusy) return;
+
+      const inp = document.getElementById('pwIn');
+      const sendBtn = document.getElementById('sendBtn');
+      const rawText = typeof presetText === 'string' ? presetText : (inp ? inp.value : '');
+      const text = rawText.trim();
+      const photoToSend = selectedPhotoBase64;
+      const mimeToSend = selectedPhotoMime;
+
+      if (!text && !photoToSend) return;
+
+      pwBusy = true;
+      if (sendBtn) sendBtn.disabled = true;
+
+      if (inp && typeof presetText !== 'string') {
+        inp.value = '';
+        inp.blur(); // မြန်မာစာ IME composition ကို ချက်ချင်း ဖြတ်ပေးရန်
+      }
+
+      addMsg('user', text, [], photoToSend);
+      if (photoToSend) clearPhoto();
+
+      const loadingEl = addMsg('bot', 'စဉ်းစားပေးနေပါတယ်ရှင့်...');
+
+      try {
+        const res = await fetch(PW_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'chat',
+            sessionId: pwSessionId,
+            customerName: 'Guest',
+            message: text,
+            history: pwHistory.slice(-6),
+            photoBase64: photoToSend,
+            photoMime: mimeToSend
+          })
+        });
+
+        const data = await res.json();
+        if (loadingEl && loadingEl.remove) loadingEl.remove();
+
+        const replyText = (data && data.reply) ? data.reply : 'အဆင်မပြေဖြစ်သွားပါတယ်ရှင့်။ ခဏနေ ပြန်ကြိုးစားကြည့်ပါနော်။';
+        addMsg('bot', replyText, (data && data.suggestedItems) || []);
+
+        pwHistory.push({ role: 'user', text: text || '[Photo]' });
+        pwHistory.push({ role: 'model', text: replyText });
+      } catch (err) {
+        if (loadingEl && loadingEl.remove) loadingEl.remove();
+        addMsg('bot', 'ချိတ်ဆက်မှု အဆင်မပြေဖြစ်သွားပါတယ်ရှင့်။ ခဏနေ ပြန်ကြိုးစားကြည့်ပါနော်။');
+      } finally {
+        pwBusy = false;
+        if (sendBtn) sendBtn.disabled = false;
+      }
+    }
+
+    initWelcome();
+  </script>
 </body>
 </html>
