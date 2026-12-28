@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="theme-color" content="#ffeaf2" />
+  <title>Pwasi AI — Queen Of Dreamer</title>
+  <style>
+    :root{
+      --pri:#f47ca5;--pri-d:#e05688;--pri-l:#ffe8f0;
+      --bg:#fff8fb;--txt:#3d2b33;--mut:#8f727e;--line:#f2e4e9;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt)}
+    .app{display:flex;flex-direction:column;height:100dvh;max-width:680px;margin:0 auto;background:#fff;box-shadow:0 0 24px rgba(0,0,0,.05)}
+
+    /* Header */
+    .head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;background:linear-gradient(135deg,#f990b4,#e05688);color:#fff;flex-shrink:0}
+    .h-left{display:flex;align-items:center;gap:10px}
+    .back-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900}
+    .h-title{font-size:16px;font-weight:900;line-height:1.2}
+    .h-sub{font-size:11px;opacity:.9}
+
+    /* Quick Reply Chips */
+    .chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#fffafd;border-bottom:1px solid var(--line);flex-shrink:0;scrollbar-width:none}
+    .chips::-webkit-scrollbar{display:none}
+    .chip{flex:0 0 auto;border:1.5px solid #ffd6e5;background:#fff;color:var(--pri-d);border-radius:99px;padding:6px 12px;font-size:11.5px;font-weight:800;cursor:pointer}
+    .chip:active{background:var(--pri-l)}
+
+    /* Chat Area */
+    .msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+    .m{max-width:85%;padding:10px 13px;border-radius:16px;font-size:13.5px;line-height:1.5;word-wrap:break-word}
+    .m.user{align-self:flex-end;background:linear-gradient(135deg,#f990b4,#e05688);color:#fff;border-bottom-right-radius:4px}
+    .m.ai{align-self:flex-start;background:#fff;border:1.5px solid var(--line);color:var(--txt);border-bottom-left-radius:4px}
+    .m img.prev{max-width:180px;border-radius:10px;margin-top:6px;display:block}
+    .item-card{background:#fff5f8;border:1px solid #ffd6e5;border-radius:12px;padding:9px 10px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
+    .item-btn{border:none;background:var(--pri-d);color:#fff;border-radius:10px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;text-decoration:none}
+
+    /* Footer */
+    .photo-bar{display:none;align-items:center;gap:8px;padding:6px 12px;background:#fff5f8;border-top:1px solid var(--line);font-size:12px;color:var(--pri-d);font-weight:700}
+    .photo-bar.show{display:flex}
+    .foot{display:flex;gap:8px;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1.5px solid var(--line);flex-shrink:0}
+    .icon-btn{width:40px;height:40px;border-radius:12px;border:1.5px solid #ffd6e5;background:var(--pri-l);font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+    .in{flex:1;border:1.5px solid #efd6df;border-radius:14px;padding:10px 13px;font-size:13.5px;outline:none;font-family:inherit}
+    .in:focus{border-color:var(--pri-d)}
+    .send-btn{border:none;border-radius:14px;background:linear-gradient(135deg,#f990b4,#e05688);color:#fff;padding:10px 16px;font-size:13px;font-weight:800;cursor:pointer;flex-shrink:0}
+    .send-btn:disabled{opacity:.6}
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="head">
+    <div class="h-left">
+      <a href="./index.html" class="back-btn" title="Shop သို့ ပြန်သွားရန်">←</a>
+      <div>
+        <div class="h-title">✨ Pwasi AI</div>
+        <div class="h-sub">Queen Of Dreamer Shopping Assistant</div>
+      </div>
+    </div>
+    <button onclick="clearChat()" style="border:none;background:rgba(255,255,255,.22);color:#fff;border-radius:10px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer">Clear</button>
+  </div>
+
+  <div class="chips">
+    <button class="chip" onclick="quickSend('Moru Doll လုပ်ချင်လို့ ဘာတွေ လိုမလဲ?')">🧸 Moru Doll Kit</button>
+    <button class="chip" onclick="quickSend('ငွေ ၂၀,၀၀၀ ကျပ် Budget နဲ့ လက်ဆောင်လုပ်ဖို့ တွဲပေးပါ')">🎁 20,000 Budget</button>
+    <button class="chip" onclick="quickSend('UV Resin မခြောက်ဘဲ စေးကပ်နေလို့ ဘယ်လိုလုပ်ရမလဲ?')">🛠️ Resin Error</button>
+    <button class="chip" onclick="quickSend('Delivery ဘယ်လိုပို့လဲ၊ ဖွင့်ချိန်နဲ့ ဆိုင်လိပ်စာ ပြောပြပါ')">🚚 Deli & လိပ်စာ</button>
+    <button class="chip" onclick="quickSend('VIP Discount ဘယ်လိုရမလဲ?')">💎 VIP Discount</button>
+  </div>
+
+  <div class="msgs" id="pwMsgs">
+    <div class="m ai">မင်္ဂလာပါရှင့် ✨ Pwasi AI ပါ။ ဘယ် Handmade လေး လုပ်ချင်လဲ၊ ဘတ်ဂျက် ဘယ်လောက်သုံးချင်လဲ၊ ဒါမှမဟုတ် ပစ္စည်းပုံလေး ပို့ပြီး မေးလို့ရပါတယ်နော် 💕</div>
+  </div>
+
+  <div class="photo-bar" id="photoBar">
+    <span>📷 ပုံတစ်ပုံ ရွေးထားပါသည်</span>
+    <button onclick="clearPhoto()" style="border:none;background:none;color:#d6336c;font-weight:900;cursor:pointer;margin-left:auto">✕ ဖယ်မည်</button>
+  </div>
+
+  <div class="foot">
+    <label class="icon-btn" title="ဓာတ်ပုံပို့ရန်">
+      📷<input type="file" id="pwFile" accept="image/*" style="display:none" onchange="pickPhoto(this)" />
+    </label>
+    <input type="text" id="pwIn" class="in" placeholder="မေးခွန်းရိုက်ပါ..." onkeydown="if(event.key==='Enter')pwSend()" />
+    <button class="send-btn" id="pwSendBtn" onclick="pwSend()">ပို့</button>
+  </div>
+</div>
+
+<script>
+const PWASI_API = 'https://script.google.com/macros/s/AKfycbzKcweangdgwo4s6dVdnDlrdPAAONSGLqp23gVx6Dz1B2h3yA_dXiSJN020M921J5ze/exec';
+let pwHistory = [], pwPhoto64 = '';
+
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function clearChat(){
+  pwHistory = [];
+  document.getElementById('pwMsgs').innerHTML = '<div class="m ai">စကားဝိုင်းအသစ် စလိုက်ပါပြီရှင့် ✨ ဘာများ ကူညီပေးရမလဲနော်?</div>';
+}
+function clearPhoto(){
+  pwPhoto64 = '';
+  document.getElementById('pwFile').value = '';
+  document.getElementById('photoBar').classList.remove('show');
+}
+function pickPhoto(inp){
+  const f = inp.files && inp.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      let w = img.width, h = img.height, max = 640;
+      if(w > h && w > max){ h = Math.round(h * max / w); w = max; }
+      else if(h > max){ w = Math.round(w * max / h); h = max; }
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      pwPhoto64 = c.toDataURL('image/jpeg', 0.65);
+      document.getElementById('photoBar').classList.add('show');
+    };
+    img.src = e.target.result;
+  };
+  r.readAsDataURL(f);
+}
+function quickSend(txt){
+  document.getElementById('pwIn').value = txt;
+  pwSend();
+}
+async function pwSend(){
+  const inp = document.getElementById('pwIn'), btn = document.getElementById('pwSendBtn');
+  const msg = inp.value.trim();
+  if(!msg && !pwPhoto64) return;
+  const box = document.getElementById('pwMsgs');
+  const imgTag = pwPhoto64 ? `<img class="prev" src="${pwPhoto64}" alt="photo"/>` : '';
+  box.innerHTML += `<div class="m user">${esc(msg || 'ဓာတ်ပုံပို့ထားပါသည်')}${imgTag}</div>`;
+  const sendPhoto = pwPhoto64;
+  inp.value = ''; clearPhoto(); btn.disabled = true;
+  const loadId = 'pwL-' + Date.now();
+  box.innerHTML += `<div class="m ai" id="${loadId}">စဉ်းစားပေးနေပါတယ်ရှင့်...</div>`;
+  box.scrollTop = box.scrollHeight;
+
+  try{
+    const res = await fetch(PWASI_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'chat', message: msg, photoBase64: sendPhoto, history: pwHistory.slice(-6) })
+    });
+    const j = await res.json();
+    document.getElementById(loadId)?.remove();
+    if(!j.ok){
+      box.innerHTML += `<div class="m ai">အဆင်မပြေဖြစ်သွားပါတယ်ရှင့်။ ခဏနေ ပြန်ကြိုးစားကြည့်ပါနော်။</div>`;
+      return;
+    }
+    const itemsHtml = (j.suggestedItems || []).map(it =>
+      `<div class="item-card">
+        <span><b>${esc(it.name)}</b><br><small style="color:#8f727e">${(it.unitPrice||0).toLocaleString()} MMK</small></span>
+        <a class="item-btn" href="./index.html?q=${encodeURIComponent(it.name)}">Shop ကြည့်ရန်</a>
+      </div>`
+    ).join('');
+    box.innerHTML += `<div class="m ai">${esc(j.reply).replace(/\n/g,'<br>')}${itemsHtml}</div>`;
+    pwHistory.push({ role: 'user', text: msg }, { role: 'model', text: j.reply });
+    box.scrollTop = box.scrollHeight;
+  }catch(e){
+    document.getElementById(loadId)?.remove();
+    box.innerHTML += `<div class="m ai">ချိတ်ဆက်မှု အခက်အခဲရှိနေပါတယ်ရှင့်။</div>`;
+  }finally{
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
