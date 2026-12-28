@@ -16,7 +16,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Pyidaungsu", "Noto Sans Myanmar", sans-serif; }
     body { background: var(--bg); color: var(--text); height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
 
-    /* Header */
     .header {
       background: linear-gradient(135deg, #f48fb1, #ec407a);
       color: #fff; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
@@ -34,7 +33,6 @@
       padding: 5px 12px; border-radius: 16px; font-size: 12px; cursor: pointer;
     }
 
-    /* Quick Chips */
     .chips {
       display: flex; gap: 8px; padding: 10px 12px; overflow-x: auto; background: #fff;
       border-bottom: 1px solid var(--border); scrollbar-width: none;
@@ -43,17 +41,15 @@
     .chip {
       flex: 0 0 auto; background: #fff; border: 1px solid var(--border); border-radius: 18px;
       padding: 6px 12px; font-size: 12px; color: #555; cursor: pointer; white-space: nowrap;
-      transition: 0.15s;
     }
     .chip:active { background: var(--pink-soft); border-color: var(--pink); }
 
-    /* Chat Area */
     .chat-box {
       flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 12px;
       -webkit-overflow-scrolling: touch;
     }
     .msg {
-      max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.6;
+      max-width: 88%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.6;
       word-wrap: break-word; white-space: pre-wrap; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
     .msg.user {
@@ -68,21 +64,24 @@
       max-width: 200px; border-radius: 10px; display: block; margin-bottom: 6px;
     }
 
-    /* Product Cards inside Bot Reply */
+    /* Product Cards with Thumbnail Photo */
     .items-wrap { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .item-card {
       background: var(--pink-soft); border: 1px solid var(--border); border-radius: 12px;
-      padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px; display: flex; align-items: center; gap: 10px;
+    }
+    .item-thumb {
+      width: 54px; height: 54px; border-radius: 8px; object-fit: cover; background: #fff;
+      border: 1px solid var(--border); flex-shrink: 0;
     }
     .item-info { flex: 1; min-width: 0; }
     .item-name { font-size: 13px; font-weight: 600; color: #333; line-height: 1.3; }
-    .item-price { font-size: 12px; color: #777; margin-top: 2px; }
+    .item-price { font-size: 12px; font-weight: 700; color: var(--pink-dark); margin-top: 3px; }
     .shop-btn {
       background: var(--pink); color: #fff; border: none; border-radius: 16px; padding: 6px 12px;
-      font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap;
+      font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap; flex-shrink: 0;
     }
 
-    /* Photo Preview Bar */
     .preview-bar {
       display: none; align-items: center; gap: 10px; padding: 8px 12px; background: #fff;
       border-top: 1px solid var(--border);
@@ -92,7 +91,6 @@
       background: #eee; border: none; border-radius: 50%; width: 22px; height: 22px; cursor: pointer; font-size: 12px;
     }
 
-    /* Input Bar */
     .input-bar {
       display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #fff;
       border-top: 1px solid var(--border); padding-bottom: max(10px, env(safe-area-inset-bottom));
@@ -128,6 +126,7 @@
   </div>
 
   <div class="chips">
+    <button class="chip" onclick="pwSend('Resin လုပ်ချင်တာ ဘာလေးတွေ လိုမလဲရှင့်?')">✨ Resin စလုပ်မယ်</button>
     <button class="chip" onclick="pwSend('Moru Doll လုပ်ချင်လို့ ဘာတွေလိုမလဲ?')">🧸 Moru Doll Kit</button>
     <button class="chip" onclick="pwSend('၂၀,၀၀၀ ကျပ် Budget နဲ့ ဘာလုပ်လို့ရလဲ?')">🎁 20,000 Budget</button>
     <button class="chip" onclick="pwSend('UV Resin မခြောက်ဘဲ စေးကပ်နေလို့ ဘယ်လိုလုပ်ရမလဲ?')">🛠 Resin Error</button>
@@ -158,7 +157,7 @@
   </div>
 
   <script>
-    // ⚠️ ဒီနေရာမှာ သင့်ရဲ့ Google Apps Script Web App URL အစစ်ကို ထည့်ပါ
+    // ⚠️ သင့်ရဲ့ Google Apps Script Web App URL အစစ်ကို ဒီနေရာမှာ ထည့်ပါ
     const PW_API_URL = 'YOUR_APPS_SCRIPT_WEB_APP_URL';
 
     const SHOP_SEARCH_URL = 'https://qodhandmade.com/?q=';
@@ -206,6 +205,16 @@
         items.forEach(it => {
           const card = document.createElement('div');
           card.className = 'item-card';
+
+          // ပစ္စည်းပုံ ပါလာရင် ပြမည်
+          if (it.image && String(it.image).startsWith('http')) {
+            const thumb = document.createElement('img');
+            thumb.src = it.image;
+            thumb.className = 'item-thumb';
+            thumb.alt = it.name || '';
+            thumb.onerror = function () { this.style.display = 'none'; };
+            card.appendChild(thumb);
+          }
 
           const info = document.createElement('div');
           info.className = 'item-info';
@@ -279,7 +288,7 @@
 
       if (inp && typeof presetText !== 'string') {
         inp.value = '';
-        inp.blur(); // မြန်မာစာ IME composition ကို ချက်ချင်း ဖြတ်ပေးရန်
+        inp.blur();
       }
 
       addMsg('user', text, [], photoToSend);
