@@ -10,7 +10,7 @@
       --pink-dark: #d81b60;
       --pink-soft: #fff0f5;
       --border: #f3d6e1;
-      --text: #333;
+      --text: #3d2b33;
       --bg: #fafafa;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Pyidaungsu", "Noto Sans Myanmar", sans-serif; }
@@ -28,9 +28,15 @@
     }
     .title { font-size: 16px; font-weight: 700; line-height: 1.2; }
     .subtitle { font-size: 11px; opacity: 0.92; }
+    .header-right { display: flex; align-items: center; gap: 8px; }
+    .cart-pill {
+      position: relative; background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.45);
+      color: #fff; padding: 5px 11px; border-radius: 16px; font-size: 12px; font-weight: 700;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    }
     .clear-btn {
       background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.4); color: #fff;
-      padding: 5px 12px; border-radius: 16px; font-size: 12px; cursor: pointer;
+      padding: 5px 10px; border-radius: 16px; font-size: 12px; cursor: pointer;
     }
 
     .chips {
@@ -49,7 +55,7 @@
       -webkit-overflow-scrolling: touch;
     }
     .msg {
-      max-width: 88%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.6;
+      max-width: 90%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.6;
       word-wrap: break-word; white-space: pre-wrap; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
     .msg.user {
@@ -64,23 +70,56 @@
       max-width: 200px; border-radius: 10px; display: block; margin-bottom: 6px;
     }
 
-    /* Product Cards with Thumbnail Photo */
+    .retry-box {
+      margin-top: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .retry-btn {
+      background: linear-gradient(135deg, #f990b4, #e85d8e); color: #fff; border: none;
+      border-radius: 18px; padding: 7px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .retry-btn:active { transform: scale(0.95); }
+
+    .tag-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px;
+    }
+    .tag-card {
+      background: var(--pink-soft); border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .tag-card img {
+      width: 100%; height: 100px; object-fit: cover; border-radius: 8px; background: #fff;
+      border: 1px solid var(--border);
+    }
+    .tag-title { font-size: 12px; font-weight: 700; color: var(--pink-dark); line-height: 1.3; }
+    .tag-sub { font-size: 11px; color: #777; }
+    .more-color-btn {
+      background: #fff; color: var(--pink-dark); border: 1.5px solid var(--pink);
+      border-radius: 14px; padding: 6px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+      text-align: center; line-height: 1.3;
+    }
+    .more-color-btn:active { background: var(--pink); color: #fff; }
+
     .items-wrap { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .item-card {
       background: var(--pink-soft); border: 1px solid var(--border); border-radius: 12px;
       padding: 8px; display: flex; align-items: center; gap: 10px;
     }
     .item-thumb {
-      width: 54px; height: 54px; border-radius: 8px; object-fit: cover; background: #fff;
+      width: 56px; height: 56px; border-radius: 8px; object-fit: cover; background: #fff;
       border: 1px solid var(--border); flex-shrink: 0;
     }
     .item-info { flex: 1; min-width: 0; }
-    .item-name { font-size: 13px; font-weight: 600; color: #333; line-height: 1.3; }
-    .item-price { font-size: 12px; font-weight: 700; color: var(--pink-dark); margin-top: 3px; }
-    .shop-btn {
-      background: var(--pink); color: #fff; border: none; border-radius: 16px; padding: 6px 12px;
-      font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap; flex-shrink: 0;
+    .item-name { font-size: 12.5px; font-weight: 700; color: #333; line-height: 1.3; }
+    .item-price { font-size: 12px; font-weight: 800; color: var(--pink-dark); margin-top: 2px; }
+    .item-stock { font-size: 10.5px; color: #2e9e5b; font-weight: 700; }
+    .atc-btn {
+      background: linear-gradient(135deg, #f990b4, #e85d8e); color: #fff; border: none;
+      border-radius: 16px; padding: 7px 11px; font-size: 11px; font-weight: 700; cursor: pointer;
+      white-space: nowrap; flex-shrink: 0;
     }
+    .atc-btn.added { background: #2e9e5b; }
+    .atc-btn.maxed { background: #8f727e; }
 
     .preview-bar {
       display: none; align-items: center; gap: 10px; padding: 8px 12px; background: #fff;
@@ -119,19 +158,22 @@
       <button class="back-btn" onclick="history.back()" aria-label="Back">←</button>
       <div>
         <div class="title">✨ Pwasi AI</div>
-        <div class="subtitle">Queen Of Dreamer Shopping Assistant</div>
+        <div class="subtitle">Queen Of Dreamer Assistant</div>
       </div>
     </div>
-    <button class="clear-btn" onclick="pwClear()">Clear</button>
+    <div class="header-right">
+      <a href="./index.html" class="cart-pill" title="Cart">🛒 <span id="chatCartCount">0</span></a>
+      <button class="clear-btn" onclick="pwClear()">Clear</button>
+    </div>
   </div>
 
   <div class="chips">
-    <button class="chip" onclick="pwSend('Resin လုပ်ချင်တာ ဘာလေးတွေ လိုမလဲရှင့်?')">✨ Resin စလုပ်မယ်</button>
-    <button class="chip" onclick="pwSend('Moru Doll လုပ်ချင်လို့ ဘာတွေလိုမလဲ?')">🧸 Moru Doll Kit</button>
-    <button class="chip" onclick="pwSend('၂၀,၀၀၀ ကျပ် Budget နဲ့ ဘာလုပ်လို့ရလဲ?')">🎁 20,000 Budget</button>
-    <button class="chip" onclick="pwSend('UV Resin မခြောက်ဘဲ စေးကပ်နေလို့ ဘယ်လိုလုပ်ရမလဲ?')">🛠 Resin Error</button>
+    <button class="chip" onclick="pwSend('ချည်လုံးလေး ဝယ်ချင်လို့ပါ')">🧶 ချည်လုံး</button>
+    <button class="chip" onclick="pwSend('ပုလဲသီး လက်ကောက်လေး လုပ်ချင်တာ')">📿 ပုလဲသီး</button>
+    <button class="chip" onclick="pwSend('Resin လုပ်ချင်လို့ ဘာတွေလိုမလဲ?')">✨ Resin</button>
+    <button class="chip" onclick="pwSend('Moru Doll လုပ်ချင်လို့ ဘာတွေလိုမလဲ?')">🧸 Moru Doll</button>
     <button class="chip" onclick="pwSend('Delivery ဘယ်လိုပို့လဲ၊ ဖွင့်ချိန်နဲ့ ဆိုင်လိပ်စာ ပြောပြပါ')">🚚 Deli & လိပ်စာ</button>
-    <button class="chip" onclick="pwSend('VIP Discount ဘယ်လိုရမလဲ?')">💎 VIP Discount</button>
+    <button class="chip" onclick="pwSend('VIP Discount ဘယ်လိုရမလဲ?')">💎 VIP</button>
   </div>
 
   <div id="chatBox" class="chat-box"></div>
@@ -158,7 +200,6 @@
 
   <script>
     const PW_API_URL = 'https://' + 'script.google.com/macros/s/AKfycbzKcweangdgwo4s6dVdnDlrdPAAONSGLqp23gVx6Dz1B2h3yA_dXiSJN020M921J5ze/exec';
-    const SHOP_SEARCH_URL = 'https://' + 'qodhandmade.com/?q=';
 
     let pwSessionId = 'sess_' + Date.now();
     let pwHistory = [];
@@ -168,9 +209,64 @@
 
     const chatBox = document.getElementById('chatBox');
 
+    function getLocalCart() {
+      try {
+        const v = JSON.parse(localStorage.getItem('cart') || '[]');
+        return Array.isArray(v) ? v : [];
+      } catch (e) {
+        return [];
+      }
+    }
+    function saveLocalCart(c) {
+      try { localStorage.setItem('cart', JSON.stringify(c)); } catch (e) {}
+      updateCartBadge();
+    }
+    function updateCartBadge() {
+      const c = getLocalCart();
+      const total = c.reduce((s, it) => s + (Number(it.qty) || 0), 0);
+      const el = document.getElementById('chatCartCount');
+      if (el) el.textContent = total;
+    }
+    function chatAddToCart(barcode, maxStock, btn) {
+      if (!barcode) return;
+      const limit = Number(maxStock) > 0 ? Number(maxStock) : 99;
+      const cart = getLocalCart();
+      const found = cart.find(x => x.barcode === barcode);
+      let isMaxed = false;
+
+      if (found) {
+        if ((Number(found.qty) || 0) >= limit) {
+          isMaxed = true;
+        } else {
+          found.qty = (Number(found.qty) || 0) + 1;
+        }
+      } else {
+        cart.push({ barcode: barcode, qty: 1 });
+      }
+      saveLocalCart(cart);
+
+      if (btn) {
+        const orig = 'Add to Cart';
+        btn.classList.remove('added', 'maxed');
+        if (isMaxed) {
+          btn.classList.add('maxed');
+          btn.textContent = 'လက်ကျန်ပြည့်';
+        } else {
+          btn.classList.add('added');
+          btn.textContent = '✓ ထည့်ပြီး';
+        }
+        clearTimeout(btn._t);
+        btn._t = setTimeout(() => {
+          btn.classList.remove('added', 'maxed');
+          btn.textContent = orig;
+        }, 1200);
+      }
+    }
+
     function initWelcome() {
       chatBox.innerHTML = '';
-      addMsg('bot', 'မင်္ဂလာပါရှင့် ✨ Pwasi AI ပါ။ ဘယ် Handmade လေး လုပ်ချင်လဲ၊ ဘတ်ဂျက် ဘယ်လောက်သုံးချင်လဲ၊ ဒါမှမဟုတ် ပစ္စည်းပုံလေး ပို့ပြီး မေးလို့ရပါတယ်နော် 💕');
+      addMsg('bot', 'မင်္ဂလာပါရှင့် ✨ Pwasi AI ပါ။ ဘာလေး လုပ်ချင်လဲ၊ ဘယ်ပစ္စည်း ရှာနေလဲ ပြောပြပေးပါနော် 💕');
+      updateCartBadge();
     }
 
     function pwClear() {
@@ -181,13 +277,14 @@
       addMsg('bot', 'စကားဝိုင်းအသစ် စလိုက်ပါပြီရှင့် ✨ ဘာများ ကူညီပေးရမလဲနော်?');
     }
 
-    function addMsg(role, text, items, photoDataUrl) {
+    function addMsg(role, text, opts) {
+      opts = opts || {};
       const div = document.createElement('div');
       div.className = 'msg ' + role;
 
-      if (photoDataUrl) {
+      if (opts.photoDataUrl) {
         const img = document.createElement('img');
-        img.src = photoDataUrl;
+        img.src = opts.photoDataUrl;
         img.className = 'chat-photo';
         div.appendChild(img);
       }
@@ -198,10 +295,63 @@
         div.appendChild(txt);
       }
 
-      if (Array.isArray(items) && items.length > 0) {
+      if (opts.retryPayload) {
+        const rBox = document.createElement('div');
+        rBox.className = 'retry-box';
+        const rBtn = document.createElement('button');
+        rBtn.type = 'button';
+        rBtn.className = 'retry-btn';
+        rBtn.textContent = '🔄 ပြန်လည်ကြိုးစားရန် (Retry)';
+        rBtn.onclick = function () {
+          div.remove();
+          callBackend(opts.retryPayload);
+        };
+        rBox.appendChild(rBtn);
+        div.appendChild(rBox);
+      }
+
+      if (Array.isArray(opts.tagSamples) && opts.tagSamples.length > 0) {
+        const grid = document.createElement('div');
+        grid.className = 'tag-grid';
+        opts.tagSamples.forEach(ts => {
+          const card = document.createElement('div');
+          card.className = 'tag-card';
+
+          const img = document.createElement('img');
+          img.src = ts.sampleImage || 'https://via.placeholder.com/150?text=No+Image';
+          img.alt = ts.tag || '';
+          img.onerror = function () { this.src = 'https://via.placeholder.com/150?text=No+Image'; };
+          card.appendChild(img);
+
+          const title = document.createElement('div');
+          title.className = 'tag-title';
+          title.textContent = ts.tag || '';
+          card.appendChild(title);
+
+          const sub = document.createElement('div');
+          sub.className = 'tag-sub';
+          const priceTxt = Number(ts.samplePrice || 0) > 0 ? Number(ts.samplePrice).toLocaleString() + ' MMK' : '';
+          sub.textContent = priceTxt + (ts.count > 1 ? ` • ${ts.count} မျိုး` : '');
+          card.appendChild(sub);
+
+          const moreBtn = document.createElement('button');
+          moreBtn.type = 'button';
+          moreBtn.className = 'more-color-btn';
+          moreBtn.textContent = 'အခြားအရောင်များလည်း ကြည့်ရှုရန်';
+          moreBtn.onclick = function () {
+            loadTagItems(ts.tag);
+          };
+          card.appendChild(moreBtn);
+
+          grid.appendChild(card);
+        });
+        div.appendChild(grid);
+      }
+
+      if (Array.isArray(opts.items) && opts.items.length > 0) {
         const wrap = document.createElement('div');
         wrap.className = 'items-wrap';
-        items.forEach(it => {
+        opts.items.forEach(it => {
           const card = document.createElement('div');
           card.className = 'item-card';
 
@@ -226,15 +376,21 @@
           const priceNum = Number(it.unitPrice || 0);
           priceEl.textContent = priceNum > 0 ? priceNum.toLocaleString() + ' MMK' : '';
 
+          const stockEl = document.createElement('div');
+          stockEl.className = 'item-stock';
+          stockEl.textContent = 'လက်ကျန်: ' + (it.stock || 0);
+
           info.appendChild(nameEl);
           info.appendChild(priceEl);
+          info.appendChild(stockEl);
 
-          const btn = document.createElement('a');
-          btn.className = 'shop-btn';
-          btn.textContent = 'Shop ကြည့်ရန်';
-          btn.href = SHOP_SEARCH_URL + encodeURIComponent(it.barcode || it.name || '');
-          btn.target = '_blank';
-          btn.rel = 'noopener';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'atc-btn';
+          btn.textContent = 'Add to Cart';
+          btn.onclick = function () {
+            chatAddToCart(it.barcode, Number(it.stock || 0), btn);
+          };
 
           card.appendChild(info);
           card.appendChild(btn);
@@ -269,11 +425,15 @@
       document.getElementById('previewBar').style.display = 'none';
     }
 
+    async function loadTagItems(tagName) {
+      if (pwBusy || !tagName) return;
+      addMsg('user', `${tagName} အရောင်အားလုံး ပြပေးပါ`);
+      await callBackend({ action: 'getTagItems', tag: tagName });
+    }
+
     async function pwSend(presetText) {
       if (pwBusy) return;
-
       const inp = document.getElementById('pwIn');
-      const sendBtn = document.getElementById('sendBtn');
       const rawText = typeof presetText === 'string' ? presetText : (inp ? inp.value : '');
       const text = rawText.trim();
       const photoToSend = selectedPhotoBase64;
@@ -281,16 +441,29 @@
 
       if (!text && !photoToSend) return;
 
-      pwBusy = true;
-      if (sendBtn) sendBtn.disabled = true;
-
       if (inp && typeof presetText !== 'string') {
         inp.value = '';
         inp.blur();
       }
 
-      addMsg('user', text, [], photoToSend);
+      addMsg('user', text, { photoDataUrl: photoToSend });
       if (photoToSend) clearPhoto();
+
+      await callBackend({
+        action: 'chat',
+        sessionId: pwSessionId,
+        customerName: 'Guest',
+        message: text,
+        history: pwHistory.slice(-6),
+        photoBase64: photoToSend,
+        photoMime: mimeToSend
+      });
+    }
+
+    async function callBackend(payload) {
+      pwBusy = true;
+      const sendBtn = document.getElementById('sendBtn');
+      if (sendBtn) sendBtn.disabled = true;
 
       const loadingEl = addMsg('bot', 'စဉ်းစားပေးနေပါတယ်ရှင့်...');
 
@@ -298,28 +471,33 @@
         const res = await fetch(PW_API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'chat',
-            sessionId: pwSessionId,
-            customerName: 'Guest',
-            message: text,
-            history: pwHistory.slice(-6),
-            photoBase64: photoToSend,
-            photoMime: mimeToSend
-          })
+          body: JSON.stringify(payload)
         });
-
         const data = await res.json();
         if (loadingEl && loadingEl.remove) loadingEl.remove();
 
-        const replyText = (data && data.reply) ? data.reply : 'အဆင်မပြေဖြစ်သွားပါတယ်ရှင့်။ ခဏနေ ပြန်ကြိုးစားကြည့်ပါနော်။';
-        addMsg('bot', replyText, (data && data.suggestedItems) || []);
+        if (!data || data.ok === false) {
+          addMsg('bot', (data && data.error) ? data.error : 'လိုင်းမကောင်းလို့ ချိတ်ဆက်လို့ မရနိုင်သေးပါ။', {
+            retryPayload: payload
+          });
+          return;
+        }
 
-        pwHistory.push({ role: 'user', text: text || '[Photo]' });
-        pwHistory.push({ role: 'model', text: replyText });
+        const replyText = data.reply || 'မင်္ဂလာပါရှင့်၊ ဘာများ ကူညီပေးရမလဲနော်?';
+        addMsg('bot', replyText, {
+          tagSamples: data.tagSamples || [],
+          items: data.suggestedItems || []
+        });
+
+        if (payload.action === 'chat') {
+          pwHistory.push({ role: 'user', text: payload.message || '[Photo]' });
+          pwHistory.push({ role: 'model', text: replyText });
+        }
       } catch (err) {
         if (loadingEl && loadingEl.remove) loadingEl.remove();
-        addMsg('bot', 'ချိတ်ဆက်မှု အဆင်မပြေဖြစ်သွားပါတယ်ရှင့်။ ခဏနေ ပြန်ကြိုးစားကြည့်ပါနော်။');
+        addMsg('bot', 'လိုင်းမကောင်းလို့ ချိတ်ဆက်လို့ မရနိုင်သေးပါ။', {
+          retryPayload: payload
+        });
       } finally {
         pwBusy = false;
         if (sendBtn) sendBtn.disabled = false;
